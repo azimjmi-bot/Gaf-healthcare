@@ -255,17 +255,17 @@ export function buildArabicSpecialtyDirectory(
 
   // Conditions: only when the catalog condition name already has an Arabic label
   // distinct from English. Do not invent translations (Phase C).
-  const conditions = profile.conditions
-    .map((row) => {
-      const ar = taxonomyLabel(row.name, "ar");
-      if (ar === row.name) return undefined;
-      return {
+  const conditions: ArabicSpecialtyLink[] = profile.conditions.flatMap((row) => {
+    const ar = taxonomyLabel(row.name, "ar");
+    if (ar === row.name) return [];
+    return [
+      {
         name: ar,
         href: specialtyCostHref,
         note: "سياق من دليل التخصص، لا ربط تلقائي بين كل طبيب وكل حالة.",
-      };
-    })
-    .filter((row): row is ArabicSpecialtyLink => Boolean(row));
+      },
+    ];
+  });
 
   const costs: ArabicSpecialtyLink[] = [
     {
