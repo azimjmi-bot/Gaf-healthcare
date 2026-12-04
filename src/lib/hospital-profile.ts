@@ -2,7 +2,7 @@ import { stripMarkdown } from "@/lib/markdown";
 import type { Doctor } from "@/lib/doctors";
 import type { Hospital } from "@/lib/hospitals";
 import type { Treatment } from "@/lib/treatments";
-import { treatmentMatchesSpecialty } from "@/lib/treatments";
+import { treatmentMatchesSpecialty } from "@/lib/treatment-specialty";
 import { SPECIALTIES, compareSpecialties } from "@/lib/taxonomy";
 
 export const SPECIALTY_BLURB: Record<string, string> = {
@@ -26,6 +26,9 @@ export const SPECIALTY_BLURB: Record<string, string> = {
   orthopedics: "Knees, hips, ligaments and trauma — replacement when the joint is finished, not because it is fashionable.",
   ophthalmology: "Cataract, cornea, retina and refractive work on a floor that only does eyes.",
   gynecology: "Womb, ovaries and endometriosis — laparoscopic when the pelvis allows it.",
+  dentistry: "Implants, orthodontics and oral surgery on a named dental list — not a walk-in whitening mill.",
+  "infertility-ivf":
+    "IVF, ICSI and related laboratory pathways with a named fertility specialist — not a package brochure.",
   neurosurgery: "Brain, spine and radiosurgery with a named neurosurgeon on the consent form.",
   neurology: "Stroke, epilepsy and movement lists — medicine and devices before a craniotomy whenever that is honest.",
   nephrology: "Dialysis, biopsy and transplant medicine, shared with urology when a kidney is changing hands.",
@@ -52,6 +55,8 @@ export const SPECIALTY_PEOPLE: Record<string, { one: string; many: string }> = {
   orthopedics: { one: "orthopaedic surgeon", many: "orthopaedic surgeons" },
   ophthalmology: { one: "ophthalmologist", many: "ophthalmologists" },
   gynecology: { one: "gynecologist", many: "gynecologists" },
+  dentistry: { one: "dentist", many: "dentists" },
+  "infertility-ivf": { one: "fertility specialist", many: "fertility specialists" },
   neurosurgery: { one: "neurosurgeon", many: "neurosurgeons" },
   neurology: { one: "neurologist", many: "neurologists" },
   nephrology: { one: "nephrologist", many: "nephrologists" },

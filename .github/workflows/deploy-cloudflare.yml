@@ -1,0 +1,207 @@
+# Manual production deploy for Cloudflare Workers + OpenNext.
+#
+# Restrictions (do not weaken without a separate approval):
+# - workflow_dispatch only (never push-to-main auto-deploy)
+# - main branch only
+# - typed confirmation input must equal deploy-production
+# - GitHub Environment "production" (require reviewers in repo settings)
+# - content/.version.json is stamped ONLY after health checks pass
+#
+# Least-privilege Cloudflare API token (Environment secret CLOUDFLARE_API_TOKEN):
+# - Account → Workers Scripts: Edit
+# - Account → Workers R2 Storage: Object Read & Write on
+#     gaf-content-production and gaf-static-production only
+# - Account → Account Settings: Read
+# Do NOT grant: DNS, zone routes/custom domains, Workers KV admin,
+# preview/staging R2 buckets, or account-wide R2 edit.
+#
+# Required Environment secrets:
+# - CLOUDFLARE_API_TOKEN
+# - CLOUDFLARE_ACCOUNT_ID
+# Optional Environment vars:
+# - PRODUCTION_HEALTHCHECK_URL (default https://gaf.healthcare/)
+# - PRODUCTION_AR_SO_URL (default Arabic Surgical Oncology hub)
+#
+# Rollback (automated on failed health checks; manual if needed):
+# 1. wrangler deployments list --config wrangler.production.jsonc
+# 2. wrangler rollback <previous-version-id> --config wrangler.production.jsonc --yes
+#    or: wrangler versions deploy <previous-version-id> --config wrangler.production.jsonc --percentage 100
+# 3. Re-run health checks against PRODUCTION_HEALTHCHECK_URL / PRODUCTION_AR_SO_URL
+# 4. Do NOT stamp content/.version.json until health checks pass again
+
+name: Deploy to Production (Cloudflare Workers)
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_production_deploy:
+        description: "Type deploy-production to confirm a production Cloudflare Workers deploy from main"
+        required: true
+        type: string
+  # Never enable push-based production deploy without a separate explicit approval.
+  # push:
+  #   branches: [main]
+
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: OpenNext → Cloudflare Workers
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      contents: read
+    steps:
+      - name: Enforce main branch and typed confirmation
+        run: |
+          set -euo pipefail
+          if [ "${{ github.ref }}" != "refs/heads/main" ]; then
+            echo "::error::Refusing deploy from '${{ github.ref }}'. Production Cloudflare deploys are main-only."
+            exit 1
+          fi
+          if [ "${{ inputs.confirm_production_deploy }}" != "deploy-production" ]; then
+            echo "::error::Refusing deploy. Type deploy-production exactly in confirm_production_deploy."
+            exit 1
+          fi
+          echo "OK: main branch + deploy-production confirmation"
+
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - name: Validate Cloudflare credentials and tooling
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          missing=0
+          for name in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID; do
+            eval "val=\${$name-}"
+            if [ -z "$val" ]; then
+              echo "::error::Missing required secret: $name (Environment 'production')"
+              missing=1
+            else
+              echo "OK: $name is set (value not shown)"
+            fi
+          done
+          if [ ! -f wrangler.production.jsonc ]; then
+            echo "::error::Missing wrangler.production.jsonc — CF tooling not on this branch"
+            missing=1
+          fi
+          if ! npm pkg get scripts.cf:build | grep -vq null; then
+            echo "::error::Missing npm script cf:build"
+            missing=1
+          fi
+          if ! npm pkg get scripts.cf:deploy:prod | grep -vq null; then
+            echo "::error::Missing npm script cf:deploy:prod"
+            missing=1
+          fi
+          if ! npm pkg get scripts.cf:stamp:prod-version | grep -vq null; then
+            echo "::error::Missing npm script cf:stamp:prod-version"
+            missing=1
+          fi
+          [ "$missing" -eq 0 ]
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build OpenNext Worker
+        run: npm run cf:build
+
+      - name: Record current production Worker version (rollback target)
+        id: prior
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          # Prefer the version currently serving 100% traffic. If none is found
+          # (first deploy), leave empty and skip automated rollback later.
+          json=$(npx wrangler deployments list --config wrangler.production.jsonc --json 2>/dev/null || echo '[]')
+          prior=$(node -e '
+            const raw = process.argv[1];
+            let rows = [];
+            try { rows = JSON.parse(raw); } catch { rows = []; }
+            if (!Array.isArray(rows)) rows = [];
+            const active = rows.find((row) => {
+              const versions = row.versions || row.WorkersVersions || [];
+              return Array.isArray(versions) && versions.some((v) => Number(v.percentage ?? v.perc ?? 0) === 100);
+            }) || rows[0];
+            const versions = active?.versions || active?.WorkersVersions || [];
+            const full = versions.find((v) => Number(v.percentage ?? v.perc ?? 0) === 100) || versions[0];
+            const id = full?.version_id || full?.id || active?.version_id || active?.id || "";
+            process.stdout.write(String(id));
+          ' "$json")
+          echo "prior_version=$prior" >> "$GITHUB_OUTPUT"
+          if [ -n "$prior" ]; then
+            echo "Recorded prior production version: $prior"
+          else
+            echo "No prior production version found (first deploy or empty history)."
+          fi
+
+      - name: Deploy Worker (no content version stamp yet)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          # Worker code only. content/.version.json is stamped after health checks
+          # so a failed check never advances the production content generation stamp.
+          npm run cf:deploy:prod
+
+      - name: Post-deploy health checks
+        id: health
+        env:
+          HOME_URL: ${{ vars.PRODUCTION_HEALTHCHECK_URL || 'https://gaf.healthcare/' }}
+          AR_SO_URL: ${{ vars.PRODUCTION_AR_SO_URL || 'https://gaf.healthcare/ar/doctors/india/surgical-oncology' }}
+        run: |
+          set -euo pipefail
+          echo "Checking $HOME_URL"
+          curl -fsSIL --retry 3 --retry-delay 5 "$HOME_URL" | tee /tmp/home.headers
+          grep -qi 'x-opennext' /tmp/home.headers || {
+            echo "::error::Expected x-opennext header on production home"
+            exit 1
+          }
+          echo "Checking $AR_SO_URL"
+          BODY=$(curl -fsSL --retry 3 --retry-delay 5 "$AR_SO_URL")
+          echo "$BODY" | grep -Eq 'specialty-faqs|أسئلة شائعة' || {
+            echo "::error::Arabic specialty hub FAQ markers missing"
+            exit 1
+          }
+          if echo "$BODY" | grep -q 'كيف أختار طبيب علاج الأورام بالإشعاع'; then
+            echo "::error::Radiation FAQ bleed still present on Arabic Surgical Oncology"
+            exit 1
+          fi
+          echo "Health checks passed"
+
+      - name: Rollback Worker if health checks failed
+        if: failure() && steps.health.outcome == 'failure' && steps.prior.outputs.prior_version != ''
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          PRIOR_VERSION: ${{ steps.prior.outputs.prior_version }}
+        run: |
+          set -euo pipefail
+          echo "::warning::Health checks failed. Rolling Worker back to $PRIOR_VERSION without stamping content/.version.json."
+          npx wrangler rollback "$PRIOR_VERSION" --config wrangler.production.jsonc --yes \
+            --message "automated rollback after failed post-deploy health checks"
+          echo "Rollback requested. content/.version.json was not modified by this workflow."
+
+      - name: Stamp production content version (after healthy deploy only)
+        if: success()
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          # Only runs when build + deploy + health checks succeeded. A failed
+          # health check leaves the previous content generation stamp untouched.
+          npm run cf:stamp:prod-version

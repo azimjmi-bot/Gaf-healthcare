@@ -28,7 +28,7 @@ export {
   groupHospitalsForDirectory,
   groupHospitalsByCity,
 } from "@/lib/hospitals";
-export { treatmentMatchesSpecialty } from "@/lib/treatments";
+export { treatmentMatchesSpecialty } from "@/lib/treatment-specialty";
 export {
   doctorsMatchingPseo,
   groupDoctorsForDirectory,
