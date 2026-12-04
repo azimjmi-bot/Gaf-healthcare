@@ -4,11 +4,16 @@ import { createElement, Fragment, type ReactNode } from "react";
 import { ArabicDoctorDirectorySsrDocument } from "@/components/arabic-doctor-directory-ssr";
 import { ArabicRadiationProcedureSsrDocument } from "@/components/arabic-radiation-procedure-ssr";
 import { ArabicRadiationSsrDocument } from "@/components/arabic-radiation-ssr";
+import { ArabicSpecialtySsrDocument } from "@/components/arabic-specialty-ssr";
 import {
   buildArabicRadiationDirectory,
   isArabicRadiationDirectory,
   type ArabicRadiationDirectoryData,
 } from "@/lib/i18n/ar-radiation-directory";
+import {
+  buildArabicSpecialtyDirectory,
+  isArabicSpecialtyDirectory,
+} from "@/lib/i18n/ar-specialty-directory";
 import { buildArabicRadiationProcedure } from "@/lib/i18n/ar-radiation-procedure";
 import {
   arabicDocumentMeta,
@@ -271,10 +276,33 @@ export function renderArabicRadiationProcedureHtml(query: CatalogQuery, page = 1
   );
 }
 
+export function renderArabicSpecialtyHtml(query: CatalogQuery, page = 1) {
+  const data = buildArabicSpecialtyDirectory(query, {}, page);
+  if (!data) return undefined;
+  const cacheKey = cacheKeyFor(data.path, page);
+  const cached = readCachedArabicRadiationHtml(cacheKey);
+  if (cached) return cached;
+  const meta = arabicDocumentMeta(data.path);
+  const body = hostMarkup(createElement(ArabicSpecialtySsrDocument, { data }));
+  return cacheArabicRadiationHtml(
+    cacheKey,
+    wrapArabicDocument(
+      {
+        title: data.title,
+        description: data.description,
+        meta,
+        consultHref: consultHrefFor(query),
+      },
+      body,
+    ),
+  );
+}
+
 export function renderArabicDoctorDirectoryHtml(query: CatalogQuery, page = 1) {
   if (isArabicRadiationDirectory(query)) return renderArabicRadiationHtml(query, page);
   const procedurePage = renderArabicRadiationProcedureHtml(query, page);
   if (procedurePage) return procedurePage;
+  if (isArabicSpecialtyDirectory(query)) return renderArabicSpecialtyHtml(query, page);
   const data = buildArabicDoctorDirectory(query, page);
   if (!data) return undefined;
   const cacheKey = cacheKeyFor(data.meta.path, data.paging.page);

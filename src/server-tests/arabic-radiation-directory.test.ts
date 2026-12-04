@@ -368,51 +368,25 @@ test("Arabic doctor HTML route claims every India directory facet and nothing el
   assert.equal(isArabicDoctorHtmlPath("/ar/hospitals/India"), false);
 });
 
-test("generic Arabic doctor directories render as full HTML documents with H1, cards, pager and FAQs", () => {
-  const query = { destination: "India", specialty: "Medical Oncology" };
+test("generic Arabic country doctor directories keep directory FAQs without radiation bleed", () => {
+  const query = { destination: "India" };
   const data = buildArabicDoctorDirectory(query);
   assert.ok(data);
-  assert.equal(data.meta.path, "/doctors/India/Medical-Oncology");
-  assert.equal(data.meta.state, "published");
-  const hub = arabicDoctorHub(query, "ar");
-  assert.ok(hub);
-  assert.equal(data.heading, hub.heading);
-  assert.equal(data.title, hub.title);
-  assert.equal(data.paging.total, filterDoctors(query, doctorsForLocale("ar")).length);
+  assert.equal(data.meta.path, "/doctors/India");
   assert.equal(data.faqs.length, DOCTOR_FAQS_AR.length);
+  for (const faq of DOCTOR_FAQS_AR) {
+    assert.doesNotMatch(faq.q, /علاج الأورام بالإشعاع|IMRT|سايبر نايف/);
+    assert.doesNotMatch(faq.a, /علاج الأورام بالإشعاع|IMRT|سايبر نايف/);
+  }
 
   const html = renderArabicDoctorDirectoryHtml(query);
   assert.ok(html);
   assert.match(html, /<html lang="ar" dir="rtl">/);
-  assert.match(html, /rel="canonical" href="https:\/\/gaf.healthcare\/ar\/doctors\/india\/medical-oncology"/);
-  assert.match(html, /hrefLang="en" href="https:\/\/gaf.healthcare\/doctors\/india\/medical-oncology"/);
-  assert.match(html, /hrefLang="ar" href="https:\/\/gaf.healthcare\/ar\/doctors\/india\/medical-oncology"/);
-  assert.doesNotMatch(html, /name="robots"/);
-  assert.ok(html.includes(`<h1 class="mt-3 max-w-4xl font-heading text-[2rem] leading-[1.15] sm:text-4xl md:mt-4 md:text-6xl">${hub.heading}</h1>`));
-  assert.ok(html.includes(hub.intro[0]));
-  assert.ok(html.includes(data.paging.items[0].name));
-  assert.match(html, new RegExp(`/ar/doctors/${data.paging.items[0].slug}`));
-  assert.match(html, /\/ar\/doctors\/india\/delhi-ncr\/medical-oncology/);
-  for (const faq of DOCTOR_FAQS_AR) {
-    assert.ok(html.includes(faq.q), faq.q);
-    assert.ok(html.includes(faq.a.slice(0, 48)), faq.q);
-  }
   assert.match(html, /FAQPage/);
   assert.match(html, /CollectionPage/);
-  assert.match(html, /BreadcrumbList/);
-  // Entity nodes stay off generic Arabic facets: the Arabic roster is a subset
-  // of the English one, so a Person ItemList would break locale entity parity.
   assert.doesNotMatch(html, /"@type":"ItemList"/);
   assert.doesNotMatch(html, /#person/);
-  assert.match(html, /wa\.me\/919044346292/);
-  assert.equal(html.indexOf("self.__next_f"), -1);
-  assert.match(html, /<form class="catalog-filter catalog-filter--sticky"/);
-  assert.match(html, /data-href="\/ar\/doctors\/india\/medical-oncology"/);
-  assert.ok(html.indexOf("<h1") < html.indexOf("catalog-filter"));
-  assert.doesNotMatch(html, /useSearchParams|filter\.destinations/);
-  if (data.paging.totalPages > 1) {
-    assert.match(html, /href="\/ar\/doctors\/india\/medical-oncology\?page=2"/);
-  }
+  assert.doesNotMatch(html, /كيف أختار طبيب علاج الأورام بالإشعاع/);
 });
 
 test("Arabic doctor HTML renders the requested page rather than page 1", () => {

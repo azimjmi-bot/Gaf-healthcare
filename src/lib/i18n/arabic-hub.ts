@@ -1,5 +1,5 @@
 import "server-only";
-import { filterDoctors, filterHospitals } from "@/lib/catalog";
+import { filterDoctors, filterHospitals, filterHospitalsForDoctors } from "@/lib/catalog";
 import { citiesForDestination, type CatalogQuery } from "@/lib/catalog-options";
 import { doctorsForLocale, hospitalsForLocale } from "@/lib/locale-catalog";
 import type { AppLocale } from "@/lib/i18n/languages";
@@ -17,12 +17,17 @@ import { doctorHubCopy, hospitalHubCopy, type HubCopy } from "@/lib/i18n/hub-cop
 
 function doctorFacts(query: CatalogQuery, locale: AppLocale) {
   const doctors = doctorsForLocale(locale);
+  const matched = filterDoctors(query, doctors);
+  // Hospital counts use doctor–hospital relationships (same methodology as the
+  // Radiation Oncology Arabic hub), not specialty tags without a listed doctor.
+  const hospitals = filterHospitalsForDoctors(
+    { ...query, procedure: undefined },
+    matched,
+    hospitalsForLocale(locale),
+  ).length;
   return {
-    doctors: filterDoctors(query, doctors).length,
-    // The campus count answers "where could I be treated", which a procedure
-    // filter would understate: a house is listed for the specialty whether or
-    // not this particular procedure is mapped at it.
-    hospitals: filterHospitals({ ...query, procedure: undefined }, hospitalsForLocale(locale)).length,
+    doctors: matched.length,
+    hospitals,
     cities: citiesForDestination(query.destination ?? "India").filter(
       (city) => filterDoctors({ ...query, city }, doctors).length > 0,
     ).length,

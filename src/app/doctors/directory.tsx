@@ -6,6 +6,7 @@ import { DoctorCard } from "@/components/doctor-card";
 import { ArabicDoctorSsrCard, ArabicSsrPager, SsrJsonLd } from "@/components/arabic-ssr";
 import { ArabicRadiationDirectory } from "@/components/arabic-radiation-directory";
 import { ArabicRadiationProcedureSsrDocument } from "@/components/arabic-radiation-procedure-ssr";
+import { ArabicSpecialtyDirectory } from "@/components/arabic-specialty-directory";
 import { DoctorSpecialtyHub } from "@/components/doctor-specialty-hub";
 import { ProcedureBenchmarkTable } from "@/components/procedure-benchmark-table";
 import { CtaBand, PageIntro } from "@/components/page-shell";
@@ -29,6 +30,7 @@ import { localizeFaqs, localizeMessages } from "@/lib/i18n/localize";
 import { directoryEmpty, directoryIntro, resultLabel } from "@/lib/i18n/directory-copy";
 import { arabicDoctorHub } from "@/lib/i18n/arabic-hub";
 import { buildArabicRadiationDirectory } from "@/lib/i18n/ar-radiation-directory";
+import { buildArabicSpecialtyDirectory } from "@/lib/i18n/ar-specialty-directory";
 import { buildArabicRadiationProcedure } from "@/lib/i18n/ar-radiation-procedure";
 import { getRequestLocale } from "@/lib/i18n/request";
 import { localePageIsRenderable } from "@/lib/i18n/locale-publication";
@@ -91,6 +93,31 @@ export async function doctorsDirectoryMetadata(
           },
         },
         radiation.path,
+        locale,
+        LOCALES,
+      );
+    }
+    const specialty = buildArabicSpecialtyDirectory(query, extras, page);
+    if (specialty) {
+      const indexable = doctorListingIsIndexable(extras, page);
+      return withLocaleMetadata(
+        {
+          title: specialty.title,
+          description: specialty.description,
+          robots: indexable ? undefined : { index: false, follow: true },
+          openGraph: {
+            title: specialty.title,
+            description: specialty.description,
+            url: absoluteUrl(specialty.path, locale),
+            type: "website",
+          },
+          twitter: {
+            card: "summary_large_image",
+            title: specialty.title,
+            description: specialty.description,
+          },
+        },
+        specialty.path,
         locale,
         LOCALES,
       );
@@ -169,6 +196,8 @@ export async function DoctorsDirectory({
     if (procedurePage) return <ArabicRadiationProcedureSsrDocument data={procedurePage} />;
     const radiation = buildArabicRadiationDirectory(query, extras, page);
     if (radiation) return <ArabicRadiationDirectory data={radiation} query={query} />;
+    const specialty = buildArabicSpecialtyDirectory(query, extras, page);
+    if (specialty) return <ArabicSpecialtyDirectory data={specialty} query={query} />;
   }
 
   const messages = await localizeMessages(locale);
