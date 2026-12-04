@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { arabicRadiationCityUniquenessReport } from "@/lib/i18n/ar-radiation-directory";
+import { arabicSpecialtyCityRoutes } from "@/lib/i18n/ar-specialty-directory";
 import { renderArabicDoctorDirectoryHtml } from "@/lib/i18n/arabic-radiation-html";
 import { localePath } from "@/lib/i18n/path";
 import {
@@ -7,6 +8,7 @@ import {
   prettyCatalogPath,
   toPrettySegment,
 } from "@/lib/pretty-catalog-path";
+import { SPECIALTIES } from "@/lib/taxonomy";
 
 // Static on purpose: the proxy only lets query-less /ar/doctors/India/... URLs
 // reach this route, so every document it serves is page 1 of its facet and can
@@ -18,11 +20,20 @@ export const revalidate = 300;
 
 export function generateStaticParams() {
   const lower = (segments: string[]) => segments.map((segment) => segment.toLowerCase());
+  const specialtyCountry = SPECIALTIES.filter((row) => row.name !== "Radiation Oncology").map(
+    (row) => ({
+      segments: lower(["India", toPrettySegment(row.name)]),
+    }),
+  );
   return [
     { segments: lower(["India"]) },
     { segments: lower(["India", "Radiation-Oncology"]) },
+    ...specialtyCountry,
     ...arabicRadiationCityUniquenessReport().map((row) => ({
       segments: lower(["India", toPrettySegment(row.city), "Radiation-Oncology"]),
+    })),
+    ...arabicSpecialtyCityRoutes().map((row) => ({
+      segments: lower(["India", toPrettySegment(row.city), toPrettySegment(row.specialty)]),
     })),
   ];
 }

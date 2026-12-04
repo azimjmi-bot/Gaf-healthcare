@@ -1,10 +1,25 @@
 import "server-only";
-import { filterDoctors, type CatalogQuery } from "@/lib/catalog";
-import { citiesForDestination } from "@/lib/catalog-options";
+import {
+  citiesForDestination,
+  filterDoctors,
+  filterHospitalsForDoctors,
+  type CatalogQuery,
+} from "@/lib/catalog";
+import { costsFilterPath } from "@/lib/catalog-links";
+import {
+  DOCTOR_PROCEDURE_INDEX_MIN,
+  doctorSpecialtyCount,
+  procedureHasCostArticle,
+} from "@/lib/doctor-discovery";
 import { paginateDoctors, type Doctor } from "@/lib/doctors";
+import {
+  buildArabicSpecialtyFaqs,
+  DOCTOR_DIRECTORY_FAQS_AR,
+  joinArabicList,
+} from "@/lib/i18n/ar-specialty-faqs";
 import { arabicDoctorHub } from "@/lib/i18n/arabic-hub";
-import { directoryEmpty, directoryIntro } from "@/lib/i18n/directory-copy";
-import { DOCTOR_FAQS_AR } from "@/lib/i18n/faqs-ar";
+import { directoryEmpty, directoryIntro, DOCTOR_ROLES } from "@/lib/i18n/directory-copy";
+import { PEOPLE_AR } from "@/lib/i18n/hospital-copy";
 import { canonicalFacetPath } from "@/lib/i18n/facet-canonical";
 import {
   localePageState,
@@ -13,8 +28,9 @@ import {
 } from "@/lib/i18n/locale-publication";
 import { taxonomyLabel } from "@/lib/i18n/taxonomy-labels";
 import { uiCatalogFor } from "@/lib/i18n/ui-catalogs";
-import { doctorsForLocale } from "@/lib/locale-catalog";
+import { doctorsForLocale, hospitalsForLocale } from "@/lib/locale-catalog";
 import { prettyCatalogPath } from "@/lib/pretty-catalog-path";
+import { getSpecialty, proceduresForSpecialty } from "@/lib/taxonomy";
 
 export type ArabicDocumentMeta = {
   /** English (unprefixed) path of the page being served. */
@@ -83,11 +99,70 @@ function breadcrumbs(query: CatalogQuery, path: string) {
   return crumbs;
 }
 
+function directoryFaqsFor(query: CatalogQuery, rows: Doctor[]): { q: string; a: string }[] {
+  if (!query.specialty) return DOCTOR_DIRECTORY_FAQS_AR;
+  const specialty = getSpecialty(query.specialty);
+  if (!specialty) return DOCTOR_DIRECTORY_FAQS_AR;
+
+  const matched = filterDoctors(query, rows);
+  const countryMatched = filterDoctors({ ...query, city: undefined }, rows);
+  const hospitals = filterHospitalsForDoctors(
+    { ...query, procedure: undefined },
+    matched,
+    hospitalsForLocale("ar"),
+  );
+  const cities = citiesForDestination(query.destination ?? "India")
+    .map((city) => ({
+      name: taxonomyLabel(city, "ar"),
+      count: countryMatched.filter((doctor) => doctor.city === city).length,
+    }))
+    .filter((row) => row.count > 0);
+  const procedures = proceduresForSpecialty(query.specialty)
+    .map((row) => ({
+      name: taxonomyLabel(row.name, "ar"),
+      count: doctorSpecialtyCount(query.specialty!, { city: query.city, procedure: row.name }, rows),
+    }))
+    .filter((row) => row.count >= (query.procedure ? 1 : DOCTOR_PROCEDURE_INDEX_MIN));
+
+  const people = PEOPLE_AR[specialty.slug];
+  const roleMany = DOCTOR_ROLES[query.specialty] ?? people?.many ?? taxonomyLabel(query.specialty, "ar");
+  const roleOne = people?.one ?? taxonomyLabel(query.specialty, "ar");
+  const place = query.city
+    ? `${taxonomyLabel(query.city, "ar")}، الهند`
+    : "الهند";
+  const costHref = costsFilterPath({
+    destination: "India",
+    city: query.city,
+    specialty: query.specialty,
+    procedure: query.procedure,
+  });
+
+  return buildArabicSpecialtyFaqs({
+    specialtyAr: taxonomyLabel(query.specialty, "ar"),
+    roleMany,
+    roleOne,
+    careItemsAr: "الإجراءات الموثّقة",
+    place,
+    doctorCount: matched.length,
+    cityCount: query.city ? 1 : cities.length,
+    hospitalCount: hospitals.length,
+    cityList: joinArabicList(cities.map((row) => `${row.name} (${row.count})`)) || "المدن ذات الملفات المنشورة",
+    hospitalList: joinArabicList(hospitals.slice(0, 6).map((row) => row.name)) || "الأحرام المرتبطة",
+    procedureList: joinArabicList(procedures.slice(0, 8).map((row) => row.name)) || "الإجراءات المرتبطة",
+    costHref: query.procedure
+      ? procedureHasCostArticle(query.procedure)
+        ? costHref
+        : undefined
+      : costHref,
+    procedureAr: query.procedure ? taxonomyLabel(query.procedure, "ar") : undefined,
+  });
+}
+
 /**
- * Crawler-complete data for any Arabic doctor directory that is not the
- * Radiation Oncology editorial layer: country, city, specialty and procedure
- * facets. Mirrors the generic Arabic branch of `DoctorsDirectory` field for
- * field so the static document and the App Router page say the same thing.
+ * Crawler-complete data for Arabic doctor directories that are not specialty
+ * editorial hubs (Radiation Oncology or the shared specialty hub): country,
+ * city, and procedure facets. Specialty India hubs use
+ * buildArabicSpecialtyDirectory / buildArabicRadiationDirectory instead.
  */
 export function buildArabicDoctorDirectory(
   query: CatalogQuery,
@@ -132,7 +207,7 @@ export function buildArabicDoctorDirectory(
     countryTotal: countryRows.length,
     paging,
     emptyCopy: directoryEmpty("doctors", query, "ar"),
-    faqs: DOCTOR_FAQS_AR,
+    faqs: directoryFaqsFor(query, rows),
     messages: uiCatalogFor("ar"),
   };
 }
