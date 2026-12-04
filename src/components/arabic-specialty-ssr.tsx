@@ -8,6 +8,7 @@ import {
 } from "@/components/arabic-ssr";
 import { resultLabel } from "@/lib/i18n/directory-copy";
 import { hospitalsPath } from "@/lib/catalog-links";
+import { withBa, withLam } from "@/lib/i18n/arabic-grammar";
 import type { ArabicSpecialtyDirectoryData } from "@/lib/i18n/ar-specialty-directory";
 import { arabicDocumentMeta } from "@/lib/i18n/arabic-doctor-directory";
 import { containsPlace } from "@/lib/i18n/place-labels";
@@ -315,7 +316,7 @@ export function ArabicSpecialtySsrDocument({
       <section id="specialty-hospitals" className="mx-auto max-w-7xl px-4 py-10 sm:px-5 md:px-8 md:py-14">
         <HubHeading
           eyebrow="المستشفيات"
-          title={`أحرام مرتبطة بـ${data.specialtyAr}`}
+          title={`أحرام مرتبطة ${withBa(data.specialtyAr)}`}
           intro="الأعداد هي علاقات الأطباء الحالية في كل حرم. يبقى ملف المستشفى الصفحة القانونية للحرم."
         />
         <ul className="card-grid mt-6 grid gap-3 md:grid-cols-2">
@@ -374,7 +375,7 @@ export function ArabicSpecialtySsrDocument({
                   ) : null}
                   <p className="proc-card__links mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm">
                     <a href={arHref(row.href)} className="underline-offset-4 hover:underline">
-                      أطباء مرتبطون بـ{row.name}
+                      أطباء مرتبطون {withBa(row.name)}
                     </a>
                     {row.count != null ? (
                       <span className="proc-card__count text-xs text-muted-foreground">

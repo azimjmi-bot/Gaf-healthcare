@@ -6,7 +6,7 @@
  * relationships the directory lists. Generic (non-specialty) doctor pages use
  * DOCTOR_DIRECTORY_FAQS_AR — directory methodology only, never radiation copy.
  */
-import { countedNoun, withLam } from "@/lib/i18n/arabic-grammar";
+import { countedNoun, genitivePlural } from "@/lib/i18n/arabic-grammar";
 
 export type ArabicSpecialtyFaqFacts = {
   specialtyAr: string;
@@ -88,6 +88,7 @@ export function buildArabicSpecialtyFaqs(facts: ArabicSpecialtyFaqFacts): { q: s
     costHref,
     procedureAr,
   } = facts;
+  const roleGenitive = genitivePlural(roleMany);
 
   if (procedureAr) {
     const faqs = [
@@ -96,17 +97,17 @@ export function buildArabicSpecialtyFaqs(facts: ArabicSpecialtyFaqFacts): { q: s
         a: `التعريف المختصر في دليل التكلفة المرتبط بالإجراء هو المرجع السريري. هذه الصفحة دليل أطباء وليست مقالة علاجية ثانية. افتح دليل التكلفة للتفاصيل بعد مراجعة السجلات.`,
       },
       {
-        q: `أي من ${roleMany} يرتبطون بـ${procedureAr}؟`,
+        q: `أي من ${roleGenitive} يرتبطون بهذا الإجراء؟`,
         a: `يظهر في ${place} حاليًا ${countedNoun(doctorCount, "publishedDoctor")} بعلاقة إجراء دقيقة لـ${procedureAr}. البطاقة لا تُعرض على أساس التخصص وحده.`,
       },
       {
-        q: `أي مستشفيات ترتبط بـ${procedureAr}؟`,
+        q: `أي مستشفيات ترتبط بهذا الإجراء؟`,
         a: hospitalList
           ? `العلاقات الحالية في ${place} تشمل ${hospitalList}. أكّد الحرم المعالج كتابة؛ اسم المستشفى ليس جرد أجهزة.`
-          : `لا يوجد حاليًا مستشفى مرتبط بـ${roleOne} لهذا الإجراء في ${place}.`,
+          : `لا يوجد حاليًا مستشفى مرتبط بهذا الإجراء عبر ${roleOne} في ${place}.`,
       },
       {
-        q: `في أي مدن هندية تظهر علاقات ${procedureAr}؟`,
+        q: `في أي مدن هندية تظهر علاقات هذا الإجراء؟`,
         a: cityList
           ? `تظهر العلاقات الحالية في ${cityList}. أعداد المدن تستخدم نفس ربط الطبيب بالإجراء في هذه الصفحة.`
           : `لا توجد حاليًا مدينة بعلاقة طبيب موثّقة لهذا الإجراء في الكتالوج.`,
@@ -114,12 +115,12 @@ export function buildArabicSpecialtyFaqs(facts: ArabicSpecialtyFaqFacts): { q: s
     ];
     if (costHref) {
       faqs.push({
-        q: `ما تكلفة ${procedureAr}؟`,
+        q: `ما تكلفة هذا الإجراء؟`,
         a: `لا نخترع سعرًا خاصًا بكل طبيب في دليل الأطباء. استخدم دليل تكلفة ${procedureAr} لنطاقات التخطيط، ثم اطلب تقديرًا مكتوبًا بعد مراجعة السجلات.`,
       });
     }
     faqs.push({
-      q: `كيف أقارن بين ${roleMany} لـ${procedureAr}؟`,
+      q: `كيف أقارن بين ${roleGenitive} لهذا الإجراء؟`,
       a: "قارن الخبرة والمؤهلات والمستشفى والمدينة وعلاقات الإجراءات الموثّقة. المقارنة ليست ادعاء تفوق سريري.",
     });
     return faqs;
@@ -128,36 +129,36 @@ export function buildArabicSpecialtyFaqs(facts: ArabicSpecialtyFaqFacts): { q: s
   const faqs = [
     {
       q: `ما تخصص ${specialtyAr}؟`,
-      a: `هذه الصفحة دليل ${roleMany} في ${place}. السياق السريري التفصيلي يبقى في دليل التكلفة والعلاج المرتبط بالتخصص، وليس في ترتيب أسماء الأطباء.`,
+      a: `هذه الصفحة دليل ${roleGenitive} في ${place}. السياق السريري التفصيلي يبقى في دليل التكلفة والعلاج المرتبط بالتخصص، وليس في ترتيب أسماء الأطباء.`,
     },
     {
       q: `ما دور ${roleOne}؟`,
       a: `يقيّم ${roleOne} التشخيص ذي الصلة، ويشرح ${careItemsAr} المناسبة، وينسّق التقييم والمتابعة، ويناقش البدائل والمخاطر الجوهرية. الدليل لا يرتّب الأطباء سريريًا.`,
     },
     {
-      q: `كيف أجد ${roleMany} في ${place}؟`,
+      q: `كيف أجد ${roleGenitive} في ${place}؟`,
       a: `يعرض الكتالوج حاليًا ${countedNoun(doctorCount, "publishedDoctor")} تطابق هذه القائمة. صفِّ حسب المدينة أو المستشفى أو الإجراء الموثّق. عبارة «أفضل» صيغة بحث شائعة وليست تصنيفًا علاجيًا.`,
     },
     {
-      q: `أي مدن في الهند تضم ${roleMany}؟`,
+      q: `أي مدن في الهند تضم ${roleGenitive}؟`,
       a: cityList
         ? `يظهر ${roleMany} المدرجون حاليًا في ${cityList}. الأعداد حقائق دليل وليست درجات جودة.`
-        : `لا توجد حاليًا مدينة بـ${roleOne} مدرج في هذا الكتالوج.`,
+        : `لا توجد حاليًا مدينة فيها ${roleOne} مدرج في هذا الكتالوج.`,
     },
     {
       q: `ما ${careItemsAr} المرتبطة بهذا التخصص؟`,
       a: procedureList
-        ? `يربط الكتالوج حاليًا ${roleMany} بـ${procedureList}. تُنشر صفحات الإجراء عندما تتوفر علاقات أطباء كافية.`
+        ? `يربط الكتالوج حاليًا ${roleGenitive} بالإجراءات التالية: ${procedureList}. تُنشر صفحات الإجراء عندما تتوفر علاقات أطباء كافية.`
         : `لا يوجد حاليًا إجراء مرتبط بعلاقة طبيب موثّقة لهذا التخصص.`,
     },
     {
       q: `أي مستشفيات يرتبط بها ${roleMany}؟`,
       a: hospitalList
         ? `المستشفيات ذات العلاقات الحالية تشمل ${hospitalList}. يبقى ملف المستشفى الصفحة القانونية للحرم.`
-        : `لا يوجد حاليًا مستشفى مرتبط بـ${roleOne} لهذه التصفية.`,
+        : `لا يوجد حاليًا مستشفى مرتبط عبر ${roleOne} لهذه التصفية.`,
     },
     {
-      q: `كيف أقارن بين ${roleMany}؟`,
+      q: `كيف أقارن بين ${roleGenitive}؟`,
       a: "استخدم الملفات لمقارنة الخبرة والمؤهلات والمستشفى والمدينة والإجراءات الموثّقة. المقارنة تعتمد على حقول الكتالوج فقط.",
     },
     {
@@ -168,8 +169,8 @@ export function buildArabicSpecialtyFaqs(facts: ArabicSpecialtyFaqFacts): { q: s
 
   if (costHref) {
     faqs.splice(5, 0, {
-      q: `أين أجد أدلة تكلفة ${withLam(specialtyAr)}؟`,
-      a: `استخدم دليل التكلفة المرتبط بـ${specialtyAr} لنطاقات التخطيط. الأرقام ليست عرض سعر شخصيًا، والعرض الكتابي يصدر بعد مراجعة السجلات.`,
+      q: `أين أجد أدلة تكلفة ${specialtyAr}؟`,
+      a: `استخدم دليل تكلفة ${specialtyAr} لنطاقات التخطيط. الأرقام ليست عرض سعر شخصيًا، والعرض الكتابي يصدر بعد مراجعة السجلات.`,
     });
   }
 

@@ -19,7 +19,7 @@ import {
 import type { Doctor } from "@/lib/doctors";
 import { paginateDoctors, uniqueDoctorsSorted } from "@/lib/doctors";
 import type { Hospital } from "@/lib/hospitals";
-import { countedNoun, genitivePlural } from "@/lib/i18n/arabic-grammar";
+import { countedNoun, genitivePlural, withLam } from "@/lib/i18n/arabic-grammar";
 import {
   buildArabicSpecialtyFaqs,
   joinArabicList,
@@ -136,12 +136,13 @@ export function buildArabicSpecialtyDirectory(
 
   const specialtyAr = taxonomyLabel(specialtyName, "ar");
   const { one: roleOne, many: roleMany } = roleForms(specialtyName, specialtyTaxon.slug);
+  const roleGenitive = genitivePlural(roleMany);
   const doctors = uniqueDoctorsSorted(filterDoctors(query, rows));
   const matched = uniqueDoctorsSorted(applyDoctorListingExtras(doctors, extras));
   const paging = paginateDoctors(matched, page);
   const cityAr = query.city ? taxonomyLabel(query.city, "ar") : undefined;
   const place = cityAr ? `${cityAr}، الهند` : "الهند";
-  const heading = `أفضل ${genitivePlural(roleMany)} في ${place}`;
+  const heading = `أفضل ${roleGenitive} في ${place}`;
   const path = doctorsPath(query);
   const indiaHref = doctorsPath({ destination: "India", specialty: specialtyName });
   const countryDoctors = uniqueDoctorsSorted(
@@ -209,20 +210,20 @@ export function buildArabicSpecialtyDirectory(
     "يعتمد هذا الدليل على بيانات الكتالوج المهنية وعلى علاقات التخصص والإجراء الدقيقة. وهو ليس تصنيفًا طبيًا ولا ضمانًا للتوافر ولا بديلًا عن مراجعة الحالة لدى طبيب مؤهل.";
 
   const lede = cityAr
-    ? `دليل ${roleMany} في ${place}، مبني على الملفات المنشورة وعلاقات الإجراءات الموثّقة. ${selectionNote}`
-    : `هذا دليل GAF Healthcare لـ${roleMany} المدرجين في الهند، مع مرشّحات للمدينة والمستشفى ولعلاقات الإجراءات الموثّقة. ${selectionNote}`;
+    ? `دليل ${roleGenitive} في ${place}، مبني على الملفات المنشورة وعلاقات الإجراءات الموثّقة. ${selectionNote}`
+    : `هذا دليل GAF Healthcare ${withLam(roleGenitive)} المدرجين في الهند، مع مرشّحات للمدينة والمستشفى ولعلاقات الإجراءات الموثّقة. ${selectionNote}`;
 
   const description = cityAr
-    ? `راجع ${roleMany} في ${cityAr}، الهند. قارن المؤهلات والمستشفيات والإجراءات المرتبطة بالملفات المنشورة، واطلب مساعدة في مراجعة الحالة قبل السفر.`
-    : `راجع ${countedNoun(doctorCount, "record")} من ${roleMany} المدرجين في الهند. أعداد المدن والإجراءات تأتي من علاقات الكتالوج نفسها التي تبني هذه القائمة.`;
+    ? `راجع ${roleGenitive} في ${cityAr}، الهند. قارن المؤهلات والمستشفيات والإجراءات المرتبطة بالملفات المنشورة، واطلب مساعدة في مراجعة الحالة قبل السفر.`
+    : `راجع ${countedNoun(doctorCount, "record")} من ${roleGenitive} المدرجين في الهند. أعداد المدن والإجراءات تأتي من علاقات الكتالوج نفسها التي تبني هذه القائمة.`;
 
   const techniqueClause = procedureList ? ` الإجراءات المرتبطة بالملفات الحالية تشمل ${procedureList}.` : "";
   const answer =
     doctorCount === 0
-      ? `لا تتوفر حاليًا ملفات منشورة لـ${roleMany} تطابق عوامل التصفية هذه. راجع دليل الهند أو اطلب مساعدة في مراجعة السجلات.`
+      ? `لا تتوفر حاليًا ملفات منشورة لـ${roleGenitive} تطابق عوامل التصفية هذه. راجع دليل الهند أو اطلب مساعدة في مراجعة السجلات.`
       : cityAr
         ? `يعرض دليل ${place} ${countedNoun(doctorCount, "publishedDoctor")} في تخصص ${specialtyAr} عبر ${countedNoun(hospitalCount, "campus")}.${techniqueClause} اختيار الطبيب يعتمد على التشخيص والخطة المقترحة وتوصية الفريق المعالج بعد مراجعة السجلات.`
-        : `يساعدك دليل ${roleMany} في الهند على استكشاف الأطباء والمستشفيات والمدن المتاحة. يضم الدليل حاليًا ${countedNoun(doctorCount, "publishedDoctor")} في ${countedNoun(cityCount, "city")} و${countedNoun(hospitalCount, "hospital")}، ضمن ${visibleCityList || cityList}.${techniqueClause} يمكنك التصفية حسب المدينة أو المستشفى أو الإجراء، ثم طلب المساعدة في مراجعة الخيارات قبل السفر.`;
+        : `يساعدك دليل ${roleGenitive} في الهند على استكشاف الأطباء والمستشفيات والمدن المتاحة. يضم الدليل حاليًا ${countedNoun(doctorCount, "publishedDoctor")} في ${countedNoun(cityCount, "city")} و${countedNoun(hospitalCount, "hospital")}، ضمن ${visibleCityList || cityList}.${techniqueClause} يمكنك التصفية حسب المدينة أو المستشفى أو الإجراء، ثم طلب المساعدة في مراجعة الخيارات قبل السفر.`;
 
   const facts =
     doctorCount === 0
@@ -289,7 +290,7 @@ export function buildArabicSpecialtyDirectory(
 
   const treatmentGuides: ArabicSpecialtyLink[] = [
     {
-      name: `دليل علاج ${specialtyAr}`,
+      name: `دليل ${specialtyAr}`,
       href: costsFilterPath({ destination: "India", specialty: specialtyName }),
     },
   ];
