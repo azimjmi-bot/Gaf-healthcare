@@ -1,6 +1,10 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { LOCALE_HEADER, PATH_HEADER, isTargetLocale } from "@/lib/i18n/languages";
-import { LEGACY_GONE_HTML, isLegacyGonePath } from "@/lib/legacy-urls";
+import { resolveLegacyEntityPath } from "@/lib/legacy-entity";
+import { LEGACY_GONE_HTML, isLegacyGonePath, isLegacyWordpressQuery } from "@/lib/legacy-urls";
+
+const APEX_HOST = "gaf.healthcare";
+const WWW_HOST = `www.${APEX_HOST}`;
 
 const CMS_COOKIE = "gaf_cms";
 
@@ -96,18 +100,45 @@ function catalogCanonicalRedirect(request: NextRequest) {
   return NextResponse.redirect(url, 301);
 }
 
+function wwwToApexRedirect(request: NextRequest) {
+  const host = request.headers.get("host")?.split(":")[0]?.toLowerCase();
+  if (host !== WWW_HOST) return null;
+  const url = new URL(request.url);
+  url.hostname = APEX_HOST;
+  url.protocol = "https:";
+  return NextResponse.redirect(url, 301);
+}
+
 export async function proxy(request: NextRequest) {
+  const wwwRedirect = wwwToApexRedirect(request);
+  if (wwwRedirect) return wwwRedirect;
+
   const { pathname } = request.nextUrl;
   const parts = pathname.split("/").filter(Boolean);
   const head = parts[0];
 
+  if (isLegacyWordpressQuery(request.nextUrl.searchParams)) return legacyGone();
   if (isLegacyGonePath(pathname)) return legacyGone();
+  const entityDecision = resolveLegacyEntityPath(pathname);
+  if (entityDecision?.kind === "gone") return legacyGone();
+  if (entityDecision?.kind === "redirect") {
+    const url = request.nextUrl.clone();
+    url.pathname = entityDecision.destination;
+    return NextResponse.redirect(url, 301);
+  }
   const parenRedirect = catalogCanonicalRedirect(request);
   if (parenRedirect) return parenRedirect;
 
   if (head && isTargetLocale(head)) {
     const rest = parts.length > 1 ? `/${parts.slice(1).join("/")}` : "/";
     if (isLegacyGonePath(rest)) return legacyGone();
+    const localeEntity = resolveLegacyEntityPath(rest);
+    if (localeEntity?.kind === "gone") return legacyGone();
+    if (localeEntity?.kind === "redirect") {
+      const url = request.nextUrl.clone();
+      url.pathname = `/${head}${localeEntity.destination}`;
+      return NextResponse.redirect(url, 301);
+    }
     if (rest.startsWith("/cms") || rest.startsWith("/api")) {
       const url = request.nextUrl.clone();
       url.pathname = rest;
@@ -129,6 +160,22 @@ export async function proxy(request: NextRequest) {
 
   const isCms = pathname.startsWith("/cms") || pathname.startsWith("/api/cms");
   if (!isCms) {
+    // OpenNext carries a rewrite out as a second fetch into this worker. That
+    // request's URL is the unprefixed path, so a second pass would mark it
+    // English and serve that document at the Arabic URL. The first pass already
+    // stored the locale on x-gaf-locale / x-gaf-path. A browser request does
+    // not send those headers, and Hostinger runs this proxy once.
+    const rewrittenLocale = request.headers.get(LOCALE_HEADER);
+    const rewrittenPath = request.headers.get(PATH_HEADER);
+    // CF-Worker is set by Cloudflare on the rewrite's second fetch and is
+    // not a header a visitor can keep. Honouring x-gaf-locale without it
+    // would let a client render Arabic at an English URL and skip nothing
+    // the Worker gate can see. Hostinger never sends this header; it runs
+    // the proxy once.
+    const fromWorker = Boolean(request.headers.get("cf-worker")?.trim());
+    if (fromWorker && rewrittenPath && rewrittenLocale && isTargetLocale(rewrittenLocale)) {
+      return withLocale(request, rewrittenLocale);
+    }
     return withLocale(request, "en");
   }
 
