@@ -1,34 +1,85 @@
-name: Deploy to Production
+# Historical / emergency Hostinger Node SSH deploy.
+#
+# Live production for gaf.healthcare is Cloudflare Workers + OpenNext
+# (see deploy-architecture investigation). This workflow must NOT run on
+# every push to main. It is retained for documented emergency fallback only
+# and requires explicit workflow_dispatch plus a protected "production"
+# environment. Do not add SSH credentials unless Hostinger is confirmed as
+# an active fallback origin.
+
+name: Deploy to Production (Hostinger SSH — gated)
 
 on:
-  push:
-    branches:
-      - main
+  workflow_dispatch:
+    inputs:
+      confirm_hostinger_fallback:
+        description: "Type hostinger-fallback to acknowledge this is NOT the live Cloudflare path"
+        required: true
+        type: string
+
+concurrency:
+  group: production-deploy-hostinger
+  cancel-in-progress: false
 
 jobs:
   deploy:
-    name: SSH deploy to Hostinger VPS
+    name: SSH deploy to Hostinger VPS (emergency only)
     runs-on: ubuntu-latest
+    environment: production
     steps:
+      - name: Confirm intentional Hostinger fallback
+        run: |
+          set -euo pipefail
+          if [ "${{ inputs.confirm_hostinger_fallback }}" != "hostinger-fallback" ]; then
+            echo "::error::Refusing Hostinger deploy. Live production is Cloudflare Workers + OpenNext. Re-run with confirm_hostinger_fallback=hostinger-fallback only for approved emergency fallback."
+            exit 1
+          fi
+
+      - name: Validate required secrets and variables
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          APP_DIR: ${{ vars.APP_DIR }}
+        run: |
+          set -euo pipefail
+          missing=0
+          for name in SSH_HOST SSH_USER SSH_PRIVATE_KEY APP_DIR; do
+            eval "val=\${$name-}"
+            if [ -z "$val" ]; then
+              echo "::error::Missing required Hostinger deploy setting: $name (configure Environment 'production' only if this fallback is approved)"
+              missing=1
+            else
+              echo "OK: $name is set (value not shown)"
+            fi
+          done
+          if [ "$missing" -ne 0 ]; then
+            exit 1
+          fi
+
       - name: Deploy via SSH
         uses: appleboy/ssh-action@v1.2.0
         with:
           host: ${{ secrets.SSH_HOST }}
           username: ${{ secrets.SSH_USER }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
-          port: ${{ secrets.SSH_PORT || 22 }}
+          port: ${{ vars.SSH_PORT || 22 }}
+          # Pass APP_DIR as an env for the remote script without printing it in logs via set -x.
+          envs: APP_DIR
           script: |
-            set -e
-            cd ${{ secrets.APP_DIR }}
+            set -euo pipefail
+            cd "$APP_DIR"
             git pull origin main
-            npm ci --omit=dev
+            npm ci
             npm run build
-            # Restart — use whichever process manager is running the app
-            if command -v pm2 &>/dev/null; then
+            if command -v pm2 >/dev/null; then
               pm2 restart all
             elif systemctl is-active --quiet gaf-healthcare; then
               sudo systemctl restart gaf-healthcare
             else
-              echo "WARNING: could not detect process manager. Restart the app manually."
+              echo "ERROR: no process manager detected (pm2 / gaf-healthcare)" >&2
+              exit 1
             fi
-            echo "Deploy complete."
+            echo "Hostinger fallback deploy complete."
+        env:
+          APP_DIR: ${{ vars.APP_DIR }}
