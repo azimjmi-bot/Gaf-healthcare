@@ -127,7 +127,7 @@ export function ArabicSpecialtySsrDocument({
           hospitalItemListJsonLd(
             data.hospitals.map((row) => row.hospital),
             {
-              name: `مستشفيات مرتبطة بـ${data.specialtyAr}`,
+              name: `مستشفيات مرتبطة ${withBa(data.specialtyAr)}`,
               path: data.path,
               locale: "ar",
             },
