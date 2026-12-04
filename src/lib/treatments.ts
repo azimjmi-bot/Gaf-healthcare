@@ -7,6 +7,13 @@ import { PEDIATRIC_ORTHOPAEDIC_COST, PEDIATRIC_ORTHOPAEDIC_SUMMARIES } from "@/l
 import { ORTHOPEDICS_CLUSTER_BY_PROCEDURE, ORTHOPEDICS_COST, ORTHOPEDICS_SUMMARIES } from "@/lib/orthopedics-costs";
 import { OPHTHALMOLOGY_CLUSTER_BY_PROCEDURE, OPHTHALMOLOGY_COST, OPHTHALMOLOGY_SUMMARIES } from "@/lib/ophthalmology-costs";
 import { GYNECOLOGY_CLUSTER_BY_PROCEDURE, GYNECOLOGY_CONDITIONS, GYNECOLOGY_COST, GYNECOLOGY_SUMMARIES } from "@/lib/gynecology-costs";
+import { DENTISTRY_CLUSTER_BY_PROCEDURE, DENTISTRY_CONDITIONS, DENTISTRY_COST, DENTISTRY_SUMMARIES } from "@/lib/dentistry-costs";
+import {
+  INFERTILITY_IVF_CLUSTER_BY_PROCEDURE,
+  INFERTILITY_IVF_CONDITIONS,
+  INFERTILITY_IVF_COST,
+  INFERTILITY_IVF_SUMMARIES,
+} from "@/lib/infertility-ivf-costs";
 import { NEUROSURGERY_CLUSTER_BY_PROCEDURE, NEUROSURGERY_CONDITIONS, NEUROSURGERY_COST, NEUROSURGERY_SHARED, NEUROSURGERY_SUMMARIES } from "@/lib/neurosurgery-costs";
 import { NEUROLOGY_CLUSTER_BY_PROCEDURE, NEUROLOGY_CONDITIONS, NEUROLOGY_COST, NEUROLOGY_SHARED, NEUROLOGY_SUMMARIES } from "@/lib/neurology-costs";
 import { NEPHROLOGY_CLUSTER_BY_PROCEDURE, NEPHROLOGY_CONDITIONS, NEPHROLOGY_COST, NEPHROLOGY_SHARED, NEPHROLOGY_SUMMARIES } from "@/lib/nephrology-costs";
@@ -23,6 +30,7 @@ import { MEDICAL_COST, MEDICAL_SUMMARIES } from "@/lib/medical-costs";
 import { hospitals } from "@/lib/hospitals";
 import { pediatricHematologyImage } from "@/lib/treatment-images";
 import { SURGICAL_COST, SURGICAL_SUMMARIES } from "@/lib/surgical-costs";
+import { RADIATION_COST } from "@/lib/treatment-cost-ranges";
 import {
   SURGICAL_GASTROENTEROLOGY_PROCEDURES,
   UROLOGY_PROCEDURES,
@@ -32,6 +40,8 @@ import {
   ORTHOPEDICS_PROCEDURES,
   OPHTHALMOLOGY_PROCEDURES,
   GYNECOLOGY_PROCEDURES,
+  DENTISTRY_PROCEDURES,
+  INFERTILITY_IVF_PROCEDURES,
   NEUROSURGERY_PROCEDURES,
   NEUROLOGY_PROCEDURES,
   NEPHROLOGY_PROCEDURES,
@@ -73,9 +83,7 @@ export type Treatment = {
   replaceGuide?: boolean;
 };
 
-export function treatmentMatchesSpecialty(t: Treatment, specialtySlug: string) {
-  return t.specialtySlugs.includes(specialtySlug);
-}
+export { treatmentMatchesSpecialty } from "@/lib/treatment-specialty";
 
 function slugsForProcedureName(name: string) {
   const row = getProcedure(name);
@@ -94,84 +102,6 @@ function hospitalSlugsForProcedure(name: string) {
     .map((h) => h.slug);
   return matched.length ? matched : hospitals.map((h) => h.slug);
 }
-
-const RADIATION_COST: Record<string, { us: string; partner: string; stay: string }> = {
-  "External Beam Radiotherapy (EBRT)": {
-    us: "$12,000–$25,000",
-    partner: "$1,000–$6,000+",
-    stay: "15–35 sessions typical · 4–7 weeks",
-  },
-  "3D Conformal Radiotherapy (3D-CRT)": {
-    us: "$14,000–$28,000",
-    partner: "$700–$2,500+",
-    stay: "15–35 sessions typical · usually outpatient",
-  },
-  "Intensity-Modulated Radiotherapy (IMRT)": {
-    us: "$18,000–$40,000",
-    partner: "$6,500–$14,500",
-    stay: "4–7 weeks of fractions",
-  },
-  "Image-Guided Radiotherapy (IGRT)": {
-    us: "$20,000–$45,000",
-    partner: "$7,200–$16,000",
-    stay: "4–7 weeks of fractions",
-  },
-  "Stereotactic Radiosurgery (SRS)": {
-    us: "$25,000–$55,000",
-    partner: "$8,500–$18,000",
-    stay: "1–5 sessions",
-  },
-  "Stereotactic Body Radiotherapy (SBRT)": {
-    us: "$22,000–$50,000",
-    partner: "$8,000–$17,500",
-    stay: "1–5 sessions",
-  },
-  CyberKnife: {
-    us: "$30,000–$70,000",
-    partner: "$11,000–$24,000",
-    stay: "1–5 sessions",
-  },
-  "Gamma Knife": {
-    us: "$28,000–$65,000",
-    partner: "$10,500–$22,000",
-    stay: "1 session typical",
-  },
-  "Proton Beam Therapy": {
-    us: "$90,000–$180,000",
-    partner: "$28,000–$55,000",
-    stay: "4–8 weeks of fractions",
-  },
-  Brachytherapy: {
-    us: "$15,000–$35,000",
-    partner: "$5,500–$13,000",
-    stay: "1–7 nights",
-  },
-  "Intracavitary Brachytherapy": {
-    us: "$16,000–$38,000",
-    partner: "$6,000–$14,000",
-    stay: "1–7 nights",
-  },
-  "Interstitial Brachytherapy": {
-    us: "$18,000–$42,000",
-    partner: "$6,800–$15,500",
-    stay: "2–8 nights",
-  },
-  "Plaque Brachytherapy": {
-    us: "$20,000–$45,000",
-    partner: "$7,500–$16,000",
-    stay: "3–7 nights",
-  },
-  "Intraoperative Radiotherapy (IORT)": {
-    us: "$22,000–$48,000",
-    partner: "$8,200–$17,000",
-    stay: "Tied to theatre stay",
-  },
-  "Total Body Irradiation (TBI)": {
-    us: "$35,000–$80,000",
-    partner: "$12,000–$28,000",
-    stay: "By transplant protocol",
-  },
-};
 
 const EBRT_COPY = {
   summary:
@@ -984,6 +914,89 @@ const gynecologyTreatments: Treatment[] = GYNECOLOGY_PROCEDURES.filter(
   };
 });
 
+const DENTISTRY_IMAGE =
+  "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=1600&q=80";
+
+const DENTISTRY_INCLUDES = [
+  "Dentistry consultation and records review",
+  "Named dentist on camera before travel",
+  "Imaging, models or digital scans as indicated",
+  "Materials, lab work and staged visits as quoted",
+  "Discharge summary to your home dentist",
+];
+
+const dentistryTreatments: Treatment[] = DENTISTRY_PROCEDURES.map((name) => {
+  const cost = DENTISTRY_COST[name];
+  if (!cost) throw new Error(`Missing dentistry cost for ${name}`);
+  const slug = toSlug(name);
+  const cluster = DENTISTRY_CLUSTER_BY_PROCEDURE[name] ?? "Dentistry";
+  return {
+    slug,
+    name,
+    category: cluster,
+    specialtySlug: "dentistry",
+    specialtySlugs: slugsForProcedureName(name),
+    procedureSlug: slug,
+    summary:
+      DENTISTRY_SUMMARIES[name] ??
+      `Dentistry — ${name} at partner campuses with a named dentist before you travel.`,
+    image: DENTISTRY_IMAGE,
+    usRange: cost.us,
+    partnerRange: cost.partner,
+    stay: cost.stay,
+    hospitalSlugs: hospitalSlugsForProcedure(name),
+    conditions: DENTISTRY_CONDITIONS,
+    procedures: [name],
+    includes: DENTISTRY_INCLUDES,
+    notes:
+      "Indicative planning ranges, not quotations. The named dentist confirms imaging, materials and an itemized hospital or clinic price after records review.",
+  };
+});
+
+const INFERTILITY_IVF_IMAGE =
+  "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1600&q=80";
+
+const INFERTILITY_IVF_INCLUDES = [
+  "Fertility specialist consultation and records review",
+  "Named fertility specialist on camera before travel",
+  "Monitoring scans and hormone tests as indicated",
+  "Laboratory, medications and cryostorage steps as quoted",
+  "Discharge summary to your home fertility or obstetric team",
+];
+
+const INFERTILITY_IVF_ONLY = INFERTILITY_IVF_PROCEDURES.filter((name) => {
+  const row = getProcedure(name);
+  return row?.specialtySlugs[0] === "infertility-ivf";
+});
+
+const infertilityIvfTreatments: Treatment[] = INFERTILITY_IVF_ONLY.map((name) => {
+  const cost = INFERTILITY_IVF_COST[name];
+  if (!cost) throw new Error(`Missing infertility/IVF cost for ${name}`);
+  const slug = toSlug(name);
+  const cluster = INFERTILITY_IVF_CLUSTER_BY_PROCEDURE[name] ?? "Infertility & IVF";
+  return {
+    slug,
+    name,
+    category: cluster,
+    specialtySlug: "infertility-ivf",
+    specialtySlugs: slugsForProcedureName(name),
+    procedureSlug: slug,
+    summary:
+      INFERTILITY_IVF_SUMMARIES[name] ??
+      `Infertility & IVF — ${name} at partner campuses with a named fertility specialist before you travel.`,
+    image: INFERTILITY_IVF_IMAGE,
+    usRange: cost.us,
+    partnerRange: cost.partner,
+    stay: cost.stay,
+    hospitalSlugs: hospitalSlugsForProcedure(name),
+    conditions: INFERTILITY_IVF_CONDITIONS,
+    procedures: [name],
+    includes: INFERTILITY_IVF_INCLUDES,
+    notes:
+      "Indicative planning ranges, not quotations. The named fertility specialist confirms protocol, laboratory scope and an itemized hospital or clinic price after records review.",
+  };
+});
+
 const NEUROSURGERY_IMAGE =
   "https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=1600&q=80";
 
@@ -1134,6 +1147,8 @@ export const catalogTreatments: Treatment[] = [
   ...orthopedicsTreatments,
   ...ophthalmologyTreatments,
   ...gynecologyTreatments,
+  ...infertilityIvfTreatments,
+  ...dentistryTreatments,
   ...neurosurgeryTreatments,
   ...neurologyTreatments,
   ...nephrologyTreatments,

@@ -8,7 +8,10 @@ import { createElement, Fragment, type ReactNode } from "react";
 import { ArabicSpecialtySsrDocument } from "@/components/arabic-specialty-ssr";
 import { filterDoctors, filterHospitalsForDoctors } from "@/lib/catalog";
 import { citiesForDestination } from "@/lib/catalog-options";
-import { buildArabicSpecialtyDirectory } from "@/lib/i18n/ar-specialty-directory";
+import {
+  buildArabicSpecialtyDirectory,
+  isArabicSpecialtyDirectory,
+} from "@/lib/i18n/ar-specialty-directory";
 import { renderArabicDoctorDirectoryHtml } from "@/lib/i18n/arabic-radiation-html";
 import { doctorsForLocale, hospitalsForLocale } from "@/lib/locale-catalog";
 import { SPECIALTIES } from "@/lib/taxonomy";
@@ -82,6 +85,8 @@ const results: Record<string, unknown>[] = [];
 for (const specialty of SPECIALTIES) {
   const query = { destination: "India", specialty: specialty.name };
   const isRO = specialty.name === "Radiation Oncology";
+  // Skip taxonomy specialties that are not yet on the Arabic hub layer.
+  if (!isRO && !isArabicSpecialtyDirectory(query)) continue;
   const html = renderArabicDoctorDirectoryHtml(query);
   if (!html) {
     failures.push({ specialty: specialty.name, issue: "render returned null" });

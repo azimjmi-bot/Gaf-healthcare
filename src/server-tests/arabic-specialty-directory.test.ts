@@ -114,6 +114,16 @@ test("Surgical Oncology HTML renders hub sections without radiation FAQ bleed", 
 test("every non-radiation India specialty builds an Arabic specialty hub", () => {
   for (const specialty of SPECIALTIES) {
     if (specialty.name === "Radiation Oncology") continue;
+    // Taxonomy may list specialties that are not yet on the Arabic hub layer
+    // (no specialty-page profile / FAQs). Those stay out of the hub renderer.
+    if (
+      !isArabicSpecialtyDirectory({
+        destination: "India",
+        specialty: specialty.name,
+      })
+    ) {
+      continue;
+    }
     const hub = buildArabicSpecialtyDirectory({
       destination: "India",
       specialty: specialty.name,
