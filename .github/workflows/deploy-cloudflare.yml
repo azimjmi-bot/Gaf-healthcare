@@ -70,10 +70,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node 20
+      - name: Setup Node 22
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          # Wrangler ^4.158 requires Node >=22.12.0 (see node_modules/wrangler package engines).
+          # One setup step covers npm ci, cf:build, wrangler deploy, and version stamp.
+          node-version: "22"
           cache: npm
 
       - name: Validate Cloudflare credentials and tooling
