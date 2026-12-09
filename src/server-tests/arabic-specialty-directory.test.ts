@@ -109,6 +109,9 @@ test("Surgical Oncology HTML renders hub sections without radiation FAQ bleed", 
   assert.match(served, /rel="canonical" href="https:\/\/gaf.healthcare\/ar\/doctors\/india\/surgical-oncology"/);
   assert.match(served, /id="specialty-procedures"/);
   assert.doesNotMatch(served, /كيف أختار طبيب علاج الأورام بالإشعاع/);
+  assert.equal((served.match(/class="wa-float"/g) || []).length, 1);
+  assert.match(served, /wa\.me\/919044346292\?text=/);
+  assert.match(served, /%D8%A7%D8%B3%D9%85%20%D8%A7%D9%84%D9%85%D8%B1%D9%8A%D8%B6%20%D8%A7%D9%84%D9%83%D8%A7%D9%85%D9%84/);
 });
 
 test("every non-radiation India specialty builds an Arabic specialty hub", () => {

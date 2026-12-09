@@ -23,6 +23,8 @@ import type { CatalogQuery } from "@/lib/catalog";
 import { localePath } from "@/lib/i18n/path";
 import { SITE_ORIGIN } from "@/lib/i18n/metadata";
 import { consultToWhatsappHref } from "@/lib/site";
+import { arabicWhatsAppFloatMarkup } from "@/lib/whatsapp-enquiry";
+import { uiCatalogFor } from "@/lib/i18n/ui-catalogs";
 import { toSlug } from "@/lib/taxonomy";
 import { TtlLru } from "@/lib/ttl-lru";
 
@@ -57,8 +59,18 @@ function directoryStyleTag() {
       directoryCss = null;
     }
   }
-  if (directoryCss === null) return `<link rel="stylesheet" href="/${DIRECTORY_CSS_FILE}?v=10"/>`;
+  if (directoryCss === null) return `<link rel="stylesheet" href="/${DIRECTORY_CSS_FILE}?v=11"/>`;
   return `<style>${directoryCss.replace(/<\/style/gi, "<\\/style")}</style>`;
+}
+
+function arabicDirectoryWhatsAppFloat() {
+  const t = uiCatalogFor("ar");
+  return arabicWhatsAppFloatMarkup({
+    title: t["wa.floatTitle"] || "الدردشة على واتساب",
+    status: t["wa.floatStatus"] || "متصل الآن",
+    sla: t["wa.floatSla"] || "الرد خلال نحو 15 دقيقة",
+    aria: t["wa.floatAria"] || "الدردشة مع GAF Healthcare على واتساب",
+  });
 }
 
 /**
@@ -158,6 +170,7 @@ ${directoryStyleTag()}
 <footer>
   <p>GAF Healthcare ليست مستشفى ولا تقدّم مشورة طبية. القرارات السريرية لكم وللطبيب المرخّص الذي تختارونه.</p>
 </footer>
+${arabicDirectoryWhatsAppFloat()}
 </body>
 </html>`;
 }
