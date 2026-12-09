@@ -5,9 +5,7 @@ import type { AppLocale } from "@/lib/i18n/languages";
  * Patient-enquiry templates for the floating WhatsApp CTA.
  * Visitors review and send manually in WhatsApp — the site never auto-sends.
  */
-export const WHATSAPP_ENQUIRY_MESSAGE_EN = `Hello GAF Healthcare Team,
-
-I would like assistance with medical treatment.
+export const WHATSAPP_ENQUIRY_MESSAGE_EN = `I would like assistance with medical treatment.
 
 1. Patient's full name:
 2. Patient's age:
@@ -17,9 +15,7 @@ I would like assistance with medical treatment.
 
 Please guide me regarding treatment options and the next steps.`;
 
-export const WHATSAPP_ENQUIRY_MESSAGE_AR = `مرحباً بفريق GAF Healthcare،
-
-أود الحصول على المساعدة بشأن العلاج الطبي.
+export const WHATSAPP_ENQUIRY_MESSAGE_AR = `أود الحصول على المساعدة بشأن العلاج الطبي.
 
 1. اسم المريض الكامل:
 2. عمر المريض:

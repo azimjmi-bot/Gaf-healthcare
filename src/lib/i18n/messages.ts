@@ -314,7 +314,7 @@ export const UI_MESSAGE_FIELDS: Record<string, string> = {
   "wa.floatSla": "replies in ~15 min",
   "wa.floatAria": "Chat with GAF Healthcare on WhatsApp",
   "wa.floatMessage":
-    "Hello GAF Healthcare Team,\n\nI would like assistance with medical treatment.\n\n1. Patient's full name:\n2. Patient's age:\n3. City and country:\n4. Medical condition / treatment required:\n5. Do you have medical reports? Yes / No\n\nPlease guide me regarding treatment options and the next steps.",
+    "I would like assistance with medical treatment.\n\n1. Patient's full name:\n2. Patient's age:\n3. City and country:\n4. Medical condition / treatment required:\n5. Do you have medical reports? Yes / No\n\nPlease guide me regarding treatment options and the next steps.",
   "a11y.home": "GAF Healthcare — home",
   "a11y.close": "Close",
   "a11y.breadcrumb": "Breadcrumb",

@@ -30,6 +30,10 @@ test("English and Arabic float links use the shared number and URL-encoded quest
   const arText = decodeURIComponent(ar.slice(ar.indexOf("text=") + 5));
   assert.equal(enText, WHATSAPP_ENQUIRY_MESSAGE_EN);
   assert.equal(arText, WHATSAPP_ENQUIRY_MESSAGE_AR);
+  assert.match(enText, /^I would like assistance with medical treatment\./);
+  assert.match(arText, /^أود الحصول على المساعدة بشأن العلاج الطبي\./);
+  assert.doesNotMatch(enText, /Hello GAF Healthcare Team/);
+  assert.doesNotMatch(arText, /GAF Healthcare/);
   assert.match(enText, /Patient's full name:/);
   assert.match(arText, /اسم المريض الكامل:/);
   assert.equal(whatsappEnquiryMessage("fr"), WHATSAPP_ENQUIRY_MESSAGE_EN);
