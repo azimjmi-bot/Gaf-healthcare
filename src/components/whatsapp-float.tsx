@@ -1,7 +1,8 @@
 import { WhatsAppIcon } from "@/components/whatsapp-icon";
 import { localizeMessages } from "@/lib/i18n/localize";
 import { getRequestLocale, getRequestPath } from "@/lib/i18n/request";
-import { isPublicWhatsAppFloatPath, whatsappHref } from "@/lib/site";
+import { isPublicWhatsAppFloatPath } from "@/lib/site";
+import { whatsappEnquiryHref } from "@/lib/whatsapp-enquiry";
 
 export async function WhatsAppFloat() {
   const pathname = await getRequestPath();
@@ -12,7 +13,7 @@ export async function WhatsAppFloat() {
   return (
     <a
       className="wa-float"
-      href={whatsappHref(t["wa.floatMessage"])}
+      href={whatsappEnquiryHref(locale)}
       target="_blank"
       rel="noreferrer noopener"
       aria-label={t["wa.floatAria"]}
