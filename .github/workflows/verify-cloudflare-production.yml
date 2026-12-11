@@ -1,0 +1,221 @@
+# Read-only verification of GitHub Environment "production" Cloudflare credentials.
+#
+# Restrictions:
+# - workflow_dispatch only (never push / pull_request / schedule / release)
+# - main branch only
+# - GitHub Environment "production"
+# - No deploy, rollback, DNS, Workers mutate, R2, KV, D1, or content stamping
+#
+# Required Environment secrets:
+# - CLOUDFLARE_API_TOKEN
+# - CLOUDFLARE_ACCOUNT_ID
+
+name: Verify Cloudflare Production Credentials
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: verify-cloudflare-production
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: Read-only Cloudflare auth check
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      contents: read
+    steps:
+      - name: Enforce main branch
+        run: |
+          set -euo pipefail
+          if [ "${{ github.ref }}" != "refs/heads/main" ]; then
+            echo "::error::Refusing verification from '${{ github.ref }}'. Run this workflow from main only."
+            exit 1
+          fi
+          echo "OK: running on main"
+
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node 22
+        uses: actions/setup-node@v4
+        with:
+          # Match deploy-cloudflare.yml / wrangler engines (Node >= 22.12).
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify Cloudflare production credentials (read-only)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          # Do not enable shell tracing (no set -x). Secrets stay in env only.
+          missing=0
+          for name in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID; do
+            eval "val=\${$name-}"
+            if [ -z "$val" ]; then
+              echo "::error::Missing required secret: $name (Environment 'production')"
+              missing=1
+            else
+              echo "OK: $name is set (value not shown)"
+            fi
+          done
+          [ "$missing" -eq 0 ]
+
+          expected_suffix="cd74"
+          expected_id_len="${#CLOUDFLARE_ACCOUNT_ID}"
+          if [ "$expected_id_len" -lt 4 ]; then
+            echo "::error::CLOUDFLARE_ACCOUNT_ID is unexpectedly short (length check only; value not shown)"
+            exit 1
+          fi
+          expected_suffix_actual="${CLOUDFLARE_ACCOUNT_ID: -4}"
+          if [ "$expected_suffix_actual" != "$expected_suffix" ]; then
+            echo "::error::CLOUDFLARE_ACCOUNT_ID does not end in ${expected_suffix} (got …${expected_suffix_actual})"
+            exit 1
+          fi
+          echo "OK: CLOUDFLARE_ACCOUNT_ID suffix is …${expected_suffix}"
+
+          # Primary check: repository Wrangler, credentials via env (not argv).
+          # --json is machine-readable and exits non-zero when unauthenticated.
+          whoami_json="$(npx wrangler whoami --json)"
+
+          # Parse + cross-check without printing token or full account IDs.
+          # Also call Cloudflare read-only token verify + account identity APIs
+          # via Node so Authorization never appears on a process argv.
+          VERIFY_WHOAMI_JSON="$whoami_json" node <<'NODE'
+          const expectedId = process.env.CLOUDFLARE_ACCOUNT_ID || "";
+          const token = process.env.CLOUDFLARE_API_TOKEN || "";
+          const whoamiRaw = process.env.VERIFY_WHOAMI_JSON || "";
+          const expectedSuffix = "cd74";
+
+          function fail(message) {
+            console.error(`::error::${message}`);
+            process.exit(1);
+          }
+
+          function suffix(id) {
+            return id && id.length >= 4 ? id.slice(-4) : "????";
+          }
+
+          function assertSafeError(err) {
+            const text = String(err && err.message ? err.message : err);
+            if (token && text.includes(token)) {
+              fail("Verification failed (details omitted to avoid secret leakage)");
+            }
+            if (expectedId && text.includes(expectedId)) {
+              fail(`Verification failed (account …${suffix(expectedId)}; details omitted)`);
+            }
+            return text;
+          }
+
+          async function cfGet(path) {
+            const response = await fetch(`https://api.cloudflare.com/client/v4${path}`, {
+              method: "GET",
+              headers: {
+                Authorization: `Bearer ${token}`,
+                Accept: "application/json",
+              },
+            });
+            const bodyText = await response.text();
+            let body;
+            try {
+              body = JSON.parse(bodyText);
+            } catch {
+              fail(`Cloudflare API ${path} returned non-JSON (HTTP ${response.status})`);
+            }
+            if (!response.ok || body.success === false) {
+              const codes = Array.isArray(body.errors)
+                ? body.errors.map((e) => e && e.code).filter(Boolean).join(",")
+                : "";
+              fail(
+                `Cloudflare API ${path} failed (HTTP ${response.status}${codes ? `; codes ${codes}` : ""})`
+              );
+            }
+            return body;
+          }
+
+          (async () => {
+            let whoami;
+            try {
+              whoami = JSON.parse(whoamiRaw);
+            } catch (err) {
+              fail(`wrangler whoami --json did not return parseable JSON: ${assertSafeError(err)}`);
+            }
+
+            if (!whoami || whoami.loggedIn !== true) {
+              fail("Cloudflare authentication failed: wrangler whoami reported loggedIn !== true");
+            }
+
+            const accounts = Array.isArray(whoami.accounts) ? whoami.accounts : [];
+            if (accounts.length === 0) {
+              fail("Cloudflare authentication succeeded but returned no accounts");
+            }
+
+            const matched = accounts.find((account) => account && account.id === expectedId);
+            if (!matched) {
+              const visible = accounts
+                .map(
+                  (account) =>
+                    `${account && account.name ? account.name : "(unnamed)"} …${suffix(account && account.id)}`
+                )
+                .join("; ");
+              fail(
+                `Authenticated account ID does not match CLOUDFLARE_ACCOUNT_ID (…${suffix(expectedId)}). Visible accounts: ${visible}`
+              );
+            }
+
+            if (suffix(matched.id) !== expectedSuffix) {
+              fail(
+                `Authenticated account ID does not end in ${expectedSuffix} (got …${suffix(matched.id)})`
+              );
+            }
+
+            const accountName = String(matched.name || "");
+            if (!/gafhealthcare/i.test(accountName)) {
+              fail(`Authenticated account name is not GAF Healthcare (got: ${accountName || "(empty)"})`);
+            }
+
+            console.log(`OK: wrangler whoami authenticated (${whoami.authType || "unknown auth type"})`);
+            console.log(`OK: account name is GAF Healthcare (${accountName})`);
+            console.log(
+              `OK: account ID matches CLOUDFLARE_ACCOUNT_ID and ends in …${expectedSuffix}`
+            );
+
+            const verify = await cfGet("/user/tokens/verify");
+            const status = verify && verify.result && verify.result.status;
+            if (status !== "active") {
+              fail(`Token verify did not report status=active (got: ${status || "(missing)"})`);
+            }
+            console.log("OK: Cloudflare token verify returned status=active");
+
+            const account = await cfGet(`/accounts/${expectedId}`);
+            const apiAccount = account && account.result ? account.result : null;
+            const apiId = apiAccount && apiAccount.id ? String(apiAccount.id) : "";
+            const apiName = apiAccount && apiAccount.name ? String(apiAccount.name) : "";
+
+            if (apiId !== expectedId) {
+              fail(
+                `Account identity API ID mismatch (expected …${suffix(expectedId)}, got …${suffix(apiId)})`
+              );
+            }
+            if (suffix(apiId) !== expectedSuffix) {
+              fail(`Account identity API ID does not end in ${expectedSuffix} (got …${suffix(apiId)})`);
+            }
+            if (!/gafhealthcare/i.test(apiName)) {
+              fail(`Account identity API name is not GAF Healthcare (got: ${apiName || "(empty)"})`);
+            }
+
+            console.log(`OK: account identity API confirms GAF Healthcare (…${expectedSuffix})`);
+            console.log(
+              "PASS: production Cloudflare credentials are valid and read-only checks succeeded"
+            );
+          })().catch((err) => {
+            fail(`Read-only Cloudflare API verification failed: ${assertSafeError(err)}`);
+          });
+          NODE
