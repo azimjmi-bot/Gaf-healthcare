@@ -25,6 +25,24 @@ export const legacyRedirects = [
   { source: "/hospital_country/:path*", destination: "/hospitals", permanent: true },
   { source: "/specialities/:path+", destination: "/specialties", permanent: true },
   { source: "/treatments_detail", destination: "/treatments", permanent: true },
+  // Exact remaps from the gafhealthcare.in rebuild inventory. Only these three
+  // treatment paths have a verified live twin (HTTP 200, indexable). No
+  // wildcards and no fuzzy matches — unmatched old URLs stay unresolved here.
+  {
+    source: "/treatments/bone-marrow-transplant",
+    destination: "/treatments/bone-marrow-transplant-in-india",
+    permanent: true,
+  },
+  {
+    source: "/treatments/prostate-cancer-treatment",
+    destination: "/treatments/prostate-cancer-treatment-in-india",
+    permanent: true,
+  },
+  {
+    source: "/treatments/rhinoplasty",
+    destination: "/treatments/rhinoplasty-in-india",
+    permanent: true,
+  },
   { source: "/blog", destination: "/blogs", permanent: true },
   { source: "/blog/:path*", destination: "/blogs", permanent: true },
 ];

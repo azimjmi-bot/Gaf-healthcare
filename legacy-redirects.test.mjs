@@ -63,8 +63,27 @@ test("old content sections land on their successor", () => {
   assert.equal(resolve("/blog/some-old-post").destination, "/blogs");
 });
 
+test("three verified treatment remaps are exact permanent redirects", () => {
+  assert.deepEqual(resolve("/treatments/bone-marrow-transplant"), {
+    destination: "/treatments/bone-marrow-transplant-in-india",
+    permanent: true,
+  });
+  assert.deepEqual(resolve("/treatments/prostate-cancer-treatment"), {
+    destination: "/treatments/prostate-cancer-treatment-in-india",
+    permanent: true,
+  });
+  assert.deepEqual(resolve("/treatments/rhinoplasty"), {
+    destination: "/treatments/rhinoplasty-in-india",
+    permanent: true,
+  });
+  // Neighbours without a verified twin must not be invented.
+  assert.equal(resolve("/treatments/blood-cancer-treatment"), null);
+  assert.equal(resolve("/treatments/cancer-treatment"), null);
+});
+
 test("live routes are not caught by legacy redirects", () => {
   for (const path of [
+    "/",
     "/doctors",
     "/doctors/dr-naresh-trehan",
     "/doctors/India/Delhi-NCR",
@@ -73,6 +92,9 @@ test("live routes are not caught by legacy redirects", () => {
     "/specialties",
     "/treatments",
     "/treatments/breast-cancer-treatment-in-india",
+    "/treatments/bone-marrow-transplant-in-india",
+    "/treatments/prostate-cancer-treatment-in-india",
+    "/treatments/rhinoplasty-in-india",
     "/blogs",
     "/blogs/breast-cancer-treatment-by-stage",
     "/costs",
