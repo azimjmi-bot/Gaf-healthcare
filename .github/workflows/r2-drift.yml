@@ -1,0 +1,61 @@
+# Read-only Git-versus-production-R2 drift monitor.
+#
+# Fails when production R2 serves content (articles, media, tags, uploads,
+# other content JSON) that Git does not contain. It only issues GET requests.
+# No deploy, rollback, R2 write, secret write, DNS or Worker change.
+#
+# Required repository secrets (add them in Settings > Secrets and variables > Actions):
+# - CLOUDFLARE_AUDIT_API_TOKEN  read-only token (R2 read + Workers read)
+# - CLOUDFLARE_ACCOUNT_ID       already used by the deploy workflow
+#
+# Without CLOUDFLARE_AUDIT_API_TOKEN the check is skipped with a notice.
+
+name: R2 Drift Monitor
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: r2-drift
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  drift:
+    name: Git versus production R2
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check drift
+        env:
+          CLOUDFLARE_AUDIT_API_TOKEN: ${{ secrets.CLOUDFLARE_AUDIT_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          if [ -z "${CLOUDFLARE_AUDIT_API_TOKEN:-}" ]; then
+            echo "::notice::CLOUDFLARE_AUDIT_API_TOKEN is not set as a repository secret; skipping the R2 drift check."
+            exit 0
+          fi
+          node scripts/cloudflare/check-r2-drift.mjs | tee drift-report.txt
+
+      - name: Upload report
+        if: always() && hashFiles('drift-report.txt') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: r2-drift-report
+          path: drift-report.txt
+          retention-days: 14
