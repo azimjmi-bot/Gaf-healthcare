@@ -198,7 +198,7 @@ test("no emitter references an unpublished localised URL", () => {
 // A hospital facet reproducing the whole country's campuses: it renders in
 // Arabic but the overlap gate keeps it unpublished, which is the state this
 // fallback exists for.
-const UNPUBLISHED_AR_FACET = "/hospitals/India/Radiation-Oncology";
+const UNPUBLISHED_AR_FACET = "/hospitals/India/Infertility-IVF";
 
 test("crawlableUrl falls back to English for an unpublished Arabic page", () => {
   assert.equal(localePathIsPublished("ar", UNPUBLISHED_AR_FACET), false);
@@ -215,7 +215,7 @@ test("breadcrumb trails route around unpublished Arabic facets", () => {
   const trail = breadcrumbJsonLd(
     [
       { name: "المستشفيات", path: "/hospitals" },
-      { name: "علاج الأورام بالإشعاع", path: UNPUBLISHED_AR_FACET },
+      { name: "العقم وأطفال الأنابيب", path: UNPUBLISHED_AR_FACET },
       { name: "Hospital", path: `/doctors/${SAMPLE_DOCTOR.slug}` },
     ],
     "ar",

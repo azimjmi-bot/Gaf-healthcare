@@ -4,7 +4,7 @@ Every English term this site already has an approved Arabic rendering for, in on
 
 This file is generated from the tables the site ships (`npm run glossary:build`). Editing it changes nothing on its own — change the source table listed against the term and rebuild. Terms you need that are not here belong in [glossary_gaps.md](./glossary_gaps.md).
 
-**691 terms.** 0 need a decision before use.
+**732 terms.** 0 need a decision before use.
 
 ## Airports (5)
 
@@ -235,7 +235,7 @@ This file is generated from the tables the site ships (`npm run glossary:build`)
 | Languages spoken on the ward in Hyderabad | الإنجليزية، التيلوغو، الهندية |
 | Languages spoken on the ward in Mumbai | الإنجليزية، الهندية، الماراثية |
 
-## Procedures (380)
+## Procedures (419)
 
 | English | Arabic | Other forms |
 | --- | --- | --- |
@@ -280,11 +280,13 @@ This file is generated from the tables the site ships (`npm run glossary:build`)
 | Biliary Reconstruction | إعادة بناء القنوات الصفراوية |  |
 | Biliary Stenting | تركيب دعامة صفراوية |  |
 | Bladder Reconstruction | إعادة بناء المثانة |  |
+| Blastocyst Transfer | نقل الكيسة الأريمية |  |
 | Blepharoplasty | جراحة الجفون |  |
 | Bone Marrow Aspiration | شفط نخاع العظم |  |
 | Bone Marrow Biopsy | خزعة نخاع العظم |  |
 | Bone Marrow Transplantation | زراعة نخاع العظم |  |
 | Botulinum Toxin Therapy | علاج ذيفان البوتولينوم |  |
+| Braces and Orthodontic Treatment | تقويم الأسنان والأقواس |  |
 | Brachytherapy | المعالجة الكثبية |  |
 | Brain Tumor Surgery | جراحة أورام الدماغ |  |
 | Brazilian Butt Lift | رفع الأرداف البرازيلي |  |
@@ -311,6 +313,7 @@ This file is generated from the tables the site ships (`npm run glossary:build`)
 | Chest Tube / Intercostal Drainage | أنبوب الصدر / نزح بين الأضلاع |  |
 | Chiari Surgery | جراحة كياري |  |
 | Cholangioscopy | تنظير القنوات الصفراوية |  |
+| Clear Aligners | التقويم الشفاف |  |
 | Clubfoot Correction Surgery | جراحة تصحيح القدم الحنفاء |  |
 | Coarctation Repair | إصلاح تضيق الشريان الأورطي |  |
 | Cochlear Implantation | زراعة القوقعة |  |
@@ -337,6 +340,11 @@ This file is generated from the tables the site ships (`npm run glossary:build`)
 | Deceased Donor Liver Transplantation | زراعة الكبد من متبرع متوفى |  |
 | Deep Brain Stimulation | التحفيز العميق للدماغ |  |
 | Dendritic Cell Therapy | علاج الخلايا التغصنية |  |
+| Dental Crowns and Bridges | تيجان وجسور الأسنان |  |
+| Dental Fillings | حشوات الأسنان |  |
+| Dental Implants | زراعة الأسنان |  |
+| Dental Veneers | قشور الأسنان التجميلية |  |
+| Dentures | أطقم الأسنان |  |
 | Developmental Dysplasia of Hip Surgery | جراحة خلل تنسج الورك التطوري |  |
 | Dialysis Access Management | إدارة منفذ الديال |  |
 | Dialysis Catheter Placement | تركيب قسطرة الديال |  |
@@ -344,12 +352,17 @@ This file is generated from the tables the site ships (`npm run glossary:build`)
 | Discectomy | استئصال القرص |  |
 | Distal Pancreatectomy | استئصال البنكرياس القاصي |  |
 | DMEK | زراعة بطانة القرنية (DMEK) |  |
+| Donor Egg IVF | أطفال الأنابيب ببويضات متبرّعة |  |
+| Donor Sperm IVF | أطفال الأنابيب بحيوانات منوية متبرّع بها |  |
 | Double Valve Replacement | استبدال صمامين |  |
 | DSEK | زراعة بطانة القرنية (DSEK) |  |
 | Duodenal Switch (BPD/DS) | تحويل الاثني عشر (BPD/DS) |  |
 | EBUS (Endobronchial Ultrasound) | الموجات فوق الصوتية داخل القصبات (EBUS) |  |
 | EEG | تخطيط كهربية الدماغ (EEG) |  |
+| Egg Freezing | تجميد البويضات |  |
 | Electromyography (EMG) | تخطيط كهربية العضلات (EMG) |  |
+| Embryo Biopsy | خزعة الجنين |  |
+| Embryo Freezing | تجميد الأجنة |  |
 | Endobronchial Biopsy | خزعة داخل القصبات |  |
 | Endometriosis Surgery | جراحة بطانة الرحم الهاجرة |  |
 | Endoscopic Brain Surgery | جراحة الدماغ بالمنظار |  |
@@ -372,11 +385,16 @@ This file is generated from the tables the site ships (`npm run glossary:build`)
 | Facelift | شد الوجه |  |
 | Fat Transfer | نقل الدهون |  |
 | Femto Laser Cataract Surgery | جراحة الساد بليزر الفيمتو |  |
+| Fertility Preservation | حفظ الخصوبة |  |
 | FESS (Functional Endoscopic Sinus Surgery) | جراحة الجيوب الوظيفية بالمنظار (FESS) |  |
+| Fibroid Removal (Myomectomy) | إزالة الورم الليفي (استئصال الورم الليفي) |  |
 | Fontan Procedure | عملية فونتان |  |
 | Foreign Body Removal | إزالة جسم غريب |  |
 | Foreign Body Removal by Bronchoscopy | إزالة جسم غريب بتنظير القصبات |  |
 | Fracture Fixation | تثبيت الكسر |  |
+| Frozen Embryo Transfer (FET) | نقل الأجنة المجمدة (FET) |  |
+| Full Mouth Dental Implants | زراعة الأسنان لكامل الفم |  |
+| Full Mouth Rehabilitation | إعادة تأهيل الفم الكامل |  |
 | G-POEM | بضع عضلة المعدة بالمنظار (G-POEM) |  |
 | Gallbladder Cancer Surgery | جراحة سرطان المرارة |  |
 | Gamma Knife | غاما نايف |  |
@@ -392,6 +410,7 @@ This file is generated from the tables the site ships (`npm run glossary:build`)
 | Glenn Procedure | عملية غلين |  |
 | Glioma Surgery | جراحة الورم الدبقي |  |
 | GreenLight Laser Surgery | جراحة الليزر الأخضر |  |
+| Gum Surgery | جراحة اللثة |  |
 | Gynecologic Cancer Surgery | جراحة سرطان النساء |  |
 | Gynecomastia Surgery | جراحة التثدي |  |
 | Hair Transplant | زراعة الشعر |  |
@@ -413,11 +432,14 @@ This file is generated from the tables the site ships (`npm run glossary:build`)
 | Hypospadias Repair | إصلاح الإحليل السفلي |  |
 | Hysteroscopic Myomectomy | استئصال الورم الليفي بالمنظار الرحمي |  |
 | Hysteroscopic Polypectomy | استئصال السليلة بالمنظار الرحمي |  |
+| Hysteroscopy | تنظير الرحم |  |
 | ICD Implantation (Implantable Cardioverter-Defibrillator) | زراعة مزيل الرجفان القابل للزرع (ICD) |  |
 | ICL (Implantable Collamer Lens) | عدسة كولامر القابلة للزرع (ICL) |  |
+| ICSI Treatment | الحقن المجهري (ICSI) |  |
 | Image-Guided Radiotherapy (IGRT) | العلاج الإشعاعي الموجّه بالصور (IGRT) |  |
 | Immune Checkpoint Inhibitor Therapy | مثبطات نقاط التفتيش المناعية |  |
 | Immunotherapy | العلاج المناعي |  |
+| IMSI Treatment | الحقن المجهري بالاختيار المورفولوجي (IMSI) |  |
 | Intensity-Modulated Radiotherapy (IMRT) | العلاج الإشعاعي المعدل الشدة (IMRT) |  |
 | Interstitial Brachytherapy | المعالجة الكثبية الخلالية |  |
 | Intracavitary Brachytherapy | المعالجة الكثبية داخل التجويف |  |
@@ -425,8 +447,11 @@ This file is generated from the tables the site ships (`npm run glossary:build`)
 | Intraperitoneal Chemotherapy | العلاج الكيميائي داخل الصفاق |  |
 | Intrathecal Chemotherapy | العلاج الكيميائي داخل القراب |  |
 | Intravitreal Anti-VEGF Injection | حقن مضاد عامل النمو داخل الجسم الزجاجي |  |
+| IUI Treatment | التلقيح داخل الرحم (IUI) |  |
 | IV Thrombolysis | إذابة الخثرة وريديًا |  |
+| IVF Treatment | علاج أطفال الأنابيب (IVF) |  |
 | IVIG (Intravenous Immunoglobulin) | الغلوبولين المناعي الوريدي (IVIG) |  |
+| Jaw Surgery | جراحة الفك |  |
 | Kidney Transplant Evaluation and Follow-up | تقييم زراعة الكلى والمتابعة |  |
 | Kidney Transplant Graft Biopsy | خزعة الطعم الكلوي |  |
 | Kidney Transplantation | زراعة الكلى |  |
@@ -434,6 +459,7 @@ This file is generated from the tables the site ships (`npm run glossary:build`)
 | Laminectomy | استئصال الصفيحة الفقرية |  |
 | Laparoscopic Hysterectomy | استئصال الرحم بالمنظار |  |
 | Laparoscopic Myomectomy | استئصال الورم الليفي بالمنظار |  |
+| Laparoscopy | تنظير البطن |  |
 | Laser Glaucoma Surgery | جراحة المياه الزرقاء بالليزر |  |
 | LASIK Eye Surgery | تصحيح النظر بالليزك (LASIK) |  |
 | Leadless Pacemaker Implantation | زراعة منظم ضربات بلا أسلاك |  |
@@ -463,6 +489,7 @@ This file is generated from the tables the site ships (`npm run glossary:build`)
 | Meningioma Surgery | جراحة الورم السحائي |  |
 | Meniscus Repair | إصلاح الغضروف الهلالي |  |
 | Metabolic Surgery for Type 2 Diabetes | جراحة الأيض لداء السكري من النوع الثاني |  |
+| Micro-TESE | استخراج الحيوانات المنوية من الخصية بالمجهر (Micro-TESE) |  |
 | Microdiscectomy | استئصال القرص المجهري |  |
 | Microlaryngeal Surgery | جراحة الحنجرة المجهرية |  |
 | Microvascular Free Flap Reconstruction | إعادة البناء بشريحة حرة مجهرية |  |
@@ -489,7 +516,10 @@ This file is generated from the tables the site ships (`npm run glossary:build`)
 | Ostomy / Stoma Surgery | جراحة الفغرة |  |
 | Otoplasty | تجميل الأذن |  |
 | Ovarian Cancer Cytoreductive Surgery | الجراحة الاختزالية لسرطان المبيض |  |
+| Ovarian Cyst Removal | إزالة كيس المبيض |  |
 | Ovarian Cyst Surgery | جراحة كيس المبيض |  |
+| Ovarian Stimulation | تحفيز المبيض |  |
+| Ovulation Induction | حث الإباضة |  |
 | Pacemaker Implantation | زراعة منظم ضربات القلب |  |
 | Paired Kidney Exchange (Swap Transplant) | تبادل الكلى المزدوج |  |
 | Palliative Chemotherapy | العلاج الكيميائي التلطيفي |  |
@@ -519,6 +549,9 @@ This file is generated from the tables the site ships (`npm run glossary:build`)
 | Peripheral Angioplasty | رأب الأوعية المحيطية |  |
 | Peritoneal Dialysis | الديلزة البريتونية |  |
 | Peroral Endoscopic Myotomy (POEM) | بضع العضلة بالمنظار عبر الفم (POEM) |  |
+| PESA / MESA | شفط أو استخراج الحيوانات المنوية من البربخ (PESA / MESA) |  |
+| PGT-A Testing | الفحص الجيني قبل الزرع للصبغيات (PGT-A) |  |
+| PGT-M / PGD Testing | الفحص الجيني قبل الزرع للأمراض الوراثية (PGT-M / PGD) |  |
 | Phacoemulsification Cataract Surgery | جراحة الساد بالفاكو |  |
 | PIPAC | العلاج الكيميائي الرذاذي داخل الصفاق (PIPAC) |  |
 | Pituitary Tumor Surgery | جراحة ورم الغدة النخامية |  |
@@ -549,6 +582,7 @@ This file is generated from the tables the site ships (`npm run glossary:build`)
 | Robotic Knee Replacement | استبدال الركبة الروبوتي |  |
 | Robotic Myomectomy | استئصال الورم الليفي الروبوتي |  |
 | Robotic Thoracic Surgery | جراحة الصدر الروبوتية |  |
+| Root Canal Treatment | علاج قناة الجذر |  |
 | Rotator Cuff Repair | إصلاح الكفة المدورة |  |
 | SADI-S Surgery | جراحة SADI-S |  |
 | Salpingo-Oophorectomy | استئصال المبيض والبوق |  |
@@ -562,6 +596,7 @@ This file is generated from the tables the site ships (`npm run glossary:build`)
 | Sleep Study (Polysomnography) | دراسة النوم |  |
 | Sleeve Gastrectomy | تكميم المعدة |  |
 | SMILE Eye Surgery | تصحيح النظر بتقنية سمايل (SMILE) |  |
+| Smile Makeover | تجميل الابتسامة |  |
 | Spinal Decompression | تخفيف ضغط العمود الفقري |  |
 | Spinal Deformity Correction | تصحيح تشوه العمود الفقري |  |
 | Spinal Fusion | دمج الفقرات |  |
@@ -580,13 +615,16 @@ This file is generated from the tables the site ships (`npm run glossary:build`)
 | Targeted Therapy | العلاج الموجّه |  |
 | TAVR/TAVI (Transcatheter Aortic Valve Replacement) | استبدال الصمام الأورطي بالقسطرة (TAVR/TAVI) |  |
 | TBNA (Transbronchial Needle Aspiration) | الشفط بالإبرة عبر القصبات (TBNA) |  |
+| Teeth Whitening | تبييض الأسنان |  |
 | Tendon Repair | إصلاح الوتر |  |
 | Tendon Repair Surgery | جراحة إصلاح الوتر |  |
+| TESE / TESA | استخراج أو شفط الحيوانات المنوية من الخصية (TESE / TESA) |  |
 | Thyroid Surgery | جراحة الغدة الدرقية |  |
 | Thyroidectomy for Thyroid Cancer | استئصال الدرقية لسرطان الغدة الدرقية |  |
 | TLIF (Transforaminal Lumbar Interbody Fusion) | دمج الفقرات القطنية عبر الثقبة (TLIF) |  |
 | TOF Repair (Tetralogy of Fallot) | إصلاح رباعية فالو (TOF) |  |
 | Tonsillectomy | استئصال اللوزتين |  |
+| Tooth Extraction | خلع السن |  |
 | Total Body Irradiation (TBI) | إشعاع الجسم الكامل (TBI) |  |
 | Total Hip Replacement | استبدال الورك الكامل |  |
 | Total Knee Replacement | استبدال الركبة الكامل |  |
@@ -618,6 +656,7 @@ This file is generated from the tables the site ships (`npm run glossary:build`)
 | VSD Closure (Ventricular Septal Defect) | إغلاق عيب الحاجز البطيني (VSD) |  |
 | Whipple Procedure | عملية ويبل |  |
 | Whipple Procedure (Pancreaticoduodenectomy) | عملية ويبل (استئصال البنكرياس والإثني عشر) |  |
+| Wisdom Tooth Removal | خلع ضرس العقل |  |
 | Z-POEM | بضع عضلة زنكر بالمنظار (Z-POEM) |  |
 
 ## Professional bodies (6)
@@ -693,7 +732,7 @@ This file is generated from the tables the site ships (`npm run glossary:build`)
 | Vice Chairman | نائب الرئيس | masculine: نائب الرئيس<br>feminine: نائبة الرئيس |
 | Visiting Consultant | استشاري زائر | masculine: استشاري زائر<br>feminine: استشارية زائرة |
 
-## Specialties (23)
+## Specialties (25)
 
 | English | Arabic |
 | --- | --- |
@@ -701,10 +740,12 @@ This file is generated from the tables the site ships (`npm run glossary:build`)
 | Cardiac Surgery | جراحة القلب |
 | Cardiology | أمراض القلب |
 | Cosmetic Surgery | الجراحة التجميلية |
+| Dentistry | طب الأسنان |
 | ENT | أنف وأذن وحنجرة |
 | Gastroenterology | أمراض الجهاز الهضمي |
 | Gynecology | أمراض النساء |
 | Hematology | أمراض الدم |
+| Infertility & IVF | العقم وأطفال الأنابيب |
 | Medical Oncology | طب الأورام |
 | Nephrology | أمراض الكلى |
 | Neurology | طب الأعصاب |

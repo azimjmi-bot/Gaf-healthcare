@@ -3,7 +3,7 @@
   "locale": "ar",
   "about": "Approved English-to-Arabic terminology, consolidated from the tables the site already ships. Rebuild with `npm run glossary:build`. Terms are not authored here: change the source table and rebuild.",
   "counts": {
-    "terms": 691,
+    "terms": 732,
     "categories": {
       "airport": 5,
       "award-phrase": 4,
@@ -17,8 +17,8 @@
       "organisation": 6,
       "person-name": 70,
       "practitioner-noun": 23,
-      "procedure": 380,
-      "specialty": 23,
+      "procedure": 419,
+      "specialty": 25,
       "specialty-blurb": 23,
       "ward-languages": 5
     },
@@ -2834,6 +2834,14 @@
       ]
     },
     {
+      "en": "Blastocyst Transfer",
+      "ar": "نقل الكيسة الأريمية",
+      "category": "procedure",
+      "sources": [
+        "src/lib/i18n/taxonomy-ar.ts"
+      ]
+    },
+    {
       "en": "Blepharoplasty",
       "ar": "جراحة الجفون",
       "category": "procedure",
@@ -2868,6 +2876,14 @@
     {
       "en": "Botulinum Toxin Therapy",
       "ar": "علاج ذيفان البوتولينوم",
+      "category": "procedure",
+      "sources": [
+        "src/lib/i18n/taxonomy-ar.ts"
+      ]
+    },
+    {
+      "en": "Braces and Orthodontic Treatment",
+      "ar": "تقويم الأسنان والأقواس",
       "category": "procedure",
       "sources": [
         "src/lib/i18n/taxonomy-ar.ts"
@@ -3084,6 +3100,14 @@
       ]
     },
     {
+      "en": "Clear Aligners",
+      "ar": "التقويم الشفاف",
+      "category": "procedure",
+      "sources": [
+        "src/lib/i18n/taxonomy-ar.ts"
+      ]
+    },
+    {
       "en": "Clubfoot Correction Surgery",
       "ar": "جراحة تصحيح القدم الحنفاء",
       "category": "procedure",
@@ -3292,6 +3316,46 @@
       ]
     },
     {
+      "en": "Dental Crowns and Bridges",
+      "ar": "تيجان وجسور الأسنان",
+      "category": "procedure",
+      "sources": [
+        "src/lib/i18n/taxonomy-ar.ts"
+      ]
+    },
+    {
+      "en": "Dental Fillings",
+      "ar": "حشوات الأسنان",
+      "category": "procedure",
+      "sources": [
+        "src/lib/i18n/taxonomy-ar.ts"
+      ]
+    },
+    {
+      "en": "Dental Implants",
+      "ar": "زراعة الأسنان",
+      "category": "procedure",
+      "sources": [
+        "src/lib/i18n/taxonomy-ar.ts"
+      ]
+    },
+    {
+      "en": "Dental Veneers",
+      "ar": "قشور الأسنان التجميلية",
+      "category": "procedure",
+      "sources": [
+        "src/lib/i18n/taxonomy-ar.ts"
+      ]
+    },
+    {
+      "en": "Dentures",
+      "ar": "أطقم الأسنان",
+      "category": "procedure",
+      "sources": [
+        "src/lib/i18n/taxonomy-ar.ts"
+      ]
+    },
+    {
       "en": "Developmental Dysplasia of Hip Surgery",
       "ar": "جراحة خلل تنسج الورك التطوري",
       "category": "procedure",
@@ -3348,6 +3412,22 @@
       ]
     },
     {
+      "en": "Donor Egg IVF",
+      "ar": "أطفال الأنابيب ببويضات متبرّعة",
+      "category": "procedure",
+      "sources": [
+        "src/lib/i18n/taxonomy-ar.ts"
+      ]
+    },
+    {
+      "en": "Donor Sperm IVF",
+      "ar": "أطفال الأنابيب بحيوانات منوية متبرّع بها",
+      "category": "procedure",
+      "sources": [
+        "src/lib/i18n/taxonomy-ar.ts"
+      ]
+    },
+    {
       "en": "Double Valve Replacement",
       "ar": "استبدال صمامين",
       "category": "procedure",
@@ -3388,8 +3468,32 @@
       ]
     },
     {
+      "en": "Egg Freezing",
+      "ar": "تجميد البويضات",
+      "category": "procedure",
+      "sources": [
+        "src/lib/i18n/taxonomy-ar.ts"
+      ]
+    },
+    {
       "en": "Electromyography (EMG)",
       "ar": "تخطيط كهربية العضلات (EMG)",
+      "category": "procedure",
+      "sources": [
+        "src/lib/i18n/taxonomy-ar.ts"
+      ]
+    },
+    {
+      "en": "Embryo Biopsy",
+      "ar": "خزعة الجنين",
+      "category": "procedure",
+      "sources": [
+        "src/lib/i18n/taxonomy-ar.ts"
+      ]
+    },
+    {
+      "en": "Embryo Freezing",
+      "ar": "تجميد الأجنة",
       "category": "procedure",
       "sources": [
         "src/lib/i18n/taxonomy-ar.ts"
@@ -3572,8 +3676,24 @@
       ]
     },
     {
+      "en": "Fertility Preservation",
+      "ar": "حفظ الخصوبة",
+      "category": "procedure",
+      "sources": [
+        "src/lib/i18n/taxonomy-ar.ts"
+      ]
+    },
+    {
       "en": "FESS (Functional Endoscopic Sinus Surgery)",
       "ar": "جراحة الجيوب الوظيفية بالمنظار (FESS)",
+      "category": "procedure",
+      "sources": [
+        "src/lib/i18n/taxonomy-ar.ts"
+      ]
+    },
+    {
+      "en": "Fibroid Removal (Myomectomy)",
+      "ar": "إزالة الورم الليفي (استئصال الورم الليفي)",
       "category": "procedure",
       "sources": [
         "src/lib/i18n/taxonomy-ar.ts"
@@ -3606,6 +3726,30 @@
     {
       "en": "Fracture Fixation",
       "ar": "تثبيت الكسر",
+      "category": "procedure",
+      "sources": [
+        "src/lib/i18n/taxonomy-ar.ts"
+      ]
+    },
+    {
+      "en": "Frozen Embryo Transfer (FET)",
+      "ar": "نقل الأجنة المجمدة (FET)",
+      "category": "procedure",
+      "sources": [
+        "src/lib/i18n/taxonomy-ar.ts"
+      ]
+    },
+    {
+      "en": "Full Mouth Dental Implants",
+      "ar": "زراعة الأسنان لكامل الفم",
+      "category": "procedure",
+      "sources": [
+        "src/lib/i18n/taxonomy-ar.ts"
+      ]
+    },
+    {
+      "en": "Full Mouth Rehabilitation",
+      "ar": "إعادة تأهيل الفم الكامل",
       "category": "procedure",
       "sources": [
         "src/lib/i18n/taxonomy-ar.ts"
@@ -3726,6 +3870,14 @@
     {
       "en": "GreenLight Laser Surgery",
       "ar": "جراحة الليزر الأخضر",
+      "category": "procedure",
+      "sources": [
+        "src/lib/i18n/taxonomy-ar.ts"
+      ]
+    },
+    {
+      "en": "Gum Surgery",
+      "ar": "جراحة اللثة",
       "category": "procedure",
       "sources": [
         "src/lib/i18n/taxonomy-ar.ts"
@@ -3900,6 +4052,14 @@
       ]
     },
     {
+      "en": "Hysteroscopy",
+      "ar": "تنظير الرحم",
+      "category": "procedure",
+      "sources": [
+        "src/lib/i18n/taxonomy-ar.ts"
+      ]
+    },
+    {
       "en": "ICD Implantation (Implantable Cardioverter-Defibrillator)",
       "ar": "زراعة مزيل الرجفان القابل للزرع (ICD)",
       "category": "procedure",
@@ -3910,6 +4070,14 @@
     {
       "en": "ICL (Implantable Collamer Lens)",
       "ar": "عدسة كولامر القابلة للزرع (ICL)",
+      "category": "procedure",
+      "sources": [
+        "src/lib/i18n/taxonomy-ar.ts"
+      ]
+    },
+    {
+      "en": "ICSI Treatment",
+      "ar": "الحقن المجهري (ICSI)",
       "category": "procedure",
       "sources": [
         "src/lib/i18n/taxonomy-ar.ts"
@@ -3934,6 +4102,14 @@
     {
       "en": "Immunotherapy",
       "ar": "العلاج المناعي",
+      "category": "procedure",
+      "sources": [
+        "src/lib/i18n/taxonomy-ar.ts"
+      ]
+    },
+    {
+      "en": "IMSI Treatment",
+      "ar": "الحقن المجهري بالاختيار المورفولوجي (IMSI)",
       "category": "procedure",
       "sources": [
         "src/lib/i18n/taxonomy-ar.ts"
@@ -3998,6 +4174,14 @@
       ]
     },
     {
+      "en": "IUI Treatment",
+      "ar": "التلقيح داخل الرحم (IUI)",
+      "category": "procedure",
+      "sources": [
+        "src/lib/i18n/taxonomy-ar.ts"
+      ]
+    },
+    {
       "en": "IV Thrombolysis",
       "ar": "إذابة الخثرة وريديًا",
       "category": "procedure",
@@ -4006,8 +4190,24 @@
       ]
     },
     {
+      "en": "IVF Treatment",
+      "ar": "علاج أطفال الأنابيب (IVF)",
+      "category": "procedure",
+      "sources": [
+        "src/lib/i18n/taxonomy-ar.ts"
+      ]
+    },
+    {
       "en": "IVIG (Intravenous Immunoglobulin)",
       "ar": "الغلوبولين المناعي الوريدي (IVIG)",
+      "category": "procedure",
+      "sources": [
+        "src/lib/i18n/taxonomy-ar.ts"
+      ]
+    },
+    {
+      "en": "Jaw Surgery",
+      "ar": "جراحة الفك",
       "category": "procedure",
       "sources": [
         "src/lib/i18n/taxonomy-ar.ts"
@@ -4064,6 +4264,14 @@
     {
       "en": "Laparoscopic Myomectomy",
       "ar": "استئصال الورم الليفي بالمنظار",
+      "category": "procedure",
+      "sources": [
+        "src/lib/i18n/taxonomy-ar.ts"
+      ]
+    },
+    {
+      "en": "Laparoscopy",
+      "ar": "تنظير البطن",
       "category": "procedure",
       "sources": [
         "src/lib/i18n/taxonomy-ar.ts"
@@ -4309,6 +4517,14 @@
       ]
     },
     {
+      "en": "Micro-TESE",
+      "ar": "استخراج الحيوانات المنوية من الخصية بالمجهر (Micro-TESE)",
+      "category": "procedure",
+      "sources": [
+        "src/lib/i18n/taxonomy-ar.ts"
+      ]
+    },
+    {
       "en": "Microdiscectomy",
       "ar": "استئصال القرص المجهري",
       "category": "procedure",
@@ -4519,8 +4735,32 @@
       ]
     },
     {
+      "en": "Ovarian Cyst Removal",
+      "ar": "إزالة كيس المبيض",
+      "category": "procedure",
+      "sources": [
+        "src/lib/i18n/taxonomy-ar.ts"
+      ]
+    },
+    {
       "en": "Ovarian Cyst Surgery",
       "ar": "جراحة كيس المبيض",
+      "category": "procedure",
+      "sources": [
+        "src/lib/i18n/taxonomy-ar.ts"
+      ]
+    },
+    {
+      "en": "Ovarian Stimulation",
+      "ar": "تحفيز المبيض",
+      "category": "procedure",
+      "sources": [
+        "src/lib/i18n/taxonomy-ar.ts"
+      ]
+    },
+    {
+      "en": "Ovulation Induction",
+      "ar": "حث الإباضة",
       "category": "procedure",
       "sources": [
         "src/lib/i18n/taxonomy-ar.ts"
@@ -4755,6 +4995,30 @@
     {
       "en": "Peroral Endoscopic Myotomy (POEM)",
       "ar": "بضع العضلة بالمنظار عبر الفم (POEM)",
+      "category": "procedure",
+      "sources": [
+        "src/lib/i18n/taxonomy-ar.ts"
+      ]
+    },
+    {
+      "en": "PESA / MESA",
+      "ar": "شفط أو استخراج الحيوانات المنوية من البربخ (PESA / MESA)",
+      "category": "procedure",
+      "sources": [
+        "src/lib/i18n/taxonomy-ar.ts"
+      ]
+    },
+    {
+      "en": "PGT-A Testing",
+      "ar": "الفحص الجيني قبل الزرع للصبغيات (PGT-A)",
+      "category": "procedure",
+      "sources": [
+        "src/lib/i18n/taxonomy-ar.ts"
+      ]
+    },
+    {
+      "en": "PGT-M / PGD Testing",
+      "ar": "الفحص الجيني قبل الزرع للأمراض الوراثية (PGT-M / PGD)",
       "category": "procedure",
       "sources": [
         "src/lib/i18n/taxonomy-ar.ts"
@@ -5003,6 +5267,14 @@
       ]
     },
     {
+      "en": "Root Canal Treatment",
+      "ar": "علاج قناة الجذر",
+      "category": "procedure",
+      "sources": [
+        "src/lib/i18n/taxonomy-ar.ts"
+      ]
+    },
+    {
       "en": "Rotator Cuff Repair",
       "ar": "إصلاح الكفة المدورة",
       "category": "procedure",
@@ -5101,6 +5373,14 @@
     {
       "en": "SMILE Eye Surgery",
       "ar": "تصحيح النظر بتقنية سمايل (SMILE)",
+      "category": "procedure",
+      "sources": [
+        "src/lib/i18n/taxonomy-ar.ts"
+      ]
+    },
+    {
+      "en": "Smile Makeover",
+      "ar": "تجميل الابتسامة",
       "category": "procedure",
       "sources": [
         "src/lib/i18n/taxonomy-ar.ts"
@@ -5252,6 +5532,14 @@
       ]
     },
     {
+      "en": "Teeth Whitening",
+      "ar": "تبييض الأسنان",
+      "category": "procedure",
+      "sources": [
+        "src/lib/i18n/taxonomy-ar.ts"
+      ]
+    },
+    {
       "en": "Tendon Repair",
       "ar": "إصلاح الوتر",
       "category": "procedure",
@@ -5262,6 +5550,14 @@
     {
       "en": "Tendon Repair Surgery",
       "ar": "جراحة إصلاح الوتر",
+      "category": "procedure",
+      "sources": [
+        "src/lib/i18n/taxonomy-ar.ts"
+      ]
+    },
+    {
+      "en": "TESE / TESA",
+      "ar": "استخراج أو شفط الحيوانات المنوية من الخصية (TESE / TESA)",
       "category": "procedure",
       "sources": [
         "src/lib/i18n/taxonomy-ar.ts"
@@ -5302,6 +5598,14 @@
     {
       "en": "Tonsillectomy",
       "ar": "استئصال اللوزتين",
+      "category": "procedure",
+      "sources": [
+        "src/lib/i18n/taxonomy-ar.ts"
+      ]
+    },
+    {
+      "en": "Tooth Extraction",
+      "ar": "خلع السن",
       "category": "procedure",
       "sources": [
         "src/lib/i18n/taxonomy-ar.ts"
@@ -5557,6 +5861,14 @@
       ]
     },
     {
+      "en": "Wisdom Tooth Removal",
+      "ar": "خلع ضرس العقل",
+      "category": "procedure",
+      "sources": [
+        "src/lib/i18n/taxonomy-ar.ts"
+      ]
+    },
+    {
       "en": "Z-POEM",
       "ar": "بضع عضلة زنكر بالمنظار (Z-POEM)",
       "category": "procedure",
@@ -5597,6 +5909,14 @@
       ]
     },
     {
+      "en": "Dentistry",
+      "ar": "طب الأسنان",
+      "category": "specialty",
+      "sources": [
+        "src/lib/i18n/taxonomy-ar.ts"
+      ]
+    },
+    {
       "en": "ENT",
       "ar": "أنف وأذن وحنجرة",
       "category": "specialty",
@@ -5623,6 +5943,14 @@
     {
       "en": "Hematology",
       "ar": "أمراض الدم",
+      "category": "specialty",
+      "sources": [
+        "src/lib/i18n/taxonomy-ar.ts"
+      ]
+    },
+    {
+      "en": "Infertility & IVF",
+      "ar": "العقم وأطفال الأنابيب",
       "category": "specialty",
       "sources": [
         "src/lib/i18n/taxonomy-ar.ts"
