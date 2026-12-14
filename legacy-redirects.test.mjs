@@ -102,3 +102,19 @@ test("live routes are not caught by legacy redirects", () => {
     assert.equal(resolve(path), null, path);
   }
 });
+
+test("approved Batch J/K equivalents and the pacemaker flat successor redirect exactly", () => {
+  const expected = {
+    "/doctors/dr-meet-kumar": "/doctors/dr-meet-kumar-1",
+    "/doctors/dr-mohd-qaleem": "/doctors/dr-mohd-qaleem-1",
+    "/doctors/dr-vineet-goel": "/doctors/dr-vineet-goel-1",
+    "/hospitals/wockhardt-hospital-mumbai": "/hospitals/wockhardt-hospital",
+    "/treatments/cardiology/pacemaker-implantation": "/treatments/pacemaker-implantation-in-india",
+  };
+  for (const [from, to] of Object.entries(expected)) {
+    assert.deepEqual(resolve(from), { destination: to, permanent: true }, from);
+  }
+  for (const path of ["/doctors/dr-meet-kumar-1", "/doctors/dr-meet-kumar-2", "/hospitals/wockhardt-hospital", "/treatments/cardiology"]) {
+    assert.equal(resolve(path), null, path);
+  }
+});

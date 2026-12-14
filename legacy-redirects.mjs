@@ -43,6 +43,19 @@ export const legacyRedirects = [
     destination: "/treatments/rhinoplasty-in-india",
     permanent: true,
   },
+  // Approved Batch J/K equivalents (2026-11-21): orphan plural slugs with a live
+  // catalogue successor. Exact matches only; the retired ones without a
+  // successor are 410 in src/lib/legacy-urls.ts.
+  { source: "/doctors/dr-meet-kumar", destination: "/doctors/dr-meet-kumar-1", permanent: true },
+  { source: "/doctors/dr-mohd-qaleem", destination: "/doctors/dr-mohd-qaleem-1", permanent: true },
+  { source: "/doctors/dr-vineet-goel", destination: "/doctors/dr-vineet-goel-1", permanent: true },
+  { source: "/hospitals/wockhardt-hospital-mumbai", destination: "/hospitals/wockhardt-hospital", permanent: true },
+  // Verified nested -> flat treatment successor (clinical and search-intent equivalent).
+  {
+    source: "/treatments/cardiology/pacemaker-implantation",
+    destination: "/treatments/pacemaker-implantation-in-india",
+    permanent: true,
+  },
   { source: "/blog", destination: "/blogs", permanent: true },
   { source: "/blog/:path*", destination: "/blogs", permanent: true },
 ];

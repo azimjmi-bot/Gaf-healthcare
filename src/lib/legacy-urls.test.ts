@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { LEGACY_GONE_HTML, isLegacyGonePath, isLegacyWordpressQuery } from "./legacy-urls";
@@ -57,7 +59,15 @@ test("current site paths are never treated as gone", () => {
     "/doctors",
     "/doctors/India/Delhi-NCR/Radiation-Oncology",
     "/doctors/dr-naresh-trehan",
+    "/doctors/dr-meet-kumar-1",
+    "/doctors/dr-mohd-qaleem-1",
+    "/doctors/dr-vineet-goel-1",
     "/hospitals/India",
+    "/hospitals/wockhardt-hospital",
+    // Held out of Batch K 410 pending Links review.
+    "/hospitals/tata-memorial-hospital-mumbai",
+    "/ireland",
+    "/ireland/rhinoplasty-abroad",
     "/treatments/breast-cancer-treatment-in-india",
     "/specialties",
     "/costs/gamma-knife",
@@ -73,6 +83,31 @@ test("current site paths are never treated as gone", () => {
     "/sitemap-en.xml",
     "/robots.txt",
     "/_next/static/chunks/main.js",
+  ]) {
+    assert.equal(isLegacyGonePath(path), false, path);
+  }
+});
+
+test("approved Batch J/K obsolete plural profiles are gone", () => {
+  for (const path of [
+    "/doctors/dr-dhruv-zutshi",
+    "/doctors/dr-yugal-kishore-mishra",
+    "/hospitals/apollo-hospitals-new-delhi",
+    "/hospitals/best-hospitals-for-knee-replacement-in-india",
+    "/hospitals/sims-hospital-vadapalani-chennai",
+    "/doctors/dr-dhruv-zutshi/",
+  ]) {
+    assert.equal(isLegacyGonePath(path), true, path);
+  }
+  // Verified 301 sources must not 410 — next.config handles them.
+  for (const path of [
+    "/doctors/dr-meet-kumar",
+    "/doctors/dr-mohd-qaleem",
+    "/doctors/dr-vineet-goel",
+    "/hospitals/wockhardt-hospital-mumbai",
+    // Pacemaker nested→flat (PR #45): redirect must win; never answer 410 here.
+    "/treatments/cardiology/pacemaker-implantation",
+    "/treatments/pacemaker-implantation-in-india",
   ]) {
     assert.equal(isLegacyGonePath(path), false, path);
   }
@@ -98,4 +133,23 @@ test("WordPress p and page_id queries are treated as gone", () => {
   assert.equal(isLegacyWordpressQuery(new URLSearchParams("page_id=5")), true);
   assert.equal(isLegacyWordpressQuery(new URLSearchParams("page=2")), false);
   assert.equal(isLegacyWordpressQuery(new URLSearchParams("hospital=apollo")), false);
+});
+
+test("no retired Batch J/K path collides with a live catalogue profile", () => {
+  const source = readFileSync(path.join(process.cwd(), "src", "lib", "legacy-urls.ts"), "utf8");
+  const block = source.split("LEGACY_GONE_EXACT_PATHS = new Set([")[1]?.split("]);")[0] ?? "";
+  const retired = [...block.matchAll(/"\/(doctors|hospitals)\/([^"]+)"/g)].map((match) => ({ kind: match[1], slug: match[2] }));
+  assert.equal(retired.length, 40);
+  const catalog = JSON.parse(readFileSync(path.join(process.cwd(), "src", "data", "ginger-catalog.json"), "utf8")) as {
+    doctors: { slug: string }[];
+    hospitals: { slug: string }[];
+  };
+  const live = {
+    doctors: new Set(catalog.doctors.map((doctor) => doctor.slug)),
+    hospitals: new Set(catalog.hospitals.map((hospital) => hospital.slug)),
+  };
+  assert.deepEqual(
+    retired.filter(({ kind, slug }) => live[kind as "doctors" | "hospitals"].has(slug)),
+    [],
+  );
 });
