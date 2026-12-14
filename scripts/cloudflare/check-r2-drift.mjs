@@ -235,6 +235,19 @@ export function formatReport(report) {
     .join("\n");
 }
 
+/**
+ * With --json, stdout carries exactly one JSON document so it can be piped to
+ * a JSON parser; the human-readable verdict goes to stderr instead.
+ */
+export function renderOutput(report, { json = false } = {}) {
+  const drift = hasDrift(report);
+  const verdict = drift
+    ? "RESULT: drift found. Git does not contain everything production R2 serves."
+    : "RESULT: no drift. Git contains everything production R2 serves.";
+  if (json) return { stdout: JSON.stringify({ drift, ...report }, null, 2), stderr: verdict };
+  return { stdout: `${formatReport(report)}\n\n${verdict}`, stderr: "" };
+}
+
 async function main(argv) {
   const args = new Set(argv);
   const token = process.env.CLOUDFLARE_AUDIT_API_TOKEN;
@@ -251,8 +264,9 @@ async function main(argv) {
   try {
     const report = await buildReport({ token, accountId });
     const drift = hasDrift(report);
-    console.log(args.has("--json") ? JSON.stringify({ drift, ...report }, null, 2) : formatReport(report));
-    console.log(drift ? "\nRESULT: drift found. Git does not contain everything production R2 serves." : "\nRESULT: no drift. Git contains everything production R2 serves.");
+    const output = renderOutput(report, { json: args.has("--json") });
+    if (output.stdout) console.log(output.stdout);
+    if (output.stderr) console.error(output.stderr);
     return drift ? 1 : 0;
   } catch (error) {
     console.error(`R2 drift check could not run: ${error instanceof Error ? error.message : error}`);

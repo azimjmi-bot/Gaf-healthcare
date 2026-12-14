@@ -1,5 +1,8 @@
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import path from "node:path";
 import test from "node:test";
+import { fileURLToPath } from "node:url";
 import {
   buildReport,
   compareCms,
@@ -7,6 +10,7 @@ import {
   compareUploads,
   formatReport,
   hasDrift,
+  renderOutput,
   sameJson,
 } from "./check-r2-drift.mjs";
 
@@ -105,4 +109,43 @@ test("buildReport surfaces API failures instead of reporting no drift", async ()
     buildReport({ token: "t", accountId: "acct", git: { uploads: new Map(), content: new Map() }, fetchImpl }),
     /-> 403/,
   );
+});
+
+const emptyReport = (overrides = {}) => ({
+  cms: { missingArticles: [], r2Newer: [], gitNewer: [], missingMedia: [], missingTags: [], gitOnlyArticles: [], settingsDiffer: false, categoriesDiffer: false },
+  content: { missingInGit: [], differ: [] },
+  uploads: { missingInGit: [], bytesDiffer: [], unverifiable: [], gitOnly: [] },
+  counts: { r2ContentObjects: 1, r2Uploads: 0, gitUploads: 0 },
+  ...overrides,
+});
+
+test("--json keeps stdout a single parseable JSON document and sends the verdict to stderr", () => {
+  const clean = renderOutput(emptyReport(), { json: true });
+  assert.equal(JSON.parse(clean.stdout).drift, false);
+  assert.match(clean.stderr, /^RESULT: no drift/);
+  const drifted = renderOutput(emptyReport({ uploads: { missingInGit: ["uploads/x.webp"], bytesDiffer: [], unverifiable: [], gitOnly: [] } }), { json: true });
+  assert.equal(JSON.parse(drifted.stdout).drift, true);
+  assert.deepEqual(JSON.parse(drifted.stdout).uploads.missingInGit, ["uploads/x.webp"]);
+  assert.match(drifted.stderr, /^RESULT: drift found/);
+  assert.doesNotMatch(drifted.stdout, /RESULT:/);
+});
+
+test("text output still ends with the verdict on stdout", () => {
+  const text = renderOutput(emptyReport());
+  assert.match(text.stdout, /RESULT: no drift/);
+  assert.equal(text.stderr, "");
+});
+
+const script = path.join(path.dirname(fileURLToPath(import.meta.url)), "check-r2-drift.mjs");
+const run = (args, env) => spawnSync(process.execPath, [script, ...args], { env: { PATH: process.env.PATH, ...env }, encoding: "utf8" });
+
+test("without the audit token the script exits 2, or 0 with --skip-if-no-token, and makes no request", () => {
+  const missing = run([], {});
+  assert.equal(missing.status, 2);
+  assert.match(missing.stderr, /CLOUDFLARE_AUDIT_API_TOKEN and CLOUDFLARE_ACCOUNT_ID are required/);
+  const skipped = run(["--skip-if-no-token"], {});
+  assert.equal(skipped.status, 0);
+  assert.match(skipped.stdout, /Skipping R2 drift check/);
+  const onlyAccount = run([], { CLOUDFLARE_ACCOUNT_ID: "acct" });
+  assert.equal(onlyAccount.status, 2);
 });
