@@ -24,8 +24,9 @@ replace only the 16 entries.
 
 ## The 16 doctors
 
-Git's value is the improved one in every case. R2's older value is different in
-these ways:
+The owner decision treats Git's versions as the improved ones. R2's older value
+differs in these ways (2 clear defects, the rest are wording changes that the
+owner has already judged):
 
 | Doctor slug | Fields that differ | What R2 has instead |
 | --- | --- | --- |
@@ -67,8 +68,9 @@ of the merge commit.
    treats the content tree as editorial data.
 3. **Build the candidate offline.** Take the live object, replace exactly the 16
    `doctorOverrides` entries above with Git's values, change nothing else.
-   Serialize with the same writer the Worker uses (`JSON.stringify(value, null, 2)`
-   plus trailing newline is what Git holds).
+   Serialize as `JSON.stringify(value, null, 2)` plus a trailing newline, which
+   is how Git holds the file. Byte identity with R2 is not required; the Worker
+   parses it.
 4. **Dry-run diff.** Compare parsed JSON of live versus candidate. Required
    result: exactly 16 changed `doctorOverrides` keys, 0 added, 0 removed, every
    other section deep-equal. Attach the diff to the approval request.
