@@ -8,7 +8,9 @@ import { cardiologyIndiaProfile } from "./cardiology";
 import { cosmeticSurgeryIndiaProfile } from "./cosmetic-surgery";
 import { entIndiaProfile } from "./ent";
 import { gastroenterologyIndiaProfile } from "./gastroenterology";
+import { dentistryIndiaProfile } from "./dentistry";
 import { gynecologyIndiaProfile } from "./gynecology";
+import { infertilityIvfIndiaProfile } from "./infertility-ivf";
 import { hematologyIndiaProfile } from "./hematology";
 import { medicalOncologyIndiaProfile } from "./medical-oncology";
 import { nephrologyIndiaProfile } from "./nephrology";
@@ -52,6 +54,8 @@ const factoryProfiles = [
   orthopedicsIndiaProfile,
   ophthalmologyIndiaProfile,
   gynecologyIndiaProfile,
+  infertilityIvfIndiaProfile,
+  dentistryIndiaProfile,
   neurosurgeryIndiaProfile,
   neurologyIndiaProfile,
   nephrologyIndiaProfile,

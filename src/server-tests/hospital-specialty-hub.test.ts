@@ -170,7 +170,7 @@ test("cross-specialty procedure combinations never render", () => {
 
 test("hospital specialty sitemap contains unique and rebuildable URLs", () => {
   const paths = hospitalSpecialtySitemapPaths();
-  assert.equal(paths.length, 1188);
+  assert.equal(paths.length, 1316);
   assert.equal(paths.length, new Set(paths).size);
   for (const required of [
     "/hospitals/India/Cardiology",
