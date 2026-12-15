@@ -52,12 +52,31 @@ const GONE_FIRST_SEGMENTS = new Set([
   "terms-and-conditions",
 ]);
 
+/**
+ * Exact-path 410s beyond the WordPress/prefix rules below.
+ *
+ * Batch J/K doctor/hospital retirements (33 proposed + 7 held) are intentionally
+ * absent until the owner reviews traffic/backlink evidence. See
+ * docs/recovery/redirect-410-plan.md. The five verified 308 successors live in
+ * legacy-redirects.mjs, not here.
+ */
+const LEGACY_GONE_EXACT_PATHS = new Set<string>([]);
+
+function normalizeLegacyPathname(pathname: string): string {
+  if (pathname.length > 1 && pathname.endsWith("/")) return pathname.slice(0, -1);
+  return pathname || "/";
+}
+
 export function isLegacyGonePath(pathname: string): boolean {
-  const parts = pathname.split("/").filter(Boolean);
+  const normalized = normalizeLegacyPathname(pathname);
+  if (LEGACY_GONE_EXACT_PATHS.has(normalized) || LEGACY_GONE_EXACT_PATHS.has(normalized.toLowerCase())) {
+    return true;
+  }
+  const parts = normalized.split("/").filter(Boolean);
   const first = parts[0];
   if (!first) return false;
   if (first.startsWith("wp-")) return true;
-  if (/\.php$/i.test(pathname)) return true;
+  if (/\.php$/i.test(normalized)) return true;
   // WordPress exposes an RSS feed under every post, page and archive.
   if (parts[parts.length - 1] === "feed") return true;
   // Multi-segment singular leftovers. Single-segment entity slugs are resolved
