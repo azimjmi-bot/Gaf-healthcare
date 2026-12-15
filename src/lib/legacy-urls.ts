@@ -53,42 +53,36 @@ const GONE_FIRST_SEGMENTS = new Set([
 ]);
 
 /**
- * Approved Batch J/K retirements (2026-11-21): confirmed-obsolete plural
- * doctor/hospital paths with no current catalogue equivalent. Tata Memorial
- * and the four verified 301 sources are intentionally absent.
+ * 33 proposed Batch J/K exact-path 410s (2026-11-21 retirements with no
+ * current catalogue equivalent). Seven Batch J/K URLs that have a plausible
+ * live successor, Tata Memorial, and the five verified 308 sources are
+ * intentionally absent — see docs/recovery/redirect-410-plan.md.
  */
 const LEGACY_GONE_EXACT_PATHS = new Set([
   "/doctors/dr-dhruv-zutshi",
   "/doctors/dr-gazi-osman",
   "/doctors/dr-imran-khan-fortis",
   "/doctors/dr-khaled-omar",
-  "/doctors/dr-krishna-s-iyer",
   "/doctors/dr-nandini-baruah",
   "/doctors/dr-neel-shah",
   "/doctors/dr-omar-maqbool",
   "/doctors/dr-pawanindra-lal",
   "/doctors/dr-prafulla-kumar-singh",
   "/doctors/dr-prem-kumar-arora",
-  "/doctors/dr-rahul-jain-plastic-surgeon",
   "/doctors/dr-rakesh-kumar-general-surgery",
   "/doctors/dr-roopesh-khanna-j",
   "/doctors/dr-sachin-mittal",
   "/doctors/dr-shaik-javed-hussain",
-  "/doctors/dr-shiv-choudhary",
   "/doctors/dr-sriharish-vankayalapati",
   "/doctors/dr-subramanian-iyer",
   "/doctors/dr-suman-lal",
   "/doctors/dr-vikas-choudhary",
   "/doctors/dr-yugal-kishore-mishra",
-  "/hospitals/apollo-hospitals-jubilee-hills-hyderabad",
-  "/hospitals/apollo-hospitals-new-delhi",
   "/hospitals/best-hospitals-for-knee-replacement-in-india",
   "/hospitals/best-hospitals-for-tavi-procedure-in-india-for-international-patients",
   "/hospitals/burjeel-hospital-advanced-surgery-dubai",
-  "/hospitals/fortis-escorts-heart-institute-new-delhi",
   "/hospitals/fortis-escorts-hospital-faridabad",
   "/hospitals/fortis-memorial-research-institute-gurgaon",
-  "/hospitals/gleneagles-global-hospitals-mumbai",
   "/hospitals/hcg-cancer-centre-bangalore",
   "/hospitals/kings-college-hospital-dubai",
   "/hospitals/kokilaben-dhirubhai-ambani-hospital-mumbai",

@@ -88,18 +88,18 @@ test("current site paths are never treated as gone", () => {
   }
 });
 
-test("approved Batch J/K obsolete plural profiles are gone", () => {
+test("proposed Batch J/K obsolete plural profiles are gone", () => {
   for (const path of [
     "/doctors/dr-dhruv-zutshi",
     "/doctors/dr-yugal-kishore-mishra",
-    "/hospitals/apollo-hospitals-new-delhi",
     "/hospitals/best-hospitals-for-knee-replacement-in-india",
     "/hospitals/sims-hospital-vadapalani-chennai",
     "/doctors/dr-dhruv-zutshi/",
   ]) {
     assert.equal(isLegacyGonePath(path), true, path);
   }
-  // Verified 301 sources must not 410 — next.config handles them.
+  // Verified 308 sources must not 410 — next.config handles them.
+  // Seven held URLs with a plausible successor must also stay out of 410.
   for (const path of [
     "/doctors/dr-meet-kumar",
     "/doctors/dr-mohd-qaleem",
@@ -108,6 +108,13 @@ test("approved Batch J/K obsolete plural profiles are gone", () => {
     // Pacemaker nested→flat (PR #45): redirect must win; never answer 410 here.
     "/treatments/cardiology/pacemaker-implantation",
     "/treatments/pacemaker-implantation-in-india",
+    "/doctors/dr-krishna-s-iyer",
+    "/doctors/dr-rahul-jain-plastic-surgeon",
+    "/doctors/dr-shiv-choudhary",
+    "/hospitals/apollo-hospitals-jubilee-hills-hyderabad",
+    "/hospitals/apollo-hospitals-new-delhi",
+    "/hospitals/fortis-escorts-heart-institute-new-delhi",
+    "/hospitals/gleneagles-global-hospitals-mumbai",
   ]) {
     assert.equal(isLegacyGonePath(path), false, path);
   }
@@ -139,7 +146,7 @@ test("no retired Batch J/K path collides with a live catalogue profile", () => {
   const source = readFileSync(path.join(process.cwd(), "src", "lib", "legacy-urls.ts"), "utf8");
   const block = source.split("LEGACY_GONE_EXACT_PATHS = new Set([")[1]?.split("]);")[0] ?? "";
   const retired = [...block.matchAll(/"\/(doctors|hospitals)\/([^"]+)"/g)].map((match) => ({ kind: match[1], slug: match[2] }));
-  assert.equal(retired.length, 40);
+  assert.equal(retired.length, 33);
   const catalog = JSON.parse(readFileSync(path.join(process.cwd(), "src", "data", "ginger-catalog.json"), "utf8")) as {
     doctors: { slug: string }[];
     hospitals: { slug: string }[];
