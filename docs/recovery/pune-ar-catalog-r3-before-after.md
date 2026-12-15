@@ -108,3 +108,11 @@ No R2 writes; version stamp remains `07c4130` (verified read-only at branch star
 ## R4 SEO acceptance item (explicit)
 
 - **City-facet hreflang casing:** `/doctors/india/pune` and `/hospitals/india/pune` are `published` in AR, but `publishedLocalesForPath` may omit `ar` when `canonicalFacetPath` rewrites casing (e.g. `/doctors/India/Pune`). R4 must treat reciprocal EN↔AR hreflang for Pune city facets as an acceptance check and fix or formally accept the canonicalisation behaviour.
+
+## Repository-wide Arabic Cyrillic audit (read-only)
+
+- Full report: `docs/recovery/arabic-cyrillic-audit.md` (+ `.json`)
+- **172** files scanned; **1** confirmed Arabic corruption record (`dr-bhushan-s-bhalgat` overlay `name` / `imageAlt` / `bio`)
+- Arabic name maps, treatments, articles, taxonomy-ar, and other Arabic CMS surfaces: **clean**
+- Intentional Russian `ru:` locale strings in shared modules are classified separately (not corruption)
+- Recommended overlay correction documented but **not applied** in R3
