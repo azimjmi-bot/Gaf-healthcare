@@ -2,9 +2,9 @@
 
 **Status: Git values locked; catalogue byte-identical to main `fb3e844`; production R2 not written; merge not authorized.**
 
-- Branch: `cursor/r7-arabic-shared-impl-a1a9`
-- Base: `main` @ `fb3e844` (includes R4)
-- Audit: `docs/recovery/r7-arabic-shared-record-audit.md` / `.json` (updated with implementation status)
+- Branch: `cursor/r7-arabic-shared-impl-a1a9` (PR #92)
+- Base: stacks on `cursor/r7-arabic-shared-audit-a1a9` @ `9a2e61f` (PR #91); that audit branch itself is based on `main` @ `fb3e844` (includes R4)
+- Audit: `docs/recovery/r7-arabic-shared-record-audit.md` / `.json` (updated with implementation status on this branch)
 - Machine-readable twin: `docs/recovery/r7-arabic-shared-impl-before-after.json`
 - Arabic catalogue sha256 (unchanged): `b650eedc89c5222033bfaa8f844cc4a46a929871afc87b3b8b594fc639ee52c4`
 - Production R2 Arabic sha256 (read-only): `9e94fb6ad6e483b2ad78612581e970336e3c5d7fcfd48aba52fb6d2ab43e80e2`

@@ -4,22 +4,26 @@
 
 ## PR lineage
 
-- Introduced by **PR #91** (audit-only findings).
-- Implementation status retained/updated on **PR #92**, which stacks on #91.
+| Role | PR | Branch | Tip (at stack creation) |
+| --- | --- | --- | --- |
+| Original audit findings only | **#91** | `cursor/r7-arabic-shared-audit-a1a9` | `9a2e61f` (based on `main` @ `fb3e844`) |
+| Implementation + updated audit status | **#92** | `cursor/r7-arabic-shared-impl-a1a9` | stacks on #91 @ `9a2e61f` |
+
+- **PR #91** introduces the original 16-record audit findings and remains the audit-only parent.
+- **PR #92** is the current implementation branch; it updates these same audit docs with implementation status and adds before/after + tests.
 - Merge order when approved: **#91 → #92**. Neither PR is merged by this update.
 
 ## Implementation status (post-approval)
 
-**Owner approved limited corrections.** Git Arabic values for 27 fields / 15 records are locked by `docs/recovery/r7-arabic-shared-impl-before-after.*` and `src/lib/r7-arabic-shared-impl.test.ts`.
+**Owner approved limited corrections.** Git Arabic values for 27 fields / 15 records are locked by `docs/recovery/r7-arabic-shared-impl-before-after.*` and `src/lib/r7-arabic-shared-impl.test.ts` on **PR #92** / `cursor/r7-arabic-shared-impl-a1a9`.
 
 - Catalogue file **not mutated** (already matched approved after-values); sha256 remains `b650eedc89c5222033bfaa8f844cc4a46a929871afc87b3b8b594fc639ee52c4`.
 - `dr-adhishwar-sharma`: **deferred, overlay untouched**.
 - `dr-mahesh-koregol`: **partial** — Git `bio` locked (no R2 Pune suffix); Bengaluru vs Delhi NCR and 18 vs 19 narrative **still deferred**.
 - Production R2 **not** written; merge / deploy **not** authorized.
 
-
-- Branch: `cursor/r7-arabic-shared-audit-a1a9`
-- Base: `main` containing R4 (`fb3e844`)
+- Current document location: **PR #92** branch `cursor/r7-arabic-shared-impl-a1a9` (not the audit-only branch).
+- Audit-only parent: **PR #91** branch `cursor/r7-arabic-shared-audit-a1a9` @ `9a2e61f`, based on `main` @ `fb3e844`.
 - Machine-readable twin: `docs/recovery/r7-arabic-shared-record-audit.json`
 
 ## Sources (evidence)
