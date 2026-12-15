@@ -7,11 +7,15 @@
   },
   "scanned_added_arabic_values": 29,
   "newly_added_name_map_script_exceptions_after_fix": [],
-  "catalogue_overlay_exceptions_reported_not_changed": [
-    {
-      "slug": "dr-bhushan-s-bhalgat",
-      "overlay_name": "د. بوشان س بهالгат",
-      "note": "Left unchanged per R3 instruction not to modify catalogue overlays; name-map corrected to project transliterator output."
-    }
-  ]
+  "catalogue_overlay_exceptions_reported_not_changed": [],
+  "catalogue_overlay_hygiene_applied": {
+    "slug": "dr-bhushan-s-bhalgat",
+    "fields": [
+      "name",
+      "imageAlt",
+      "bio"
+    ],
+    "after": "د. بهوشان س بهالغات",
+    "note": "Applied in separate post-R3 hygiene PR; not part of R3 restore commit."
+  }
 }

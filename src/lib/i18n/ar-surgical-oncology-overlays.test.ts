@@ -54,21 +54,19 @@ test("Arabic overlays cover every surgical oncologist with substantive SEO and G
   assert.equal(localized.length, source.length);
   assert.equal(r3AddedSurgical.size, 12);
 
-  // Name-map corrected in R3; catalogue overlay still carries the R2 Cyrillic
-  // corruption and is deferred (overlays not rewritten in this pass).
-  const nameMapOverlayMismatches = new Set(["dr-bhushan-s-bhalgat"]);
+  // Hygiene pass: Bhalgat overlay name/imageAlt/bio aligned to name-map transliteration.
   assert.equal(nameMap["dr-bhushan-s-bhalgat"], "د. بهوشان س بهالغات");
+  assert.equal(cms.doctorOverrides["dr-bhushan-s-bhalgat"].name, "د. بهوشان س بهالغات");
   assert.doesNotMatch(nameMap["dr-bhushan-s-bhalgat"], /[\u0400-\u04FF]/);
+  assert.doesNotMatch(cms.doctorOverrides["dr-bhushan-s-bhalgat"].name, /[\u0400-\u04FF]/);
+  assert.doesNotMatch(cms.doctorOverrides["dr-bhushan-s-bhalgat"].imageAlt, /[\u0400-\u04FF]/);
+  assert.doesNotMatch(cms.doctorOverrides["dr-bhushan-s-bhalgat"].bio, /[\u0400-\u04FF]/);
 
   for (const doctor of source) {
     const patch = cms.doctorOverrides[doctor.slug];
     assert.ok(patch, `missing Arabic overlay for ${doctor.slug}`);
     assert.equal(translationStatus(patch), "published", doctor.slug);
-    if (nameMapOverlayMismatches.has(doctor.slug)) {
-      assert.notEqual(patch.name, nameMap[doctor.slug], doctor.slug);
-    } else {
-      assert.equal(patch.name, nameMap[doctor.slug], doctor.slug);
-    }
+    assert.equal(patch.name, nameMap[doctor.slug], doctor.slug);
     assert.match(patch.name, /[\u0600-\u06FF]/, `${doctor.slug} name`);
     assert.match(patch.title, /[\u0600-\u06FF]/, `${doctor.slug} title`);
 
