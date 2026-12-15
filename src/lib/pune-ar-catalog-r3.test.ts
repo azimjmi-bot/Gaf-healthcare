@@ -97,12 +97,15 @@ test("newly added Arabic name-map values have no Latin or Cyrillic letters", () 
     name_map_fix: { slug: string; after: string };
     newly_added_name_map_script_exceptions_after_fix: unknown[];
     catalogue_overlay_exceptions_reported_not_changed: { slug: string }[];
+    catalogue_overlay_hygiene_applied?: { slug: string };
     scanned_added_arabic_values?: number;
   };
   assert.equal(review.name_map_fix.slug, "dr-bhushan-s-bhalgat");
   assert.equal(review.name_map_fix.after, "د. بهوشان س بهالغات");
   assert.deepEqual(review.newly_added_name_map_script_exceptions_after_fix, []);
-  assert.equal(review.catalogue_overlay_exceptions_reported_not_changed.length, 1);
+  // Overlay Cyrillic cleared in post-R3 hygiene PR (name/imageAlt/bio only).
+  assert.equal(review.catalogue_overlay_exceptions_reported_not_changed.length, 0);
+  assert.equal(review.catalogue_overlay_hygiene_applied?.slug, "dr-bhushan-s-bhalgat");
 
   const surgical = JSON.parse(
     readFileSync(path.join(root, "src", "data", "surgical-oncologist-names-ar.json"), "utf8"),

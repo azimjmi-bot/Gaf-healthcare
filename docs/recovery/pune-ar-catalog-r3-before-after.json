@@ -12,7 +12,7 @@
     "doctorOverrides": 2602,
     "hospitalOverrides": 49,
     "treatmentOverrides": 419,
-    "sha256": "006a8eb6ac73e0aa673f9c45de0a169584cf61b28b5bb2eb1841f4596f831d3c",
+    "sha256": "b650eedc89c5222033bfaa8f844cc4a46a929871afc87b3b8b594fc639ee52c4",
     "pune_doctors": 202,
     "pune_hospitals": 7,
     "restored_doctor_slugs": [
@@ -354,19 +354,28 @@
     },
     "scanned_added_arabic_values": 29,
     "newly_added_name_map_script_exceptions_after_fix": [],
-    "catalogue_overlay_exceptions_reported_not_changed": [
-      {
-        "slug": "dr-bhushan-s-bhalgat",
-        "overlay_name": "د. بوشان س بهالгат",
-        "note": "Left unchanged per R3 instruction not to modify catalogue overlays; name-map corrected to project transliterator output."
-      }
-    ]
+    "catalogue_overlay_exceptions_reported_not_changed": [],
+    "catalogue_overlay_hygiene_applied": {
+      "slug": "dr-bhushan-s-bhalgat",
+      "after": "د. بهوشان س بهالغات"
+    }
   },
-
   "r4_seo_acceptance_items": [
     {
       "id": "pune-city-facet-hreflang-casing",
       "summary": "Ensure EN↔AR reciprocal hreflang for /doctors/india/pune and /hospitals/india/pune (canonicalFacetPath casing currently can omit ar from publishedLocalesForPath)."
     }
-  ]
+  ],
+  "r3_restore_sha256": "006a8eb6ac73e0aa673f9c45de0a169584cf61b28b5bb2eb1841f4596f831d3c",
+  "post_r3_hygiene": {
+    "slug": "dr-bhushan-s-bhalgat",
+    "fields": [
+      "name",
+      "imageAlt",
+      "bio"
+    ],
+    "note": "Separate hygiene PR after R3; R7 16 shared diffs unchanged; Bhalgat was not in that set.",
+    "previous_after_sha256": "006a8eb6ac73e0aa673f9c45de0a169584cf61b28b5bb2eb1841f4596f831d3c",
+    "after_sha256": "b650eedc89c5222033bfaa8f844cc4a46a929871afc87b3b8b594fc639ee52c4"
+  }
 }
