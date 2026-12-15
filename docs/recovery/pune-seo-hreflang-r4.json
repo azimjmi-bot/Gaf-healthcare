@@ -1,0 +1,152 @@
+{
+  "title": "R4 Pune SEO URL / hreflang acceptance",
+  "git_base": "768b02e",
+  "fix": "canonicalFacetPath only rewrites when parent-walk consolidates; casing-only keeps request path",
+  "city_facets": [
+    {
+      "path": "/doctors/india/pune",
+      "en_state": "published",
+      "ar_state": "published",
+      "canonical_ar_path": "/doctors/india/pune",
+      "published_locales": [
+        "en",
+        "ar"
+      ],
+      "en_meta": {
+        "canonical": "https://gaf.healthcare/doctors/india/pune",
+        "languages": {
+          "x-default": "https://gaf.healthcare/doctors/india/pune",
+          "en": "https://gaf.healthcare/doctors/india/pune",
+          "ar": "https://gaf.healthcare/ar/doctors/india/pune"
+        }
+      },
+      "ar_meta": {
+        "canonical": "https://gaf.healthcare/ar/doctors/india/pune",
+        "languages": {
+          "x-default": "https://gaf.healthcare/doctors/india/pune",
+          "en": "https://gaf.healthcare/doctors/india/pune",
+          "ar": "https://gaf.healthcare/ar/doctors/india/pune"
+        }
+      }
+    },
+    {
+      "path": "/hospitals/india/pune",
+      "en_state": "published",
+      "ar_state": "published",
+      "canonical_ar_path": "/hospitals/india/pune",
+      "published_locales": [
+        "en",
+        "ar"
+      ],
+      "en_meta": {
+        "canonical": "https://gaf.healthcare/hospitals/india/pune",
+        "languages": {
+          "x-default": "https://gaf.healthcare/hospitals/india/pune",
+          "en": "https://gaf.healthcare/hospitals/india/pune",
+          "ar": "https://gaf.healthcare/ar/hospitals/india/pune"
+        }
+      },
+      "ar_meta": {
+        "canonical": "https://gaf.healthcare/ar/hospitals/india/pune",
+        "languages": {
+          "x-default": "https://gaf.healthcare/hospitals/india/pune",
+          "en": "https://gaf.healthcare/hospitals/india/pune",
+          "ar": "https://gaf.healthcare/ar/hospitals/india/pune"
+        }
+      }
+    },
+    {
+      "path": "/doctors/India/Pune",
+      "en_state": "published",
+      "ar_state": "published",
+      "canonical_ar_path": "/doctors/India/Pune",
+      "published_locales": [
+        "en",
+        "ar"
+      ],
+      "en_meta": {
+        "canonical": "https://gaf.healthcare/doctors/india/pune",
+        "languages": {
+          "x-default": "https://gaf.healthcare/doctors/india/pune",
+          "en": "https://gaf.healthcare/doctors/india/pune",
+          "ar": "https://gaf.healthcare/ar/doctors/india/pune"
+        }
+      },
+      "ar_meta": {
+        "canonical": "https://gaf.healthcare/ar/doctors/india/pune",
+        "languages": {
+          "x-default": "https://gaf.healthcare/doctors/india/pune",
+          "en": "https://gaf.healthcare/doctors/india/pune",
+          "ar": "https://gaf.healthcare/ar/doctors/india/pune"
+        }
+      }
+    },
+    {
+      "path": "/hospitals/India/Pune",
+      "en_state": "published",
+      "ar_state": "published",
+      "canonical_ar_path": "/hospitals/India/Pune",
+      "published_locales": [
+        "en",
+        "ar"
+      ],
+      "en_meta": {
+        "canonical": "https://gaf.healthcare/hospitals/india/pune",
+        "languages": {
+          "x-default": "https://gaf.healthcare/hospitals/india/pune",
+          "en": "https://gaf.healthcare/hospitals/india/pune",
+          "ar": "https://gaf.healthcare/ar/hospitals/india/pune"
+        }
+      },
+      "ar_meta": {
+        "canonical": "https://gaf.healthcare/ar/hospitals/india/pune",
+        "languages": {
+          "x-default": "https://gaf.healthcare/hospitals/india/pune",
+          "en": "https://gaf.healthcare/hospitals/india/pune",
+          "ar": "https://gaf.healthcare/ar/hospitals/india/pune"
+        }
+      }
+    }
+  ],
+  "profiles": {
+    "doctors_expected": 202,
+    "doctors_hreflang_failures": [],
+    "hospitals_expected": 7,
+    "hospitals_hreflang_failures": []
+  },
+  "sitemaps": {
+    "en_city_doctors": true,
+    "ar_city_doctors": true,
+    "en_city_hospitals": true,
+    "ar_city_hospitals": true,
+    "en_doctor_profiles": 202,
+    "ar_doctor_profiles": 202,
+    "en_hospital_profiles": 7,
+    "ar_hospital_profiles": 7
+  },
+  "before_example": {
+    "path": "/doctors/india/pune",
+    "published_locales_before": [
+      "en"
+    ],
+    "canonical_ar_before": "/doctors/India/Pune"
+  },
+  "after_example": {
+    "path": "/doctors/india/pune",
+    "published_locales_after": [
+      "en",
+      "ar"
+    ],
+    "canonical_ar_after": "/doctors/india/pune",
+    "en_languages": {
+      "x-default": "https://gaf.healthcare/doctors/india/pune",
+      "en": "https://gaf.healthcare/doctors/india/pune",
+      "ar": "https://gaf.healthcare/ar/doctors/india/pune"
+    },
+    "ar_languages": {
+      "x-default": "https://gaf.healthcare/doctors/india/pune",
+      "en": "https://gaf.healthcare/doctors/india/pune",
+      "ar": "https://gaf.healthcare/ar/doctors/india/pune"
+    }
+  }
+}

@@ -82,6 +82,7 @@ export function canonicalFacetPath(path: string, locale: AppLocale): string {
   if (own.size === 0) return path;
 
   // Each step drops one filter, so the walk is finite without a guard.
+  let movedToParent = false;
   for (let parent = parentCatalogQuery(query); parent; parent = parentCatalogQuery(query)) {
     const parentPath = prettyCatalogPath(`/${entity}`, parent);
     // Never point at a page this locale does not publish: a canonical aimed at
@@ -91,8 +92,14 @@ export function canonicalFacetPath(path: string, locale: AppLocale): string {
     if (!sameSlugs(own, parentSlugs)) break;
     query = parent;
     own = parentSlugs;
+    movedToParent = true;
   }
 
-  const resolved = prettyCatalogPath(`/${entity}`, query);
-  return resolved === path ? path : resolved;
+  // prettyCatalogPath always emits taxonomy Title Case. Public routes and
+  // localePath() use lowercase. Returning that reformatted path when the facet
+  // did not move to a parent made canonicalFacetPath(path) !== path for casing
+  // alone, which dropped Arabic from publishedLocalesForPath / hreflang even
+  // though the page is self-canonical. Only rewrite when we actually consolidated.
+  if (!movedToParent) return path;
+  return prettyCatalogPath(`/${entity}`, query);
 }
