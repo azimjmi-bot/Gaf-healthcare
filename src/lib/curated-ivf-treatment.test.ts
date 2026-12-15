@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import test from "node:test";
 
@@ -28,4 +28,15 @@ test("the IVF treatment hub only references hospitals and doctors that exist", (
   const doctors = new Set(catalog.doctors.map((doctor) => doctor.slug));
   assert.deepEqual(ivf.hospitalSlugs.filter((slug) => !hospitals.has(slug)), []);
   assert.deepEqual(ivf.doctorSlugs.filter((slug) => !doctors.has(slug)), []);
+});
+
+test("the IVF treatment hub feature image exists in the repo and Arabic stays draft", () => {
+  const ivf = curated.treatments.find((treatment) => treatment.slug === "ivf-treatment-in-india") as {
+    image: string;
+    translations: { ar?: { status?: string }; en?: { metaDescription?: string } };
+  };
+  assert.ok(ivf.image.startsWith("/"));
+  assert.equal(existsSync(path.join(process.cwd(), "public", ivf.image.slice(1))), true);
+  assert.equal(ivf.translations.ar?.status, "draft");
+  assert.ok((ivf.translations.en?.metaDescription?.length ?? 0) <= 160);
 });

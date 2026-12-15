@@ -1,0 +1,590 @@
+[
+  {
+    "n": 1,
+    "slug": "breast-cancer-treatment-in-india",
+    "fields": [
+      "relatedTreatmentSlugs",
+      "translations.en.editorialBody"
+    ],
+    "diffs": [
+      {
+        "field": "relatedTreatmentSlugs",
+        "git_value": [
+          "ovarian-cancer-treatment-in-india",
+          "cervical-cancer-treatment-in-india",
+          "pancreatic-cancer-treatment-in-india",
+          "colon-cancer-treatment-in-india",
+          "craniotomy-surgery-in-india",
+          "brain-tumor-surgery-in-india",
+          "spine-tumor-surgery-in-india",
+          "breast-reconstruction-in-india",
+          "bile-duct-cancer-surgery-in-india",
+          "external-beam-radiotherapy-in-india",
+          "intensity-modulated-radiation-therapy-in-india",
+          "image-guided-radiation-therapy-in-india",
+          "stereotactic-body-radiation-therapy-sbrt-in-india",
+          "cyberknife-robotic-radiosurgery-in-india",
+          "proton-beam-therapy-in-india",
+          "brachytherapy-in-india",
+          "dendritic-cell-therapy-in-india",
+          "adjuvant-chemotherapy-in-india",
+          "neoadjuvant-chemotherapy-in-india",
+          "molecular-targeted-therapy-in-india",
+          "hormone-therapy-in-india",
+          "targeted-therapy-in-india",
+          "immunotherapy-in-india",
+          "chemotherapy-in-india"
+        ],
+        "r2_value": [
+          "ovarian-cancer-treatment-in-india",
+          "cervical-cancer-treatment-in-india",
+          "breast-reconstruction-in-india",
+          "external-beam-radiotherapy-in-india",
+          "intensity-modulated-radiation-therapy-in-india",
+          "image-guided-radiation-therapy-in-india",
+          "brachytherapy-in-india",
+          "adjuvant-chemotherapy-in-india",
+          "neoadjuvant-chemotherapy-in-india",
+          "hormone-therapy-in-india",
+          "targeted-therapy-in-india",
+          "immunotherapy-in-india",
+          "chemotherapy-in-india",
+          "dendritic-cell-therapy-in-india",
+          "molecular-targeted-therapy-in-india"
+        ],
+        "git_only": [
+          "pancreatic-cancer-treatment-in-india",
+          "colon-cancer-treatment-in-india",
+          "craniotomy-surgery-in-india",
+          "brain-tumor-surgery-in-india",
+          "spine-tumor-surgery-in-india",
+          "bile-duct-cancer-surgery-in-india",
+          "stereotactic-body-radiation-therapy-sbrt-in-india",
+          "cyberknife-robotic-radiosurgery-in-india",
+          "proton-beam-therapy-in-india"
+        ],
+        "r2_only": []
+      },
+      {
+        "field": "translations.en.editorialBody",
+        "git_length": 32006,
+        "r2_length": 32562,
+        "git_excerpt_at_first_diff": "20share%20breast%20cancer%20records%20for%20a%20treatment%20plan%20in%20India.)\n",
+        "r2_excerpt_at_first_diff": "20share%20breast%20cancer%20records%20for%20a%20treatment%20plan%20in%20India.)\n\n## Related reading\n\nFor deeper decision support on pathways that often sit beside this page:\n\n- [Breast cancer surgery "
+      }
+    ],
+    "other": []
+  },
+  {
+    "n": 2,
+    "slug": "prostate-cancer-treatment-in-india",
+    "fields": [
+      "relatedTreatmentSlugs"
+    ],
+    "diffs": [
+      {
+        "field": "relatedTreatmentSlugs",
+        "git_value": [
+          "pancreatic-cancer-treatment-in-india",
+          "colon-cancer-treatment-in-india",
+          "breast-cancer-treatment-in-india",
+          "spine-tumor-surgery-in-india",
+          "bile-duct-cancer-surgery-in-india",
+          "radical-prostatectomy-in-india",
+          "radical-nephrectomy-in-india",
+          "external-beam-radiotherapy-in-india",
+          "intensity-modulated-radiation-therapy-in-india",
+          "image-guided-radiation-therapy-in-india",
+          "stereotactic-body-radiation-therapy-sbrt-in-india",
+          "cyberknife-robotic-radiosurgery-in-india",
+          "proton-beam-therapy-in-india",
+          "brachytherapy-in-india",
+          "dendritic-cell-therapy-in-india",
+          "molecular-targeted-therapy-in-india",
+          "hormone-therapy-in-india",
+          "targeted-therapy-in-india"
+        ],
+        "r2_value": [
+          "radical-prostatectomy-in-india",
+          "radical-nephrectomy-in-india",
+          "external-beam-radiotherapy-in-india",
+          "intensity-modulated-radiation-therapy-in-india",
+          "image-guided-radiation-therapy-in-india",
+          "stereotactic-body-radiation-therapy-sbrt-in-india",
+          "proton-beam-therapy-in-india",
+          "brachytherapy-in-india",
+          "hormone-therapy-in-india",
+          "targeted-therapy-in-india",
+          "molecular-targeted-therapy-in-india",
+          "chemotherapy-in-india"
+        ],
+        "git_only": [
+          "pancreatic-cancer-treatment-in-india",
+          "colon-cancer-treatment-in-india",
+          "breast-cancer-treatment-in-india",
+          "spine-tumor-surgery-in-india",
+          "bile-duct-cancer-surgery-in-india",
+          "cyberknife-robotic-radiosurgery-in-india",
+          "dendritic-cell-therapy-in-india"
+        ],
+        "r2_only": [
+          "chemotherapy-in-india"
+        ]
+      }
+    ],
+    "other": []
+  },
+  {
+    "n": 3,
+    "slug": "colon-cancer-treatment-in-india",
+    "fields": [
+      "relatedTreatmentSlugs"
+    ],
+    "diffs": [
+      {
+        "field": "relatedTreatmentSlugs",
+        "git_value": [
+          "hipec-surgery-in-india",
+          "pancreatic-cancer-treatment-in-india",
+          "breast-cancer-treatment-in-india",
+          "prostate-cancer-treatment-in-india",
+          "craniotomy-surgery-in-india",
+          "brain-tumor-surgery-in-india",
+          "spine-tumor-surgery-in-india",
+          "bile-duct-cancer-surgery-in-india",
+          "external-beam-radiotherapy-in-india",
+          "intensity-modulated-radiation-therapy-in-india",
+          "image-guided-radiation-therapy-in-india",
+          "stereotactic-body-radiation-therapy-sbrt-in-india",
+          "cyberknife-robotic-radiosurgery-in-india",
+          "dendritic-cell-therapy-in-india",
+          "intraperitoneal-chemotherapy-in-india",
+          "adjuvant-chemotherapy-in-india",
+          "neoadjuvant-chemotherapy-in-india",
+          "molecular-targeted-therapy-in-india",
+          "precision-oncology-in-india",
+          "targeted-therapy-in-india",
+          "immunotherapy-in-india",
+          "chemotherapy-in-india"
+        ],
+        "r2_value": [
+          "hipec-surgery-in-india",
+          "intraperitoneal-chemotherapy-in-india",
+          "pancreatic-cancer-treatment-in-india",
+          "bile-duct-cancer-surgery-in-india",
+          "external-beam-radiotherapy-in-india",
+          "adjuvant-chemotherapy-in-india",
+          "neoadjuvant-chemotherapy-in-india",
+          "molecular-targeted-therapy-in-india",
+          "precision-oncology-in-india",
+          "targeted-therapy-in-india",
+          "immunotherapy-in-india",
+          "chemotherapy-in-india",
+          "dendritic-cell-therapy-in-india"
+        ],
+        "git_only": [
+          "breast-cancer-treatment-in-india",
+          "prostate-cancer-treatment-in-india",
+          "craniotomy-surgery-in-india",
+          "brain-tumor-surgery-in-india",
+          "spine-tumor-surgery-in-india",
+          "intensity-modulated-radiation-therapy-in-india",
+          "image-guided-radiation-therapy-in-india",
+          "stereotactic-body-radiation-therapy-sbrt-in-india",
+          "cyberknife-robotic-radiosurgery-in-india"
+        ],
+        "r2_only": []
+      }
+    ],
+    "other": []
+  },
+  {
+    "n": 4,
+    "slug": "pancreatic-cancer-treatment-in-india",
+    "fields": [
+      "relatedTreatmentSlugs"
+    ],
+    "diffs": [
+      {
+        "field": "relatedTreatmentSlugs",
+        "git_value": [
+          "whipple-surgery-in-india",
+          "colon-cancer-treatment-in-india",
+          "breast-cancer-treatment-in-india",
+          "prostate-cancer-treatment-in-india",
+          "bile-duct-cancer-surgery-in-india",
+          "intensity-modulated-radiation-therapy-in-india",
+          "image-guided-radiation-therapy-in-india",
+          "stereotactic-body-radiation-therapy-sbrt-in-india",
+          "cyberknife-robotic-radiosurgery-in-india",
+          "proton-beam-therapy-in-india",
+          "dendritic-cell-therapy-in-india",
+          "intraperitoneal-chemotherapy-in-india",
+          "adjuvant-chemotherapy-in-india",
+          "neoadjuvant-chemotherapy-in-india",
+          "molecular-targeted-therapy-in-india",
+          "precision-oncology-in-india",
+          "targeted-therapy-in-india"
+        ],
+        "r2_value": [
+          "whipple-surgery-in-india",
+          "bile-duct-cancer-surgery-in-india",
+          "colon-cancer-treatment-in-india",
+          "hipec-surgery-in-india",
+          "intensity-modulated-radiation-therapy-in-india",
+          "image-guided-radiation-therapy-in-india",
+          "stereotactic-body-radiation-therapy-sbrt-in-india",
+          "adjuvant-chemotherapy-in-india",
+          "neoadjuvant-chemotherapy-in-india",
+          "precision-oncology-in-india",
+          "targeted-therapy-in-india",
+          "chemotherapy-in-india"
+        ],
+        "git_only": [
+          "breast-cancer-treatment-in-india",
+          "prostate-cancer-treatment-in-india",
+          "cyberknife-robotic-radiosurgery-in-india",
+          "proton-beam-therapy-in-india",
+          "dendritic-cell-therapy-in-india",
+          "intraperitoneal-chemotherapy-in-india",
+          "molecular-targeted-therapy-in-india"
+        ],
+        "r2_only": [
+          "hipec-surgery-in-india",
+          "chemotherapy-in-india"
+        ]
+      }
+    ],
+    "other": []
+  },
+  {
+    "n": 5,
+    "slug": "whipple-surgery-in-india",
+    "fields": [
+      "relatedTreatmentSlugs"
+    ],
+    "diffs": [
+      {
+        "field": "relatedTreatmentSlugs",
+        "git_value": [
+          "pancreatic-cancer-treatment-in-india",
+          "colon-cancer-treatment-in-india",
+          "breast-cancer-treatment-in-india",
+          "prostate-cancer-treatment-in-india",
+          "bile-duct-cancer-surgery-in-india",
+          "adjuvant-chemotherapy-in-india",
+          "neoadjuvant-chemotherapy-in-india",
+          "precision-oncology-in-india"
+        ],
+        "r2_value": [
+          "pancreatic-cancer-treatment-in-india",
+          "bile-duct-cancer-surgery-in-india",
+          "colon-cancer-treatment-in-india",
+          "adjuvant-chemotherapy-in-india",
+          "neoadjuvant-chemotherapy-in-india",
+          "precision-oncology-in-india",
+          "chemotherapy-in-india"
+        ],
+        "git_only": [
+          "breast-cancer-treatment-in-india",
+          "prostate-cancer-treatment-in-india"
+        ],
+        "r2_only": [
+          "chemotherapy-in-india"
+        ]
+      }
+    ],
+    "other": []
+  },
+  {
+    "n": 6,
+    "slug": "hipec-surgery-in-india",
+    "fields": [
+      "relatedTreatmentSlugs",
+      "translations.en.editorialBody"
+    ],
+    "diffs": [
+      {
+        "field": "relatedTreatmentSlugs",
+        "git_value": [
+          "ovarian-cancer-treatment-in-india",
+          "cervical-cancer-treatment-in-india",
+          "colon-cancer-treatment-in-india",
+          "pancreatic-cancer-treatment-in-india",
+          "whipple-surgery-in-india",
+          "breast-cancer-treatment-in-india",
+          "bile-duct-cancer-surgery-in-india",
+          "intraperitoneal-chemotherapy-in-india"
+        ],
+        "r2_value": [
+          "colon-cancer-treatment-in-india",
+          "ovarian-cancer-treatment-in-india",
+          "intraperitoneal-chemotherapy-in-india",
+          "chemotherapy-in-india"
+        ],
+        "git_only": [
+          "cervical-cancer-treatment-in-india",
+          "pancreatic-cancer-treatment-in-india",
+          "whipple-surgery-in-india",
+          "breast-cancer-treatment-in-india",
+          "bile-duct-cancer-surgery-in-india"
+        ],
+        "r2_only": [
+          "chemotherapy-in-india"
+        ]
+      },
+      {
+        "field": "translations.en.editorialBody",
+        "git_length": 44292,
+        "r2_length": 45314,
+        "git_excerpt_at_first_diff": "and HIPEC over simple debulking surgery for resectable pseudomyxoma peritonei.\n\n### 2. Peritoneal Mesothelioma\n\nPeritoneal mesothelioma is a rare cancer arising from the peritoneum.\n\nFor carefully sel",
+        "r2_excerpt_at_first_diff": "and HIPEC over simple debulking surgery for resectable pseudomyxoma peritonei.\n\nA dedicated patient guide covering symptoms, diagnosis, PCI, recovery and India planning ranges is published as [Pseudom"
+      }
+    ],
+    "other": []
+  },
+  {
+    "n": 7,
+    "slug": "coronary-angioplasty-in-india",
+    "fields": [
+      "relatedTreatmentSlugs",
+      "translations.en.editorialBody"
+    ],
+    "diffs": [
+      {
+        "field": "relatedTreatmentSlugs",
+        "git_value": [
+          "pacemaker-implantation-in-india",
+          "tavr-in-india",
+          "cabg-surgery-in-india",
+          "heart-valve-replacement-in-india",
+          "tricuspid-valve-replacement-in-india",
+          "aortic-dissection-repair-in-india",
+          "heart-bypass-surgery-cost-in-india"
+        ],
+        "r2_value": [
+          "cabg-surgery-in-india",
+          "heart-valve-replacement-in-india",
+          "tavr-in-india",
+          "pacemaker-implantation-in-india",
+          "icd-device-implantation-in-india",
+          "heart-bypass-surgery-cost-in-india"
+        ],
+        "git_only": [
+          "tricuspid-valve-replacement-in-india",
+          "aortic-dissection-repair-in-india"
+        ],
+        "r2_only": [
+          "icd-device-implantation-in-india"
+        ]
+      },
+      {
+        "field": "translations.en.editorialBody",
+        "git_length": 31249,
+        "r2_length": 31596,
+        "git_excerpt_at_first_diff": "onary-Artery-Bypass-Grafting) — neighbouring surgical revascularization sheet.\n\n**Last reviewed against the cited sources: September 2026.**\n\n## Medical Disclaimer\n\nThis page is intended for general e",
+        "r2_excerpt_at_first_diff": "onary-Artery-Bypass-Grafting) — neighbouring surgical revascularization sheet.\n\n## Related reading\n\n- [Angioplasty cost in India](/blogs/angioplasty-cost-in-india)\n- [Angioplasty vs bypass surgery in "
+      }
+    ],
+    "other": []
+  },
+  {
+    "n": 8,
+    "slug": "cabg-surgery-in-india",
+    "fields": [
+      "relatedTreatmentSlugs",
+      "translations.en.editorialBody"
+    ],
+    "diffs": [
+      {
+        "field": "relatedTreatmentSlugs",
+        "git_value": [
+          "coronary-angioplasty-in-india",
+          "tavr-in-india",
+          "pacemaker-implantation-in-india",
+          "icd-device-implantation-in-india",
+          "aortic-balloon-valvuloplasty-in-india",
+          "heart-valve-replacement-in-india",
+          "tricuspid-valve-replacement-in-india",
+          "aortic-dissection-repair-in-india",
+          "ventricular-septal-defect-surgery-in-india",
+          "lvad-implantation-in-india",
+          "heart-bypass-surgery-cost-in-india",
+          "tricuspid-valve-repair-in-india",
+          "mitral-valve-replacement-surgery-in-india",
+          "bentall-procedure-in-india",
+          "coarctation-repair-surgery-in-india",
+          "pda-closure-surgery-in-india",
+          "arterial-switch-operation-in-india",
+          "fontan-procedure-surgery-in-india",
+          "glenn-procedure-surgery-in-india",
+          "tof-repair-surgery-in-india",
+          "asd-closure-surgery-in-india"
+        ],
+        "r2_value": [
+          "coronary-angioplasty-in-india",
+          "heart-valve-replacement-in-india",
+          "tavr-in-india",
+          "pacemaker-implantation-in-india",
+          "icd-device-implantation-in-india",
+          "aortic-balloon-valvuloplasty-in-india",
+          "mitral-valve-replacement-surgery-in-india",
+          "bentall-procedure-in-india",
+          "aortic-dissection-repair-in-india",
+          "heart-bypass-surgery-cost-in-india"
+        ],
+        "git_only": [
+          "tricuspid-valve-replacement-in-india",
+          "ventricular-septal-defect-surgery-in-india",
+          "lvad-implantation-in-india",
+          "tricuspid-valve-repair-in-india",
+          "coarctation-repair-surgery-in-india",
+          "pda-closure-surgery-in-india",
+          "arterial-switch-operation-in-india",
+          "fontan-procedure-surgery-in-india",
+          "glenn-procedure-surgery-in-india",
+          "tof-repair-surgery-in-india",
+          "asd-closure-surgery-in-india"
+        ],
+        "r2_only": []
+      },
+      {
+        "field": "translations.en.editorialBody",
+        "git_length": 48431,
+        "r2_length": 48900,
+        "git_excerpt_at_first_diff": "ividual patient's angiography, heart function, surgical risk and overall health.",
+        "r2_excerpt_at_first_diff": "ividual patient's angiography, heart function, surgical risk and overall health.\n\n## Related reading\n\n- [Angioplasty vs bypass surgery in India](/blogs/angioplasty-vs-bypass-surgery-in-india)\n- [Heart"
+      }
+    ],
+    "other": []
+  },
+  {
+    "n": 9,
+    "slug": "heart-valve-replacement-in-india",
+    "fields": [
+      "relatedTreatmentSlugs",
+      "translations.en.editorialBody"
+    ],
+    "diffs": [
+      {
+        "field": "relatedTreatmentSlugs",
+        "git_value": [
+          "tavr-in-india",
+          "cabg-surgery-in-india",
+          "aortic-balloon-valvuloplasty-in-india",
+          "pacemaker-implantation-in-india",
+          "icd-device-implantation-in-india",
+          "coronary-angioplasty-in-india",
+          "tricuspid-valve-replacement-in-india",
+          "aortic-dissection-repair-in-india",
+          "ventricular-septal-defect-surgery-in-india",
+          "lvad-implantation-in-india",
+          "heart-bypass-surgery-cost-in-india",
+          "tricuspid-valve-repair-in-india",
+          "mitral-valve-replacement-surgery-in-india",
+          "bentall-procedure-in-india",
+          "coarctation-repair-surgery-in-india",
+          "pda-closure-surgery-in-india",
+          "arterial-switch-operation-in-india",
+          "fontan-procedure-surgery-in-india",
+          "glenn-procedure-surgery-in-india",
+          "tof-repair-surgery-in-india",
+          "asd-closure-surgery-in-india"
+        ],
+        "r2_value": [
+          "tavr-in-india",
+          "cabg-surgery-in-india",
+          "coronary-angioplasty-in-india",
+          "aortic-balloon-valvuloplasty-in-india",
+          "mitral-valve-replacement-surgery-in-india",
+          "tricuspid-valve-replacement-in-india",
+          "tricuspid-valve-repair-in-india",
+          "bentall-procedure-in-india",
+          "pacemaker-implantation-in-india",
+          "icd-device-implantation-in-india"
+        ],
+        "git_only": [
+          "aortic-dissection-repair-in-india",
+          "ventricular-septal-defect-surgery-in-india",
+          "lvad-implantation-in-india",
+          "heart-bypass-surgery-cost-in-india",
+          "coarctation-repair-surgery-in-india",
+          "pda-closure-surgery-in-india",
+          "arterial-switch-operation-in-india",
+          "fontan-procedure-surgery-in-india",
+          "glenn-procedure-surgery-in-india",
+          "tof-repair-surgery-in-india",
+          "asd-closure-surgery-in-india"
+        ],
+        "r2_only": []
+      },
+      {
+        "field": "translations.en.editorialBody",
+        "git_length": 46125,
+        "r2_length": 46462,
+        "git_excerpt_at_first_diff": " patient's echocardiography, imaging, medical history and overall surgical risk.",
+        "r2_excerpt_at_first_diff": " patient's echocardiography, imaging, medical history and overall surgical risk.\n\n## Related reading\n\n- [Heart valve replacement cost in India](/blogs/heart-valve-replacement-cost-in-india)\n- [Questio"
+      }
+    ],
+    "other": []
+  },
+  {
+    "n": 10,
+    "slug": "intraperitoneal-chemotherapy-in-india",
+    "fields": [
+      "relatedTreatmentSlugs",
+      "translations.en.editorialBody"
+    ],
+    "diffs": [
+      {
+        "field": "relatedTreatmentSlugs",
+        "git_value": [
+          "hipec-surgery-in-india",
+          "ovarian-cancer-treatment-in-india",
+          "colon-cancer-treatment-in-india",
+          "pancreatic-cancer-treatment-in-india",
+          "adjuvant-chemotherapy-in-india",
+          "molecular-targeted-therapy-in-india",
+          "chemotherapy-in-india"
+        ],
+        "r2_value": [
+          "hipec-surgery-in-india",
+          "ovarian-cancer-treatment-in-india",
+          "colon-cancer-treatment-in-india",
+          "pancreatic-cancer-treatment-in-india"
+        ],
+        "git_only": [
+          "adjuvant-chemotherapy-in-india",
+          "molecular-targeted-therapy-in-india",
+          "chemotherapy-in-india"
+        ],
+        "r2_only": []
+      },
+      {
+        "field": "translations.en.editorialBody",
+        "git_length": 40119,
+        "r2_length": 40459,
+        "git_excerpt_at_first_diff": "eductive-Surgery-with-HIPEC) is **$18,000–$40,000**, typically **10–21 nights**.\n\n| Feature | IP chemotherapy | HIPEC |\n|---|---|---|\n| Full name | Intraperitoneal chemotherapy | Hyperthermic intraper",
+        "r2_excerpt_at_first_diff": "eductive-Surgery-with-HIPEC) is **$18,000–$40,000**, typically **10–21 nights**. For how HIPEC differs from bloodstream chemotherapy, see [HIPEC vs Conventional Chemotherapy](/blogs/hipec-vs-conventio"
+      }
+    ],
+    "other": []
+  },
+  {
+    "n": 11,
+    "slug": "chemotherapy-in-india",
+    "fields": [
+      "translations.en.editorialBody"
+    ],
+    "diffs": [
+      {
+        "field": "translations.en.editorialBody",
+        "git_length": 34453,
+        "r2_length": 35053,
+        "git_excerpt_at_first_diff": "ative lists sit on [HIPEC surgery in India](/treatments/hipec-surgery-in-india).\n\n[Ask which route is planned for your regimen](/consult?treatment=chemotherapy-in-india)\n\n## What is a chemotherapy cyc",
+        "r2_excerpt_at_first_diff": "ative lists sit on [HIPEC surgery in India](/treatments/hipec-surgery-in-india). A patient-facing comparison of heated intraperitoneal therapy versus systemic treatment is published as [HIPEC vs Conve"
+      }
+    ],
+    "other": []
+  }
+]
