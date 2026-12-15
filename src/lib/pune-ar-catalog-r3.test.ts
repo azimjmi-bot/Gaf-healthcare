@@ -31,6 +31,7 @@ const beforeAfter = JSON.parse(
     restored_doctor_slugs: string[];
     restored_hospital_slugs: string[];
     shared_diff_slugs_unchanged: string[];
+    name_maps: Record<string, { added: string[] }>;
   };
   known_unresolved_r7_shared_diffs: string[];
 };
@@ -87,4 +88,46 @@ test("R3 keeps the 16 known shared-record differences deferred to R7", () => {
     createHash("sha256").update(readFileSync(path.join(root, "content", "ar", "catalog-cms.json"))).digest("hex"),
     beforeAfter.after.sha256,
   );
+});
+
+test("newly added Arabic name-map values have no Latin or Cyrillic letters", () => {
+  const review = JSON.parse(
+    readFileSync(path.join(root, "docs", "recovery", "pune-ar-catalog-r3-name-map-review.json"), "utf8"),
+  ) as {
+    name_map_fix: { slug: string; after: string };
+    newly_added_name_map_script_exceptions_after_fix: unknown[];
+    catalogue_overlay_exceptions_reported_not_changed: { slug: string }[];
+    scanned_added_arabic_values?: number;
+  };
+  assert.equal(review.name_map_fix.slug, "dr-bhushan-s-bhalgat");
+  assert.equal(review.name_map_fix.after, "د. بهوشان س بهالغات");
+  assert.deepEqual(review.newly_added_name_map_script_exceptions_after_fix, []);
+  assert.equal(review.catalogue_overlay_exceptions_reported_not_changed.length, 1);
+
+  const surgical = JSON.parse(
+    readFileSync(path.join(root, "src", "data", "surgical-oncologist-names-ar.json"), "utf8"),
+  ) as Record<string, string>;
+  assert.equal(surgical["dr-bhushan-s-bhalgat"], "د. بهوشان س بهالغات");
+  assert.doesNotMatch(surgical["dr-bhushan-s-bhalgat"], /[A-Za-z\u0400-\u04FF]/);
+
+  const latinOrCyrillic = /[A-Za-z\u0400-\u04FF]/;
+  const exceptions: { file: string; slug: string; value: string }[] = [];
+  let scanned = 0;
+  for (const [file, meta] of Object.entries(beforeAfter.after.name_maps)) {
+    const data = JSON.parse(readFileSync(path.join(root, file), "utf8")) as Record<
+      string,
+      string | { ar?: string; en?: string }
+    >;
+    for (const slug of meta.added) {
+      const raw = data[slug];
+      const value = typeof raw === "string" ? raw : raw?.ar;
+      assert.ok(typeof value === "string" && value.trim().length > 0, `${file}:${slug}`);
+      scanned += 1;
+      if (latinOrCyrillic.test(value)) {
+        exceptions.push({ file, slug, value });
+      }
+    }
+  }
+  assert.equal(scanned, 29);
+  assert.deepEqual(exceptions, review.newly_added_name_map_script_exceptions_after_fix);
 });

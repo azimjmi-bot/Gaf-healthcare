@@ -344,5 +344,29 @@
     "ar_sitemap_pune_doctors": "202/202",
     "ar_sitemap_pune_hospitals": "7/7",
     "ar_sitemap_city_facets": true
-  }
+  },
+  "name_map_correction": {
+    "name_map_fix": {
+      "slug": "dr-bhushan-s-bhalgat",
+      "before": "د. بوشان س بهالгат",
+      "after": "د. بهوشان س بهالغات",
+      "method": "scripts/generate-ar-remaining-specialty-overlays.ts transliterateToken/arabicName convention (Bhushan→بهوشان, Bhalgat→بهالغات; Cyrillic гат was keyboard corruption for gat)"
+    },
+    "scanned_added_arabic_values": 29,
+    "newly_added_name_map_script_exceptions_after_fix": [],
+    "catalogue_overlay_exceptions_reported_not_changed": [
+      {
+        "slug": "dr-bhushan-s-bhalgat",
+        "overlay_name": "د. بوشان س بهالгат",
+        "note": "Left unchanged per R3 instruction not to modify catalogue overlays; name-map corrected to project transliterator output."
+      }
+    ]
+  },
+
+  "r4_seo_acceptance_items": [
+    {
+      "id": "pune-city-facet-hreflang-casing",
+      "summary": "Ensure EN↔AR reciprocal hreflang for /doctors/india/pune and /hospitals/india/pune (canonicalFacetPath casing currently can omit ar from publishedLocalesForPath)."
+    }
+  ]
 }

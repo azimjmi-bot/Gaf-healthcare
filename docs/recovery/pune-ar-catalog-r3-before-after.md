@@ -96,3 +96,15 @@ R2 restored ginger rows with `city: "Pune"`. `buildHospital` requires `Pune` in 
 ## Production
 
 No R2 writes; version stamp remains `07c4130` (verified read-only at branch start).
+
+## Name-map correction (pre-final-review)
+
+- Fixed `src/data/surgical-oncologist-names-ar.json` → `dr-bhushan-s-bhalgat`
+- Before (mixed Cyrillic): `د. بوشان س بهالгат` (U+0433 U+0430 U+0442)
+- After (project `transliterateToken` / `arabicName` convention): `د. بهوشان س بهالغات`
+- Scan of all newly added hospital / medical-oncology / surgical-oncology Arabic name-map values (29 added): **no remaining Latin or Cyrillic exceptions**
+- Catalogue overlay for the same slug still contains Cyrillic — **reported, not changed** (overlays untouched this pass). Evidence: `docs/recovery/pune-ar-catalog-r3-name-map-review.json`
+
+## R4 SEO acceptance item (explicit)
+
+- **City-facet hreflang casing:** `/doctors/india/pune` and `/hospitals/india/pune` are `published` in AR, but `publishedLocalesForPath` may omit `ar` when `canonicalFacetPath` rewrites casing (e.g. `/doctors/India/Pune`). R4 must treat reciprocal EN↔AR hreflang for Pune city facets as an acceptance check and fix or formally accept the canonicalisation behaviour.
