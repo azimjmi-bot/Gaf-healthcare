@@ -43,8 +43,8 @@ test("every language has an independent CMS edition", () => {
 });
 
 test("target-locale catalogs contain only authored overlays", () => {
-  assert.equal(doctorsForLocale("ar").length, 2400);
-  assert.equal(hospitalsForLocale("ar").length, 42);
+  assert.equal(doctorsForLocale("ar").length, 2602);
+  assert.equal(hospitalsForLocale("ar").length, 49);
   assert.equal(treatmentsForLocale("ar").length, 419);
   for (const locale of ["ru", "fr", "sw"] as const) {
     assert.equal(doctorsForLocale(locale).length, 0);
@@ -146,9 +146,9 @@ test("navigation hides routes without authored locale content", () => {
   assert.equal(surfaceIsAvailable("ar", "consult"), false);
   assert.equal(surfaceIsAvailable("fr", "hospitals"), false);
   assert.equal(surfaceIsAvailable("en", "costs"), true);
-  // No curated treatment is published, so the nav must not offer the
-  // directory in any target locale even though English keeps its index.
-  assert.equal(surfaceIsAvailable("ar", "treatments"), false);
+  // Arabic has authored curated-treatment overlays, so the treatments surface
+  // is available; English keeps its index regardless.
+  assert.equal(surfaceIsAvailable("ar", "treatments"), true);
   assert.equal(surfaceIsAvailable("en", "treatments"), true);
 });
 

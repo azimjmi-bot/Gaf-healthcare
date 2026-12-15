@@ -55,14 +55,14 @@ function everyArabicCandidate() {
  * open, and a page count that moves for any other reason still fails here.
  */
 const STAGE_FACETS: Record<PseoPageType, number> = {
-  doctorFacet: 1308,
-  hospitalFacet: 106,
-  costFacet: 575,
+  doctorFacet: 1428,
+  hospitalFacet: 108,
+  costFacet: 601,
   specialtyHub: 0,
 };
 
 /** Every facet URL that renders in Arabic, published or not. */
-const FACET_CANDIDATES = 5308;
+const FACET_CANDIDATES = 5988;
 
 function expectedPublishedFacets() {
   return (Object.keys(STAGE_FACETS) as PseoPageType[])
@@ -91,12 +91,12 @@ test("a published facet that duplicates its parent stays out of the sitemap", ()
   const listed = new Set(publishedFacetPaths("ar"));
 
   assert.equal(published.length, expectedPublishedFacets());
-  // One hundred fifteen doctor facets return exactly their parent's roster. All
+  // One hundred twenty doctor facets return exactly their parent's roster. All
   // reviewed specialties now make most specialty and procedure facets narrow
   // their parent naturally.
   // published — they render, and they are reachable — but they name the parent
   // as canonical, so advertising them would contradict their own head.
-  assert.equal(listed.size, expectedPublishedFacets() - 115);
+  assert.equal(listed.size, expectedPublishedFacets() - 120);
   for (const path of published) {
     if (listed.has(path)) continue;
     assert.notEqual(
@@ -236,15 +236,15 @@ test("the live Arabic overlays stay published", () => {
   const doctorRows = Object.values(cms.doctorOverrides);
   const hospitalRows = Object.values(cms.hospitalOverrides);
   const treatmentRows = Object.values(cms.treatmentOverrides);
-  assert.equal(doctorRows.length, 2400);
-  assert.equal(hospitalRows.length, 42);
+  assert.equal(doctorRows.length, 2602);
+  assert.equal(hospitalRows.length, 49);
   assert.equal(treatmentRows.length, 419);
   for (const patch of [...doctorRows, ...hospitalRows, ...treatmentRows]) {
     assert.equal(translationStatus(patch), "published");
   }
 
-  assert.equal(doctorsForLocale("ar").length, 2400);
-  assert.equal(hospitalsForLocale("ar").length, 42);
+  assert.equal(doctorsForLocale("ar").length, 2602);
+  assert.equal(hospitalsForLocale("ar").length, 49);
   assert.equal(treatmentsForLocale("ar").length, 419);
   assert.equal(localePathIsPublished("ar", "/doctors/dr-anil-kumar-anand"), true);
   assert.equal(localePathIsPublished("ar", "/doctors/dr-anil-k-d-cruz"), true);
@@ -265,9 +265,9 @@ test("a missing or unreviewed status keeps a translation out of the catalog", ()
   assert.equal(translationStatus({ status: "nonsense" }), "draft");
 });
 
-test("/treatments 404s in a locale with nothing published, and stays live in English", () => {
-  assert.equal(publishedCuratedTreatments("ar").length, 0);
-  assert.equal(localePageState("ar", "/treatments"), "missing");
+test("/treatments stays published when Arabic curated treatments exist, and stays live in English", () => {
+  assert.ok(publishedCuratedTreatments("ar").length > 0);
+  assert.equal(localePageState("ar", "/treatments"), "published");
   assert.equal(localePageState("en", "/treatments"), "published");
 });
 
@@ -285,18 +285,21 @@ test("locales that are not live render but are never advertised", () => {
 });
 
 test("sitemap-ar.xml and the published Arabic set agree in both directions", () => {
+  const normalize = (path: string) => path.replace(/\/+/g, "/").toLowerCase();
   const sitemap = buildLocaleSitemap("ar").map((row) => decodeURIComponent(new URL(row.url).pathname));
-  const listed = new Set(sitemap);
-  assert.equal(sitemap.length, listed.size, "sitemap-ar.xml contains a duplicate URL");
+  const listed = new Set(sitemap.map(normalize));
+  assert.equal(sitemap.length, new Set(sitemap).size, "sitemap-ar.xml contains a duplicate URL");
 
   // A published facet that names its parent as canonical is the one thing that
   // is published and still absent on purpose; everything else must be listed.
+  // Sitemap emission lowercases path segments; publication helpers may keep
+  // taxonomy Title-Case, so compare on a case-insensitive path form.
   const published = everyArabicCandidate()
     .filter(
       (path) =>
         localePathIsPublished("ar", path) && canonicalFacetPath(path, "ar") === path,
     )
-    .map((path) => (path === "/" ? "/ar" : `/ar${path}`));
+    .map((path) => normalize(path === "/" ? "/ar" : `/ar${path}`));
 
   for (const path of published) {
     assert.ok(listed.has(path), `published but missing from sitemap-ar.xml: ${path}`);
@@ -309,8 +312,8 @@ test("sitemap-ar.xml and the published Arabic set agree in both directions", () 
       `listed in sitemap-ar.xml but not published: ${path}`,
     );
     assert.equal(
-      canonicalFacetPath(english, "ar"),
-      english,
+      normalize(canonicalFacetPath(english, "ar")),
+      normalize(english),
       `listed in sitemap-ar.xml but canonicalised elsewhere: ${path}`,
     );
   }

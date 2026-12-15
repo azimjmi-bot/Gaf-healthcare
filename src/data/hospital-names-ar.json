@@ -166,5 +166,33 @@
   "nova-ivf-fertility-center-gurugram": {
     "en": "Nova IVF Fertility Center Gurugram",
     "ar": "مركز نوفا لأطفال الأنابيب، غورغرام"
+  },
+  "sahyadri-super-speciality-hospital-nagar-road": {
+    "en": "Sahyadri Super Speciality Hospital, Nagar Road",
+    "ar": "مستشفى ساهيادري للتخصصات الفائقة، ناغار رود"
+  },
+  "sahyadri-super-speciality-hospital-hadapsar": {
+    "en": "Sahyadri Super Speciality Hospital, Hadapsar",
+    "ar": "مستشفى ساهيادري للتخصصات الفائقة، هادابسار"
+  },
+  "sahyadri-super-speciality-hospital-deccan-gymkhana": {
+    "en": "Sahyadri Super Speciality Hospital, Deccan Gymkhana",
+    "ar": "مستشفى ساهيادري للتخصصات الفائقة، ديكان جيمخانا"
+  },
+  "manipal-hospitals-baner": {
+    "en": "Manipal Hospitals, Baner",
+    "ar": "مانيبال هوسبيتالز، بانر"
+  },
+  "lokmanya-hospital-sb-road": {
+    "en": "Lokmanya Hospital - S B Road, Pune",
+    "ar": "مستشفى لوكمانيا — إس بي رود، بونه"
+  },
+  "lokmanya-hospital-nigdi": {
+    "en": "Lokmanya Hospital - Nigdi, Pune",
+    "ar": "مستشفى لوكمانيا — نيغدي، بونه"
+  },
+  "lokmanya-hospital-chinchwad": {
+    "en": "Lokmanya Hospital - Chinchwad, Pune",
+    "ar": "مستشفى لوكمانيا — تشينشواد، بونه"
   }
 }
