@@ -145,4 +145,4 @@ Only `bio`: R2 adds the Pune placement suffix. Removing that suffix (= Git bio) 
 - No production R2 write or deploy
 - No DNS / Cloudflare / secret changes
 
-Wait for owner review before implementing content corrections.
+Any further corrections outside the approved 27 fields remain subject to owner review and approval.
