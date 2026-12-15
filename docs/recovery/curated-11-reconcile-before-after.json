@@ -45,7 +45,7 @@
       "dendritic-cell-therapy-in-india",
       "molecular-targeted-therapy-in-india"
     ],
-    "related_merged": [
+    "related_after": [
       "ovarian-cancer-treatment-in-india",
       "cervical-cancer-treatment-in-india",
       "breast-reconstruction-in-india",
@@ -63,100 +63,20 @@
       "molecular-targeted-therapy-in-india",
       "pancreatic-cancer-treatment-in-india",
       "colon-cancer-treatment-in-india",
-      "craniotomy-surgery-in-india",
-      "brain-tumor-surgery-in-india",
-      "spine-tumor-surgery-in-india",
       "bile-duct-cancer-surgery-in-india",
       "stereotactic-body-radiation-therapy-sbrt-in-india",
       "cyberknife-robotic-radiosurgery-in-india",
       "proton-beam-therapy-in-india"
     ],
-    "related_dropped_invalid": [],
-    "related_from_git_kept": [
-      "pancreatic-cancer-treatment-in-india",
-      "colon-cancer-treatment-in-india",
+    "removed_this_revision": [
       "craniotomy-surgery-in-india",
       "brain-tumor-surgery-in-india",
-      "spine-tumor-surgery-in-india",
-      "bile-duct-cancer-surgery-in-india",
-      "stereotactic-body-radiation-therapy-sbrt-in-india",
-      "cyberknife-robotic-radiosurgery-in-india",
-      "proton-beam-therapy-in-india"
-    ],
-    "related_from_r2_kept": [
-      "ovarian-cancer-treatment-in-india",
-      "cervical-cancer-treatment-in-india",
-      "breast-reconstruction-in-india",
-      "external-beam-radiotherapy-in-india",
-      "intensity-modulated-radiation-therapy-in-india",
-      "image-guided-radiation-therapy-in-india",
-      "brachytherapy-in-india",
-      "adjuvant-chemotherapy-in-india",
-      "neoadjuvant-chemotherapy-in-india",
-      "hormone-therapy-in-india",
-      "targeted-therapy-in-india",
-      "immunotherapy-in-india",
-      "chemotherapy-in-india",
-      "dendritic-cell-therapy-in-india",
-      "molecular-targeted-therapy-in-india"
+      "spine-tumor-surgery-in-india"
     ],
     "body_git_len": 32006,
     "body_r2_len": 32562,
     "body_after_len": 32562,
-    "body_changed": true,
-    "before_related": [
-      "ovarian-cancer-treatment-in-india",
-      "cervical-cancer-treatment-in-india",
-      "pancreatic-cancer-treatment-in-india",
-      "colon-cancer-treatment-in-india",
-      "craniotomy-surgery-in-india",
-      "brain-tumor-surgery-in-india",
-      "spine-tumor-surgery-in-india",
-      "breast-reconstruction-in-india",
-      "bile-duct-cancer-surgery-in-india",
-      "external-beam-radiotherapy-in-india",
-      "intensity-modulated-radiation-therapy-in-india",
-      "image-guided-radiation-therapy-in-india",
-      "stereotactic-body-radiation-therapy-sbrt-in-india",
-      "cyberknife-robotic-radiosurgery-in-india",
-      "proton-beam-therapy-in-india",
-      "brachytherapy-in-india",
-      "dendritic-cell-therapy-in-india",
-      "adjuvant-chemotherapy-in-india",
-      "neoadjuvant-chemotherapy-in-india",
-      "molecular-targeted-therapy-in-india",
-      "hormone-therapy-in-india",
-      "targeted-therapy-in-india",
-      "immunotherapy-in-india",
-      "chemotherapy-in-india"
-    ],
-    "after_related": [
-      "ovarian-cancer-treatment-in-india",
-      "cervical-cancer-treatment-in-india",
-      "breast-reconstruction-in-india",
-      "external-beam-radiotherapy-in-india",
-      "intensity-modulated-radiation-therapy-in-india",
-      "image-guided-radiation-therapy-in-india",
-      "brachytherapy-in-india",
-      "adjuvant-chemotherapy-in-india",
-      "neoadjuvant-chemotherapy-in-india",
-      "hormone-therapy-in-india",
-      "targeted-therapy-in-india",
-      "immunotherapy-in-india",
-      "chemotherapy-in-india",
-      "dendritic-cell-therapy-in-india",
-      "molecular-targeted-therapy-in-india",
-      "pancreatic-cancer-treatment-in-india",
-      "colon-cancer-treatment-in-india",
-      "craniotomy-surgery-in-india",
-      "brain-tumor-surgery-in-india",
-      "spine-tumor-surgery-in-india",
-      "bile-duct-cancer-surgery-in-india",
-      "stereotactic-body-radiation-therapy-sbrt-in-india",
-      "cyberknife-robotic-radiosurgery-in-india",
-      "proton-beam-therapy-in-india"
-    ],
-    "body_identical": false
+    "after_equals_r2_body": true
   },
   {
     "slug": "prostate-cancer-treatment-in-india",
@@ -195,7 +115,7 @@
       "molecular-targeted-therapy-in-india",
       "chemotherapy-in-india"
     ],
-    "related_merged": [
+    "related_after": [
       "radical-prostatectomy-in-india",
       "radical-nephrectomy-in-india",
       "external-beam-radiotherapy-in-india",
@@ -216,76 +136,11 @@
       "cyberknife-robotic-radiosurgery-in-india",
       "dendritic-cell-therapy-in-india"
     ],
-    "related_dropped_invalid": [],
-    "related_from_git_kept": [
-      "pancreatic-cancer-treatment-in-india",
-      "colon-cancer-treatment-in-india",
-      "breast-cancer-treatment-in-india",
-      "spine-tumor-surgery-in-india",
-      "bile-duct-cancer-surgery-in-india",
-      "cyberknife-robotic-radiosurgery-in-india",
-      "dendritic-cell-therapy-in-india"
-    ],
-    "related_from_r2_kept": [
-      "radical-prostatectomy-in-india",
-      "radical-nephrectomy-in-india",
-      "external-beam-radiotherapy-in-india",
-      "intensity-modulated-radiation-therapy-in-india",
-      "image-guided-radiation-therapy-in-india",
-      "stereotactic-body-radiation-therapy-sbrt-in-india",
-      "proton-beam-therapy-in-india",
-      "brachytherapy-in-india",
-      "hormone-therapy-in-india",
-      "targeted-therapy-in-india",
-      "molecular-targeted-therapy-in-india",
-      "chemotherapy-in-india"
-    ],
+    "removed_this_revision": [],
     "body_git_len": 54301,
     "body_r2_len": 54301,
     "body_after_len": 54301,
-    "body_changed": false,
-    "before_related": [
-      "pancreatic-cancer-treatment-in-india",
-      "colon-cancer-treatment-in-india",
-      "breast-cancer-treatment-in-india",
-      "spine-tumor-surgery-in-india",
-      "bile-duct-cancer-surgery-in-india",
-      "radical-prostatectomy-in-india",
-      "radical-nephrectomy-in-india",
-      "external-beam-radiotherapy-in-india",
-      "intensity-modulated-radiation-therapy-in-india",
-      "image-guided-radiation-therapy-in-india",
-      "stereotactic-body-radiation-therapy-sbrt-in-india",
-      "cyberknife-robotic-radiosurgery-in-india",
-      "proton-beam-therapy-in-india",
-      "brachytherapy-in-india",
-      "dendritic-cell-therapy-in-india",
-      "molecular-targeted-therapy-in-india",
-      "hormone-therapy-in-india",
-      "targeted-therapy-in-india"
-    ],
-    "after_related": [
-      "radical-prostatectomy-in-india",
-      "radical-nephrectomy-in-india",
-      "external-beam-radiotherapy-in-india",
-      "intensity-modulated-radiation-therapy-in-india",
-      "image-guided-radiation-therapy-in-india",
-      "stereotactic-body-radiation-therapy-sbrt-in-india",
-      "proton-beam-therapy-in-india",
-      "brachytherapy-in-india",
-      "hormone-therapy-in-india",
-      "targeted-therapy-in-india",
-      "molecular-targeted-therapy-in-india",
-      "chemotherapy-in-india",
-      "pancreatic-cancer-treatment-in-india",
-      "colon-cancer-treatment-in-india",
-      "breast-cancer-treatment-in-india",
-      "spine-tumor-surgery-in-india",
-      "bile-duct-cancer-surgery-in-india",
-      "cyberknife-robotic-radiosurgery-in-india",
-      "dendritic-cell-therapy-in-india"
-    ],
-    "body_identical": true
+    "after_equals_r2_body": true
   },
   {
     "slug": "colon-cancer-treatment-in-india",
@@ -329,7 +184,7 @@
       "chemotherapy-in-india",
       "dendritic-cell-therapy-in-india"
     ],
-    "related_merged": [
+    "related_after": [
       "hipec-surgery-in-india",
       "intraperitoneal-chemotherapy-in-india",
       "pancreatic-cancer-treatment-in-india",
@@ -345,94 +200,20 @@
       "dendritic-cell-therapy-in-india",
       "breast-cancer-treatment-in-india",
       "prostate-cancer-treatment-in-india",
-      "craniotomy-surgery-in-india",
-      "brain-tumor-surgery-in-india",
-      "spine-tumor-surgery-in-india",
       "intensity-modulated-radiation-therapy-in-india",
       "image-guided-radiation-therapy-in-india",
       "stereotactic-body-radiation-therapy-sbrt-in-india",
       "cyberknife-robotic-radiosurgery-in-india"
     ],
-    "related_dropped_invalid": [],
-    "related_from_git_kept": [
-      "breast-cancer-treatment-in-india",
-      "prostate-cancer-treatment-in-india",
+    "removed_this_revision": [
       "craniotomy-surgery-in-india",
       "brain-tumor-surgery-in-india",
-      "spine-tumor-surgery-in-india",
-      "intensity-modulated-radiation-therapy-in-india",
-      "image-guided-radiation-therapy-in-india",
-      "stereotactic-body-radiation-therapy-sbrt-in-india",
-      "cyberknife-robotic-radiosurgery-in-india"
-    ],
-    "related_from_r2_kept": [
-      "hipec-surgery-in-india",
-      "intraperitoneal-chemotherapy-in-india",
-      "pancreatic-cancer-treatment-in-india",
-      "bile-duct-cancer-surgery-in-india",
-      "external-beam-radiotherapy-in-india",
-      "adjuvant-chemotherapy-in-india",
-      "neoadjuvant-chemotherapy-in-india",
-      "molecular-targeted-therapy-in-india",
-      "precision-oncology-in-india",
-      "targeted-therapy-in-india",
-      "immunotherapy-in-india",
-      "chemotherapy-in-india",
-      "dendritic-cell-therapy-in-india"
+      "spine-tumor-surgery-in-india"
     ],
     "body_git_len": 54703,
     "body_r2_len": 54703,
     "body_after_len": 54703,
-    "body_changed": false,
-    "before_related": [
-      "hipec-surgery-in-india",
-      "pancreatic-cancer-treatment-in-india",
-      "breast-cancer-treatment-in-india",
-      "prostate-cancer-treatment-in-india",
-      "craniotomy-surgery-in-india",
-      "brain-tumor-surgery-in-india",
-      "spine-tumor-surgery-in-india",
-      "bile-duct-cancer-surgery-in-india",
-      "external-beam-radiotherapy-in-india",
-      "intensity-modulated-radiation-therapy-in-india",
-      "image-guided-radiation-therapy-in-india",
-      "stereotactic-body-radiation-therapy-sbrt-in-india",
-      "cyberknife-robotic-radiosurgery-in-india",
-      "dendritic-cell-therapy-in-india",
-      "intraperitoneal-chemotherapy-in-india",
-      "adjuvant-chemotherapy-in-india",
-      "neoadjuvant-chemotherapy-in-india",
-      "molecular-targeted-therapy-in-india",
-      "precision-oncology-in-india",
-      "targeted-therapy-in-india",
-      "immunotherapy-in-india",
-      "chemotherapy-in-india"
-    ],
-    "after_related": [
-      "hipec-surgery-in-india",
-      "intraperitoneal-chemotherapy-in-india",
-      "pancreatic-cancer-treatment-in-india",
-      "bile-duct-cancer-surgery-in-india",
-      "external-beam-radiotherapy-in-india",
-      "adjuvant-chemotherapy-in-india",
-      "neoadjuvant-chemotherapy-in-india",
-      "molecular-targeted-therapy-in-india",
-      "precision-oncology-in-india",
-      "targeted-therapy-in-india",
-      "immunotherapy-in-india",
-      "chemotherapy-in-india",
-      "dendritic-cell-therapy-in-india",
-      "breast-cancer-treatment-in-india",
-      "prostate-cancer-treatment-in-india",
-      "craniotomy-surgery-in-india",
-      "brain-tumor-surgery-in-india",
-      "spine-tumor-surgery-in-india",
-      "intensity-modulated-radiation-therapy-in-india",
-      "image-guided-radiation-therapy-in-india",
-      "stereotactic-body-radiation-therapy-sbrt-in-india",
-      "cyberknife-robotic-radiosurgery-in-india"
-    ],
-    "body_identical": true
+    "after_equals_r2_body": true
   },
   {
     "slug": "pancreatic-cancer-treatment-in-india",
@@ -470,7 +251,7 @@
       "targeted-therapy-in-india",
       "chemotherapy-in-india"
     ],
-    "related_merged": [
+    "related_after": [
       "whipple-surgery-in-india",
       "bile-duct-cancer-surgery-in-india",
       "colon-cancer-treatment-in-india",
@@ -491,75 +272,11 @@
       "intraperitoneal-chemotherapy-in-india",
       "molecular-targeted-therapy-in-india"
     ],
-    "related_dropped_invalid": [],
-    "related_from_git_kept": [
-      "breast-cancer-treatment-in-india",
-      "prostate-cancer-treatment-in-india",
-      "cyberknife-robotic-radiosurgery-in-india",
-      "proton-beam-therapy-in-india",
-      "dendritic-cell-therapy-in-india",
-      "intraperitoneal-chemotherapy-in-india",
-      "molecular-targeted-therapy-in-india"
-    ],
-    "related_from_r2_kept": [
-      "whipple-surgery-in-india",
-      "bile-duct-cancer-surgery-in-india",
-      "colon-cancer-treatment-in-india",
-      "hipec-surgery-in-india",
-      "intensity-modulated-radiation-therapy-in-india",
-      "image-guided-radiation-therapy-in-india",
-      "stereotactic-body-radiation-therapy-sbrt-in-india",
-      "adjuvant-chemotherapy-in-india",
-      "neoadjuvant-chemotherapy-in-india",
-      "precision-oncology-in-india",
-      "targeted-therapy-in-india",
-      "chemotherapy-in-india"
-    ],
+    "removed_this_revision": [],
     "body_git_len": 54695,
     "body_r2_len": 54695,
     "body_after_len": 54695,
-    "body_changed": false,
-    "before_related": [
-      "whipple-surgery-in-india",
-      "colon-cancer-treatment-in-india",
-      "breast-cancer-treatment-in-india",
-      "prostate-cancer-treatment-in-india",
-      "bile-duct-cancer-surgery-in-india",
-      "intensity-modulated-radiation-therapy-in-india",
-      "image-guided-radiation-therapy-in-india",
-      "stereotactic-body-radiation-therapy-sbrt-in-india",
-      "cyberknife-robotic-radiosurgery-in-india",
-      "proton-beam-therapy-in-india",
-      "dendritic-cell-therapy-in-india",
-      "intraperitoneal-chemotherapy-in-india",
-      "adjuvant-chemotherapy-in-india",
-      "neoadjuvant-chemotherapy-in-india",
-      "molecular-targeted-therapy-in-india",
-      "precision-oncology-in-india",
-      "targeted-therapy-in-india"
-    ],
-    "after_related": [
-      "whipple-surgery-in-india",
-      "bile-duct-cancer-surgery-in-india",
-      "colon-cancer-treatment-in-india",
-      "hipec-surgery-in-india",
-      "intensity-modulated-radiation-therapy-in-india",
-      "image-guided-radiation-therapy-in-india",
-      "stereotactic-body-radiation-therapy-sbrt-in-india",
-      "adjuvant-chemotherapy-in-india",
-      "neoadjuvant-chemotherapy-in-india",
-      "precision-oncology-in-india",
-      "targeted-therapy-in-india",
-      "chemotherapy-in-india",
-      "breast-cancer-treatment-in-india",
-      "prostate-cancer-treatment-in-india",
-      "cyberknife-robotic-radiosurgery-in-india",
-      "proton-beam-therapy-in-india",
-      "dendritic-cell-therapy-in-india",
-      "intraperitoneal-chemotherapy-in-india",
-      "molecular-targeted-therapy-in-india"
-    ],
-    "body_identical": true
+    "after_equals_r2_body": true
   },
   {
     "slug": "whipple-surgery-in-india",
@@ -583,7 +300,7 @@
       "precision-oncology-in-india",
       "chemotherapy-in-india"
     ],
-    "related_merged": [
+    "related_after": [
       "pancreatic-cancer-treatment-in-india",
       "bile-duct-cancer-surgery-in-india",
       "colon-cancer-treatment-in-india",
@@ -594,46 +311,11 @@
       "breast-cancer-treatment-in-india",
       "prostate-cancer-treatment-in-india"
     ],
-    "related_dropped_invalid": [],
-    "related_from_git_kept": [
-      "breast-cancer-treatment-in-india",
-      "prostate-cancer-treatment-in-india"
-    ],
-    "related_from_r2_kept": [
-      "pancreatic-cancer-treatment-in-india",
-      "bile-duct-cancer-surgery-in-india",
-      "colon-cancer-treatment-in-india",
-      "adjuvant-chemotherapy-in-india",
-      "neoadjuvant-chemotherapy-in-india",
-      "precision-oncology-in-india",
-      "chemotherapy-in-india"
-    ],
+    "removed_this_revision": [],
     "body_git_len": 54733,
     "body_r2_len": 54733,
     "body_after_len": 54733,
-    "body_changed": false,
-    "before_related": [
-      "pancreatic-cancer-treatment-in-india",
-      "colon-cancer-treatment-in-india",
-      "breast-cancer-treatment-in-india",
-      "prostate-cancer-treatment-in-india",
-      "bile-duct-cancer-surgery-in-india",
-      "adjuvant-chemotherapy-in-india",
-      "neoadjuvant-chemotherapy-in-india",
-      "precision-oncology-in-india"
-    ],
-    "after_related": [
-      "pancreatic-cancer-treatment-in-india",
-      "bile-duct-cancer-surgery-in-india",
-      "colon-cancer-treatment-in-india",
-      "adjuvant-chemotherapy-in-india",
-      "neoadjuvant-chemotherapy-in-india",
-      "precision-oncology-in-india",
-      "chemotherapy-in-india",
-      "breast-cancer-treatment-in-india",
-      "prostate-cancer-treatment-in-india"
-    ],
-    "body_identical": true
+    "after_equals_r2_body": true
   },
   {
     "slug": "hipec-surgery-in-india",
@@ -654,7 +336,7 @@
       "intraperitoneal-chemotherapy-in-india",
       "chemotherapy-in-india"
     ],
-    "related_merged": [
+    "related_after": [
       "colon-cancer-treatment-in-india",
       "ovarian-cancer-treatment-in-india",
       "intraperitoneal-chemotherapy-in-india",
@@ -665,46 +347,11 @@
       "breast-cancer-treatment-in-india",
       "bile-duct-cancer-surgery-in-india"
     ],
-    "related_dropped_invalid": [],
-    "related_from_git_kept": [
-      "cervical-cancer-treatment-in-india",
-      "pancreatic-cancer-treatment-in-india",
-      "whipple-surgery-in-india",
-      "breast-cancer-treatment-in-india",
-      "bile-duct-cancer-surgery-in-india"
-    ],
-    "related_from_r2_kept": [
-      "colon-cancer-treatment-in-india",
-      "ovarian-cancer-treatment-in-india",
-      "intraperitoneal-chemotherapy-in-india",
-      "chemotherapy-in-india"
-    ],
+    "removed_this_revision": [],
     "body_git_len": 44292,
     "body_r2_len": 45314,
     "body_after_len": 45314,
-    "body_changed": true,
-    "before_related": [
-      "ovarian-cancer-treatment-in-india",
-      "cervical-cancer-treatment-in-india",
-      "colon-cancer-treatment-in-india",
-      "pancreatic-cancer-treatment-in-india",
-      "whipple-surgery-in-india",
-      "breast-cancer-treatment-in-india",
-      "bile-duct-cancer-surgery-in-india",
-      "intraperitoneal-chemotherapy-in-india"
-    ],
-    "after_related": [
-      "colon-cancer-treatment-in-india",
-      "ovarian-cancer-treatment-in-india",
-      "intraperitoneal-chemotherapy-in-india",
-      "chemotherapy-in-india",
-      "cervical-cancer-treatment-in-india",
-      "pancreatic-cancer-treatment-in-india",
-      "whipple-surgery-in-india",
-      "breast-cancer-treatment-in-india",
-      "bile-duct-cancer-surgery-in-india"
-    ],
-    "body_identical": false
+    "after_equals_r2_body": true
   },
   {
     "slug": "coronary-angioplasty-in-india",
@@ -726,7 +373,7 @@
       "icd-device-implantation-in-india",
       "heart-bypass-surgery-cost-in-india"
     ],
-    "related_merged": [
+    "related_after": [
       "cabg-surgery-in-india",
       "heart-valve-replacement-in-india",
       "tavr-in-india",
@@ -736,43 +383,11 @@
       "tricuspid-valve-replacement-in-india",
       "aortic-dissection-repair-in-india"
     ],
-    "related_dropped_invalid": [],
-    "related_from_git_kept": [
-      "tricuspid-valve-replacement-in-india",
-      "aortic-dissection-repair-in-india"
-    ],
-    "related_from_r2_kept": [
-      "cabg-surgery-in-india",
-      "heart-valve-replacement-in-india",
-      "tavr-in-india",
-      "pacemaker-implantation-in-india",
-      "icd-device-implantation-in-india",
-      "heart-bypass-surgery-cost-in-india"
-    ],
+    "removed_this_revision": [],
     "body_git_len": 31249,
     "body_r2_len": 31596,
     "body_after_len": 31596,
-    "body_changed": true,
-    "before_related": [
-      "pacemaker-implantation-in-india",
-      "tavr-in-india",
-      "cabg-surgery-in-india",
-      "heart-valve-replacement-in-india",
-      "tricuspid-valve-replacement-in-india",
-      "aortic-dissection-repair-in-india",
-      "heart-bypass-surgery-cost-in-india"
-    ],
-    "after_related": [
-      "cabg-surgery-in-india",
-      "heart-valve-replacement-in-india",
-      "tavr-in-india",
-      "pacemaker-implantation-in-india",
-      "icd-device-implantation-in-india",
-      "heart-bypass-surgery-cost-in-india",
-      "tricuspid-valve-replacement-in-india",
-      "aortic-dissection-repair-in-india"
-    ],
-    "body_identical": false
+    "after_equals_r2_body": true
   },
   {
     "slug": "cabg-surgery-in-india",
@@ -812,7 +427,7 @@
       "aortic-dissection-repair-in-india",
       "heart-bypass-surgery-cost-in-india"
     ],
-    "related_merged": [
+    "related_after": [
       "coronary-angioplasty-in-india",
       "heart-valve-replacement-in-india",
       "tavr-in-india",
@@ -824,9 +439,11 @@
       "aortic-dissection-repair-in-india",
       "heart-bypass-surgery-cost-in-india",
       "tricuspid-valve-replacement-in-india",
-      "ventricular-septal-defect-surgery-in-india",
       "lvad-implantation-in-india",
-      "tricuspid-valve-repair-in-india",
+      "tricuspid-valve-repair-in-india"
+    ],
+    "removed_this_revision": [
+      "ventricular-septal-defect-surgery-in-india",
       "coarctation-repair-surgery-in-india",
       "pda-closure-surgery-in-india",
       "arterial-switch-operation-in-india",
@@ -834,84 +451,11 @@
       "glenn-procedure-surgery-in-india",
       "tof-repair-surgery-in-india",
       "asd-closure-surgery-in-india"
-    ],
-    "related_dropped_invalid": [],
-    "related_from_git_kept": [
-      "tricuspid-valve-replacement-in-india",
-      "ventricular-septal-defect-surgery-in-india",
-      "lvad-implantation-in-india",
-      "tricuspid-valve-repair-in-india",
-      "coarctation-repair-surgery-in-india",
-      "pda-closure-surgery-in-india",
-      "arterial-switch-operation-in-india",
-      "fontan-procedure-surgery-in-india",
-      "glenn-procedure-surgery-in-india",
-      "tof-repair-surgery-in-india",
-      "asd-closure-surgery-in-india"
-    ],
-    "related_from_r2_kept": [
-      "coronary-angioplasty-in-india",
-      "heart-valve-replacement-in-india",
-      "tavr-in-india",
-      "pacemaker-implantation-in-india",
-      "icd-device-implantation-in-india",
-      "aortic-balloon-valvuloplasty-in-india",
-      "mitral-valve-replacement-surgery-in-india",
-      "bentall-procedure-in-india",
-      "aortic-dissection-repair-in-india",
-      "heart-bypass-surgery-cost-in-india"
     ],
     "body_git_len": 48431,
     "body_r2_len": 48900,
     "body_after_len": 48900,
-    "body_changed": true,
-    "before_related": [
-      "coronary-angioplasty-in-india",
-      "tavr-in-india",
-      "pacemaker-implantation-in-india",
-      "icd-device-implantation-in-india",
-      "aortic-balloon-valvuloplasty-in-india",
-      "heart-valve-replacement-in-india",
-      "tricuspid-valve-replacement-in-india",
-      "aortic-dissection-repair-in-india",
-      "ventricular-septal-defect-surgery-in-india",
-      "lvad-implantation-in-india",
-      "heart-bypass-surgery-cost-in-india",
-      "tricuspid-valve-repair-in-india",
-      "mitral-valve-replacement-surgery-in-india",
-      "bentall-procedure-in-india",
-      "coarctation-repair-surgery-in-india",
-      "pda-closure-surgery-in-india",
-      "arterial-switch-operation-in-india",
-      "fontan-procedure-surgery-in-india",
-      "glenn-procedure-surgery-in-india",
-      "tof-repair-surgery-in-india",
-      "asd-closure-surgery-in-india"
-    ],
-    "after_related": [
-      "coronary-angioplasty-in-india",
-      "heart-valve-replacement-in-india",
-      "tavr-in-india",
-      "pacemaker-implantation-in-india",
-      "icd-device-implantation-in-india",
-      "aortic-balloon-valvuloplasty-in-india",
-      "mitral-valve-replacement-surgery-in-india",
-      "bentall-procedure-in-india",
-      "aortic-dissection-repair-in-india",
-      "heart-bypass-surgery-cost-in-india",
-      "tricuspid-valve-replacement-in-india",
-      "ventricular-septal-defect-surgery-in-india",
-      "lvad-implantation-in-india",
-      "tricuspid-valve-repair-in-india",
-      "coarctation-repair-surgery-in-india",
-      "pda-closure-surgery-in-india",
-      "arterial-switch-operation-in-india",
-      "fontan-procedure-surgery-in-india",
-      "glenn-procedure-surgery-in-india",
-      "tof-repair-surgery-in-india",
-      "asd-closure-surgery-in-india"
-    ],
-    "body_identical": false
+    "after_equals_r2_body": true
   },
   {
     "slug": "heart-valve-replacement-in-india",
@@ -951,7 +495,7 @@
       "pacemaker-implantation-in-india",
       "icd-device-implantation-in-india"
     ],
-    "related_merged": [
+    "related_after": [
       "tavr-in-india",
       "cabg-surgery-in-india",
       "coronary-angioplasty-in-india",
@@ -963,9 +507,11 @@
       "pacemaker-implantation-in-india",
       "icd-device-implantation-in-india",
       "aortic-dissection-repair-in-india",
-      "ventricular-septal-defect-surgery-in-india",
       "lvad-implantation-in-india",
-      "heart-bypass-surgery-cost-in-india",
+      "heart-bypass-surgery-cost-in-india"
+    ],
+    "removed_this_revision": [
+      "ventricular-septal-defect-surgery-in-india",
       "coarctation-repair-surgery-in-india",
       "pda-closure-surgery-in-india",
       "arterial-switch-operation-in-india",
@@ -973,84 +519,11 @@
       "glenn-procedure-surgery-in-india",
       "tof-repair-surgery-in-india",
       "asd-closure-surgery-in-india"
-    ],
-    "related_dropped_invalid": [],
-    "related_from_git_kept": [
-      "aortic-dissection-repair-in-india",
-      "ventricular-septal-defect-surgery-in-india",
-      "lvad-implantation-in-india",
-      "heart-bypass-surgery-cost-in-india",
-      "coarctation-repair-surgery-in-india",
-      "pda-closure-surgery-in-india",
-      "arterial-switch-operation-in-india",
-      "fontan-procedure-surgery-in-india",
-      "glenn-procedure-surgery-in-india",
-      "tof-repair-surgery-in-india",
-      "asd-closure-surgery-in-india"
-    ],
-    "related_from_r2_kept": [
-      "tavr-in-india",
-      "cabg-surgery-in-india",
-      "coronary-angioplasty-in-india",
-      "aortic-balloon-valvuloplasty-in-india",
-      "mitral-valve-replacement-surgery-in-india",
-      "tricuspid-valve-replacement-in-india",
-      "tricuspid-valve-repair-in-india",
-      "bentall-procedure-in-india",
-      "pacemaker-implantation-in-india",
-      "icd-device-implantation-in-india"
     ],
     "body_git_len": 46125,
     "body_r2_len": 46462,
     "body_after_len": 46462,
-    "body_changed": true,
-    "before_related": [
-      "tavr-in-india",
-      "cabg-surgery-in-india",
-      "aortic-balloon-valvuloplasty-in-india",
-      "pacemaker-implantation-in-india",
-      "icd-device-implantation-in-india",
-      "coronary-angioplasty-in-india",
-      "tricuspid-valve-replacement-in-india",
-      "aortic-dissection-repair-in-india",
-      "ventricular-septal-defect-surgery-in-india",
-      "lvad-implantation-in-india",
-      "heart-bypass-surgery-cost-in-india",
-      "tricuspid-valve-repair-in-india",
-      "mitral-valve-replacement-surgery-in-india",
-      "bentall-procedure-in-india",
-      "coarctation-repair-surgery-in-india",
-      "pda-closure-surgery-in-india",
-      "arterial-switch-operation-in-india",
-      "fontan-procedure-surgery-in-india",
-      "glenn-procedure-surgery-in-india",
-      "tof-repair-surgery-in-india",
-      "asd-closure-surgery-in-india"
-    ],
-    "after_related": [
-      "tavr-in-india",
-      "cabg-surgery-in-india",
-      "coronary-angioplasty-in-india",
-      "aortic-balloon-valvuloplasty-in-india",
-      "mitral-valve-replacement-surgery-in-india",
-      "tricuspid-valve-replacement-in-india",
-      "tricuspid-valve-repair-in-india",
-      "bentall-procedure-in-india",
-      "pacemaker-implantation-in-india",
-      "icd-device-implantation-in-india",
-      "aortic-dissection-repair-in-india",
-      "ventricular-septal-defect-surgery-in-india",
-      "lvad-implantation-in-india",
-      "heart-bypass-surgery-cost-in-india",
-      "coarctation-repair-surgery-in-india",
-      "pda-closure-surgery-in-india",
-      "arterial-switch-operation-in-india",
-      "fontan-procedure-surgery-in-india",
-      "glenn-procedure-surgery-in-india",
-      "tof-repair-surgery-in-india",
-      "asd-closure-surgery-in-india"
-    ],
-    "body_identical": false
+    "after_equals_r2_body": true
   },
   {
     "slug": "intraperitoneal-chemotherapy-in-india",
@@ -1070,7 +543,7 @@
       "colon-cancer-treatment-in-india",
       "pancreatic-cancer-treatment-in-india"
     ],
-    "related_merged": [
+    "related_after": [
       "hipec-surgery-in-india",
       "ovarian-cancer-treatment-in-india",
       "colon-cancer-treatment-in-india",
@@ -1079,41 +552,11 @@
       "molecular-targeted-therapy-in-india",
       "chemotherapy-in-india"
     ],
-    "related_dropped_invalid": [],
-    "related_from_git_kept": [
-      "adjuvant-chemotherapy-in-india",
-      "molecular-targeted-therapy-in-india",
-      "chemotherapy-in-india"
-    ],
-    "related_from_r2_kept": [
-      "hipec-surgery-in-india",
-      "ovarian-cancer-treatment-in-india",
-      "colon-cancer-treatment-in-india",
-      "pancreatic-cancer-treatment-in-india"
-    ],
+    "removed_this_revision": [],
     "body_git_len": 40119,
     "body_r2_len": 40459,
     "body_after_len": 40459,
-    "body_changed": true,
-    "before_related": [
-      "hipec-surgery-in-india",
-      "ovarian-cancer-treatment-in-india",
-      "colon-cancer-treatment-in-india",
-      "pancreatic-cancer-treatment-in-india",
-      "adjuvant-chemotherapy-in-india",
-      "molecular-targeted-therapy-in-india",
-      "chemotherapy-in-india"
-    ],
-    "after_related": [
-      "hipec-surgery-in-india",
-      "ovarian-cancer-treatment-in-india",
-      "colon-cancer-treatment-in-india",
-      "pancreatic-cancer-treatment-in-india",
-      "adjuvant-chemotherapy-in-india",
-      "molecular-targeted-therapy-in-india",
-      "chemotherapy-in-india"
-    ],
-    "body_identical": false
+    "after_equals_r2_body": true
   },
   {
     "slug": "chemotherapy-in-india",
@@ -1160,7 +603,7 @@
       "precision-oncology-in-india",
       "external-beam-radiotherapy-in-india"
     ],
-    "related_merged": [
+    "related_after": [
       "breast-cancer-treatment-in-india",
       "colon-cancer-treatment-in-india",
       "cervical-cancer-treatment-in-india",
@@ -1181,75 +624,10 @@
       "precision-oncology-in-india",
       "external-beam-radiotherapy-in-india"
     ],
-    "related_dropped_invalid": [],
-    "related_from_git_kept": [],
-    "related_from_r2_kept": [
-      "breast-cancer-treatment-in-india",
-      "colon-cancer-treatment-in-india",
-      "cervical-cancer-treatment-in-india",
-      "ovarian-cancer-treatment-in-india",
-      "prostate-cancer-treatment-in-india",
-      "pancreatic-cancer-treatment-in-india",
-      "whipple-surgery-in-india",
-      "leukemia-treatment-in-india",
-      "lymphoma-treatment-in-india",
-      "adjuvant-chemotherapy-in-india",
-      "neoadjuvant-chemotherapy-in-india",
-      "intrathecal-chemotherapy-in-india",
-      "intraperitoneal-chemotherapy-in-india",
-      "hipec-surgery-in-india",
-      "immunotherapy-in-india",
-      "targeted-therapy-in-india",
-      "hormone-therapy-in-india",
-      "precision-oncology-in-india",
-      "external-beam-radiotherapy-in-india"
-    ],
+    "removed_this_revision": [],
     "body_git_len": 34453,
     "body_r2_len": 35053,
     "body_after_len": 35053,
-    "body_changed": true,
-    "before_related": [
-      "breast-cancer-treatment-in-india",
-      "colon-cancer-treatment-in-india",
-      "cervical-cancer-treatment-in-india",
-      "ovarian-cancer-treatment-in-india",
-      "prostate-cancer-treatment-in-india",
-      "pancreatic-cancer-treatment-in-india",
-      "whipple-surgery-in-india",
-      "leukemia-treatment-in-india",
-      "lymphoma-treatment-in-india",
-      "adjuvant-chemotherapy-in-india",
-      "neoadjuvant-chemotherapy-in-india",
-      "intrathecal-chemotherapy-in-india",
-      "intraperitoneal-chemotherapy-in-india",
-      "hipec-surgery-in-india",
-      "immunotherapy-in-india",
-      "targeted-therapy-in-india",
-      "hormone-therapy-in-india",
-      "precision-oncology-in-india",
-      "external-beam-radiotherapy-in-india"
-    ],
-    "after_related": [
-      "breast-cancer-treatment-in-india",
-      "colon-cancer-treatment-in-india",
-      "cervical-cancer-treatment-in-india",
-      "ovarian-cancer-treatment-in-india",
-      "prostate-cancer-treatment-in-india",
-      "pancreatic-cancer-treatment-in-india",
-      "whipple-surgery-in-india",
-      "leukemia-treatment-in-india",
-      "lymphoma-treatment-in-india",
-      "adjuvant-chemotherapy-in-india",
-      "neoadjuvant-chemotherapy-in-india",
-      "intrathecal-chemotherapy-in-india",
-      "intraperitoneal-chemotherapy-in-india",
-      "hipec-surgery-in-india",
-      "immunotherapy-in-india",
-      "targeted-therapy-in-india",
-      "hormone-therapy-in-india",
-      "precision-oncology-in-india",
-      "external-beam-radiotherapy-in-india"
-    ],
-    "body_identical": false
+    "after_equals_r2_body": true
   }
 ]
