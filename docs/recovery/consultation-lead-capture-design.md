@@ -118,3 +118,133 @@ leads exist.
 - Retention period and whether R2 lifecycle deletion is approved.
 - Who holds the encryption key backup.
 - Whether Turnstile is wanted at launch.
+- Privacy notice URL and consent copy (EN and AR) before any form is exposed.
+- Which data-protection regimes apply and who is the controller.
+- How data-subject deletion and access requests will be fulfilled.
+- Whether CMS auth stays on a shared password or moves to named accounts.
+- R2 jurisdiction / data location for `private/consult-*`.
+- Whether malware scanning is required before encrypted storage.
+- Who receives operational alerts when consult writes or notifications fail.
+
+## 8. Privacy notice (missing today)
+
+Production has no working privacy notice. `/privacy-policy` returns 404 and
+`/terms-and-conditions` is already a legacy 410. Collecting names, contact
+details, medical history and uploaded reports without a published notice is
+not acceptable.
+
+Before step 6(b) restores a reachable form:
+
+1. Publish an EN (and AR) privacy notice that names the controller, the
+   categories of data collected by `/api/consult`, the purposes, the
+   retention period, the processors (Resend, webhook destination, Cloudflare),
+   international transfer language, and how to request access or deletion.
+2. Link that notice from the consult form, the site footer and the confirmation
+   page. Do not ship the form while the notice URL 404s.
+3. Keep the notice out of the legacy 410 set so it cannot be retired by
+   accident.
+
+This is a content and legal prerequisite, not part of the Worker code in #65.
+
+## 9. Compliance framing (DPDP Act / GDPR)
+
+The design must state which regimes apply before implementation starts:
+
+- **India's DPDP Act** is the baseline for an India-facing medical facilitation
+  service. Confirm whether GAF is the data fiduciary for consult leads, and
+  record the lawful basis (consent and/or legitimate use for arranging care).
+- **GDPR** (and UK GDPR) may also apply when the patient is in the EEA/UK.
+  If so, name the lawful basis, the transfer mechanism into India/Cloudflare,
+  and the representative if required.
+- Processor terms are required with Resend and with any webhook/CRM vendor
+  before those channels go live.
+- Marketing use of lead data is out of scope for v1. The notify payload must
+  stay non-PII as section 2 already requires; do not add newsletter opt-ins to
+  this form without a separate design.
+
+Owner must confirm the regimes in scope. This document does not invent a
+legal opinion.
+
+## 10. Consent
+
+- The form needs an explicit, unticked consent control that references the
+  privacy notice and states that medical records are being submitted for care
+  coordination.
+- Consent text must exist in every published locale of the form (EN and AR at
+  launch).
+- Store a consent artefact with the lead: notice version or URL, locale,
+  timestamp, and the boolean outcome. Without that, deletion and audit
+  requests cannot be answered.
+- Honeypot and minimum-fill-time checks are abuse controls, not consent.
+
+## 11. Deletion and access requests
+
+Retention stamping alone is not enough (see section 4 item 4).
+
+- Define a request channel (email to the coordinator, or a CMS action) for
+  access, correction and erasure.
+- Erasure must delete the encrypted lead record and every encrypted report
+  object under `private/consult-reports/` for that reference, then confirm to
+  the requester. Soft-delete flags are not enough if the ciphertext remains.
+- Access / export: decrypt under the CMS path, deliver through an
+  authenticated channel, and log the download.
+- When the encryption key is rotated, erasure and access must still work with
+  `CONSULT_ENCRYPTION_KEY_PREVIOUS` (section 4 item 2).
+- Lifecycle deletion and manual erasure can coexist; lifecycle is the backstop,
+  manual erasure is the data-subject path.
+
+## 12. Access control for coordinators
+
+Today `/cms` is gated by a single shared `CMS_PASSWORD`. That is too coarse
+for patient reports:
+
+- Shared passwords cannot attribute who viewed or downloaded a lead.
+- Password rotation (already a risk if it were ever used as an encryption
+  fallback) also kicks every coordinator out together.
+- Before production lead capture goes live, either (a) move CMS auth to named
+  accounts with an audit log of lead list/detail/download events, or (b)
+  accept in writing that the shared password plus IP allow-listing and a
+  short rotation policy is temporary, with a dated plan to replace it.
+- `/private/*` must remain blocked at the Worker edge regardless of CMS auth
+  strength (already in section 2).
+
+## 13. Data location
+
+- Confirm which Cloudflare jurisdiction the `STATIC` bucket uses for
+  `private/consult-leads/` and `private/consult-reports/`.
+- If a specific region is required (for example India or EU), say so before
+  the first write; moving objects later is a migration project.
+- Document that ciphertext still counts as personal data under DPDP/GDPR, so
+  location obligations apply even though the objects are AES-GCM encrypted.
+- Staging must use a separate bucket or prefix so production patient data is
+  never used for testing.
+
+## 14. Malware scanning of uploads
+
+Magic-byte and size checks (section 2) stop casual mistypes; they do not stop
+malware. Uploaded PDFs and images are opened by coordinators.
+
+Before production:
+
+- Decide whether files are scanned **before** encryption (Cloudflare
+  content-scanning, an AV worker, or a third-party scanner) and quarantine
+  failures so they never enter `private/consult-reports/`.
+- If scanning is deferred, say so explicitly and keep the risk on the owner
+  decision list; coordinators must open files on isolated machines.
+- Never serve uploaded bytes through a public URL; downloads stay on the
+  authenticated CMS route after decryption.
+
+## 15. Operational alerting
+
+Saving a lead without telling anyone, or failing a write without paging, both
+hurt patients.
+
+- Alert when `/api/consult` returns 5xx above a threshold, when R2 writes fail,
+  when notification email/webhook delivery fails, and when encryption-key or
+  binding configuration is missing at runtime (the fail-closed 503 path).
+- Prefer an existing owner-operated channel (email, Slack webhook, or
+  Cloudflare notifications). Do not invent a new pager in v1.
+- CMS inbox alone is not alerting: someone has to look. Pair inbox with at
+  least one push channel from section 3.
+- Include a monthly test lead in staging that exercises write, notify, CMS
+  read and delete, so silent breakage is noticed.
