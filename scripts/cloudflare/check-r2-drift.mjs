@@ -258,7 +258,9 @@ async function main(argv) {
       console.log(`Skipping R2 drift check: ${message}`);
       return 0;
     }
-    console.error(message);
+    // ::error:: makes the missing-secret condition visible in GitHub Actions.
+    // Local runs also print the same line; it is harmless outside Actions.
+    console.error(`::error::R2 drift check cannot run: ${message} Add the repository secret CLOUDFLARE_AUDIT_API_TOKEN (and ensure CLOUDFLARE_ACCOUNT_ID is set). Exiting 2 — this is not a soft skip.`);
     return 2;
   }
   try {

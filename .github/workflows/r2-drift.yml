@@ -8,7 +8,9 @@
 # - CLOUDFLARE_AUDIT_API_TOKEN  read-only token (R2 read + Workers read)
 # - CLOUDFLARE_ACCOUNT_ID       already used by the deploy workflow
 #
-# Without CLOUDFLARE_AUDIT_API_TOKEN the check is skipped with a notice.
+# Missing CLOUDFLARE_AUDIT_API_TOKEN (or ACCOUNT_ID) fails the job with exit 2
+# and a GitHub Actions error annotation. It does not soft-skip as success.
+# For local optional runs only, the script accepts --skip-if-no-token.
 
 name: R2 Drift Monitor
 
@@ -46,10 +48,8 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           set -euo pipefail
-          if [ -z "${CLOUDFLARE_AUDIT_API_TOKEN:-}" ]; then
-            echo "::notice::CLOUDFLARE_AUDIT_API_TOKEN is not set as a repository secret; skipping the R2 drift check."
-            exit 0
-          fi
+          # Do not soft-skip when the secret is absent: the script exits 2 and
+          # emits ::error:: so the missing-secret condition is visible in Actions.
           node scripts/cloudflare/check-r2-drift.mjs | tee drift-report.txt
 
       - name: Upload report

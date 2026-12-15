@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
@@ -142,10 +143,24 @@ const run = (args, env) => spawnSync(process.execPath, [script, ...args], { env:
 test("without the audit token the script exits 2, or 0 with --skip-if-no-token, and makes no request", () => {
   const missing = run([], {});
   assert.equal(missing.status, 2);
+  assert.match(missing.stderr, /::error::R2 drift check cannot run/);
   assert.match(missing.stderr, /CLOUDFLARE_AUDIT_API_TOKEN and CLOUDFLARE_ACCOUNT_ID are required/);
+  assert.match(missing.stderr, /not a soft skip/);
   const skipped = run(["--skip-if-no-token"], {});
   assert.equal(skipped.status, 0);
   assert.match(skipped.stdout, /Skipping R2 drift check/);
   const onlyAccount = run([], { CLOUDFLARE_ACCOUNT_ID: "acct" });
   assert.equal(onlyAccount.status, 2);
+  assert.match(onlyAccount.stderr, /::error::/);
+});
+
+test("the workflow does not soft-skip a missing audit token", () => {
+  const workflow = readFileSync(path.join(process.cwd(), ".github", "workflows", "r2-drift.yml"), "utf8");
+  const checkStep = workflow.split("- name: Check drift")[1] ?? "";
+  assert.match(checkStep, /node scripts\/cloudflare\/check-r2-drift\.mjs/);
+  assert.doesNotMatch(checkStep, /exit 0/);
+  assert.doesNotMatch(checkStep, /--skip-if-no-token/);
+  assert.doesNotMatch(checkStep, /::notice::/);
+  assert.match(workflow, /::error::/);
+  assert.match(workflow, /exit 2/);
 });
