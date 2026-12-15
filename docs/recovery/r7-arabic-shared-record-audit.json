@@ -1,6 +1,6 @@
 {
   "title": "R7 Arabic shared-record audit (16 deferred doctors)",
-  "status": "audit_only_no_catalogue_changes",
+  "status": "implementation_approved_git_locked",
   "created_at": "2026-12-15T10:15:22.063Z",
   "git_head": "fb3e844",
   "base_main_contains_r4": "fb3e844",
@@ -104,7 +104,12 @@
         ],
         "proposed_correction": "Replace R2 values with current Git Arabic overlay values for the differing fields listed.",
         "clarification_needed": false,
-        "is_city_insertion_pattern": true
+        "is_city_insertion_pattern": true,
+        "implementation_status": "applied_git_locked",
+        "applied_fields": [
+          "imageAlt"
+        ],
+        "overlay_modified": false
       }
     },
     {
@@ -174,7 +179,9 @@
             "note": "Leave R2 empty."
           }
         ],
-        "clarification_needed": true
+        "clarification_needed": true,
+        "implementation_status": "deferred_untouched",
+        "overlay_modified": false
       }
     },
     {
@@ -221,7 +228,13 @@
         ],
         "proposed_correction": "Replace R2 values with current Git Arabic overlay values for the differing fields listed.",
         "clarification_needed": false,
-        "is_city_insertion_pattern": true
+        "is_city_insertion_pattern": true,
+        "implementation_status": "applied_git_locked",
+        "applied_fields": [
+          "imageAlt",
+          "bio"
+        ],
+        "overlay_modified": false
       }
     },
     {
@@ -268,7 +281,13 @@
         ],
         "proposed_correction": "Replace R2 values with current Git Arabic overlay values for the differing fields listed.",
         "clarification_needed": false,
-        "is_city_insertion_pattern": true
+        "is_city_insertion_pattern": true,
+        "implementation_status": "applied_git_locked",
+        "applied_fields": [
+          "imageAlt",
+          "bio"
+        ],
+        "overlay_modified": false
       }
     },
     {
@@ -315,7 +334,13 @@
         ],
         "proposed_correction": "Replace R2 values with current Git Arabic overlay values for the differing fields listed.",
         "clarification_needed": false,
-        "is_city_insertion_pattern": true
+        "is_city_insertion_pattern": true,
+        "implementation_status": "applied_git_locked",
+        "applied_fields": [
+          "imageAlt",
+          "bio"
+        ],
+        "overlay_modified": false
       }
     },
     {
@@ -362,7 +387,13 @@
         ],
         "proposed_correction": "Replace R2 values with current Git Arabic overlay values for the differing fields listed.",
         "clarification_needed": false,
-        "is_city_insertion_pattern": true
+        "is_city_insertion_pattern": true,
+        "implementation_status": "applied_git_locked",
+        "applied_fields": [
+          "imageAlt",
+          "bio"
+        ],
+        "overlay_modified": false
       }
     },
     {
@@ -409,7 +440,13 @@
         ],
         "proposed_correction": "Replace R2 values with current Git Arabic overlay values for the differing fields listed.",
         "clarification_needed": false,
-        "is_city_insertion_pattern": true
+        "is_city_insertion_pattern": true,
+        "implementation_status": "applied_git_locked",
+        "applied_fields": [
+          "imageAlt",
+          "bio"
+        ],
+        "overlay_modified": false
       }
     },
     {
@@ -456,7 +493,13 @@
         ],
         "proposed_correction": "Replace R2 values with current Git Arabic overlay values for the differing fields listed.",
         "clarification_needed": false,
-        "is_city_insertion_pattern": true
+        "is_city_insertion_pattern": true,
+        "implementation_status": "applied_git_locked",
+        "applied_fields": [
+          "imageAlt",
+          "bio"
+        ],
+        "overlay_modified": false
       }
     },
     {
@@ -515,7 +558,18 @@
           "git_title": "د. ماهيش كوريجول — أخصائي عقم وأطفال أنابيب، بنغالورو",
           "git_bio_city_mentions": "بنغالورو + 18 عامًا",
           "r2_bio_extra_suffix": "…تحت الهند / بونه…"
-        }
+        },
+        "implementation_status": "partial_applied_git_locked",
+        "applied_fields": [
+          "bio"
+        ],
+        "deferred_fields": [
+          "title",
+          "imageAlt",
+          "bio_city_years_rewrite"
+        ],
+        "overlay_modified": false,
+        "note": "Git bio already lacked R2 Pune suffix; locked. City/years narrative still deferred."
       }
     },
     {
@@ -562,7 +616,13 @@
         ],
         "proposed_correction": "Replace R2 values with current Git Arabic overlay values for the differing fields listed.",
         "clarification_needed": false,
-        "is_city_insertion_pattern": true
+        "is_city_insertion_pattern": true,
+        "implementation_status": "applied_git_locked",
+        "applied_fields": [
+          "imageAlt",
+          "bio"
+        ],
+        "overlay_modified": false
       }
     },
     {
@@ -609,7 +669,13 @@
         ],
         "proposed_correction": "Replace R2 values with current Git Arabic overlay values for the differing fields listed.",
         "clarification_needed": false,
-        "is_city_insertion_pattern": true
+        "is_city_insertion_pattern": true,
+        "implementation_status": "applied_git_locked",
+        "applied_fields": [
+          "imageAlt",
+          "bio"
+        ],
+        "overlay_modified": false
       }
     },
     {
@@ -656,7 +722,13 @@
         ],
         "proposed_correction": "Replace R2 values with current Git Arabic overlay values for the differing fields listed.",
         "clarification_needed": false,
-        "is_city_insertion_pattern": true
+        "is_city_insertion_pattern": true,
+        "implementation_status": "applied_git_locked",
+        "applied_fields": [
+          "imageAlt",
+          "bio"
+        ],
+        "overlay_modified": false
       }
     },
     {
@@ -703,7 +775,13 @@
         ],
         "proposed_correction": "Replace R2 values with current Git Arabic overlay values for the differing fields listed.",
         "clarification_needed": false,
-        "is_city_insertion_pattern": true
+        "is_city_insertion_pattern": true,
+        "implementation_status": "applied_git_locked",
+        "applied_fields": [
+          "imageAlt",
+          "bio"
+        ],
+        "overlay_modified": false
       }
     },
     {
@@ -750,7 +828,13 @@
         ],
         "proposed_correction": "Replace R2 values with current Git Arabic overlay values for the differing fields listed.",
         "clarification_needed": false,
-        "is_city_insertion_pattern": true
+        "is_city_insertion_pattern": true,
+        "implementation_status": "applied_git_locked",
+        "applied_fields": [
+          "imageAlt",
+          "bio"
+        ],
+        "overlay_modified": false
       }
     },
     {
@@ -797,7 +881,13 @@
         ],
         "proposed_correction": "Replace R2 values with current Git Arabic overlay values for the differing fields listed.",
         "clarification_needed": false,
-        "is_city_insertion_pattern": true
+        "is_city_insertion_pattern": true,
+        "implementation_status": "applied_git_locked",
+        "applied_fields": [
+          "imageAlt",
+          "bio"
+        ],
+        "overlay_modified": false
       }
     },
     {
@@ -835,9 +925,53 @@
         ],
         "proposed_correction": "Replace R2 values with current Git Arabic overlay values for the differing fields listed.",
         "clarification_needed": false,
-        "is_city_insertion_pattern": true
+        "is_city_insertion_pattern": true,
+        "implementation_status": "applied_git_locked",
+        "applied_fields": [
+          "imageAlt"
+        ],
+        "overlay_modified": false
       }
     }
   ],
-  "implementation_gate": "Wait for owner review/approval before changing any of the 16 Arabic overlays."
+  "implementation_gate": {
+    "owner_approval_received": true,
+    "merge_authorized": false,
+    "r2_sync_authorized": false,
+    "deploy_authorized": false
+  },
+  "implementation": {
+    "approved_at": "2026-12-15T10:31:55Z",
+    "impl_docs": [
+      "docs/recovery/r7-arabic-shared-impl-before-after.md",
+      "docs/recovery/r7-arabic-shared-impl-before-after.json"
+    ],
+    "catalogue_sha256": "b650eedc89c5222033bfaa8f844cc4a46a929871afc87b3b8b594fc639ee52c4",
+    "catalogue_mutated": false,
+    "reason_catalogue_unchanged": "Approved after-values already present in Git Arabic overlays on main; R7 locks them and documents R2 deltas without rewriting byte-identical catalogue content.",
+    "applied": {
+      "correct_records": 14,
+      "partial_records": 1,
+      "deferred_entirely": 1,
+      "approved_field_count": 27
+    },
+    "deferred_open": [
+      "dr-adhishwar-sharma proceduresExpertise (empty R2 vs generic Git vs 12 EN procedures)",
+      "dr-mahesh-koregol Bengaluru vs Delhi NCR narrative in title/bio",
+      "dr-mahesh-koregol bio narrative 18 years vs EN/AR experience field 19+"
+    ],
+    "production_r2_written": false,
+    "deployed": false
+  },
+  "pr_lineage": {
+    "audit_pr": 91,
+    "audit_branch": "cursor/r7-arabic-shared-audit-a1a9",
+    "implementation_pr": 92,
+    "implementation_branch": "cursor/r7-arabic-shared-impl-a1a9",
+    "canonical_audit_with_implementation_status": "PR #92 (updates files introduced by #91)",
+    "merge_order": [
+      "#91",
+      "#92"
+    ]
+  }
 }

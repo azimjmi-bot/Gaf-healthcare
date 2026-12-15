@@ -1,6 +1,22 @@
 # R7 — Arabic shared-record audit (16 deferred doctors)
 
-**Status: audit only.** No catalogue overlays, English data, production R2, deploy, DNS, Cloudflare, or secrets were changed in this pass. Implementation requires owner approval.
+**Status: implementation approved — Git locked; catalogue unchanged; R2 not written.**
+
+## PR lineage
+
+- Introduced by **PR #91** (audit-only findings).
+- Implementation status retained/updated on **PR #92**, which stacks on #91.
+- Merge order when approved: **#91 → #92**. Neither PR is merged by this update.
+
+## Implementation status (post-approval)
+
+**Owner approved limited corrections.** Git Arabic values for 27 fields / 15 records are locked by `docs/recovery/r7-arabic-shared-impl-before-after.*` and `src/lib/r7-arabic-shared-impl.test.ts`.
+
+- Catalogue file **not mutated** (already matched approved after-values); sha256 remains `b650eedc89c5222033bfaa8f844cc4a46a929871afc87b3b8b594fc639ee52c4`.
+- `dr-adhishwar-sharma`: **deferred, overlay untouched**.
+- `dr-mahesh-koregol`: **partial** — Git `bio` locked (no R2 Pune suffix); Bengaluru vs Delhi NCR and 18 vs 19 narrative **still deferred**.
+- Production R2 **not** written; merge / deploy **not** authorized.
+
 
 - Branch: `cursor/r7-arabic-shared-audit-a1a9`
 - Base: `main` containing R4 (`fb3e844`)
