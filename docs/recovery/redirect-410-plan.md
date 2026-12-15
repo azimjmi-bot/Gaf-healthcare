@@ -1,58 +1,15 @@
-# Retired URLs: 410 where confirmed, redirects where verified
+# Retired URLs: verified 308s now; Batch J/K 410s held
 
-Policy (owner decision 6): prefer 410 for confirmed retired legacy URLs. Do not
-apply broad 410 rules to potentially valuable URLs without checking historical
-traffic and existing redirects.
+Policy (owner decision 6): prefer 410 for confirmed retired legacy URLs only
+after checking historical traffic and existing redirects.
 
-**Merge hold:** do not merge this PR until the owner has reviewed (a) the five
-308 redirects, (b) the 33 proposed 410s, and (c) the seven held URLs below.
+**This PR ships only the five verified 308 redirects.** All 33 proposed Batch
+J/K 410s and the seven identity/facility holds remain **out of code** until
+the owner reviews the evidence table below.
 
-## Shipped in this PR (exact paths only)
+## Shipped: five exact 308 redirects (`legacy-redirects.mjs`)
 
-1. **33 proposed exact-path 410s** (`LEGACY_GONE_EXACT_PATHS` in
-   `src/lib/legacy-urls.ts`): retired `/doctors/*` and `/hospitals/*` slugs from
-   Batch J/K (2026-11-21) that have **no** plausible live catalogue successor.
-   Evidence for "confirmed retired":
-   - each appears in the earlier Phase 1 404 classification
-     (`docs/seo-recovery/phase1/04-404-classification-report.md` on the release
-     branch; most are also in the 1,000-row GSC 404 export);
-   - none exists in the current catalogue (`src/data/ginger-catalog.json`), which
-     a test enforces so a future catalogue addition cannot be 410'd;
-   - production returned 404 for all of them on 2026-12-14, so there is no live
-     page or redirect to break; moving 404 to 410 is a pure status change.
-2. **5 exact 308 redirects** with verified live successors (kept):
-   `dr-meet-kumar`, `dr-mohd-qaleem`, `dr-vineet-goel` (to their `-1` profiles),
-   `wockhardt-hospital-mumbai` (to `wockhardt-hospital`) and nested
-   `/treatments/cardiology/pacemaker-implantation` (to the flat
-   `pacemaker-implantation-in-india`). All targets return 200.
-3. Existing `main` redirects are unchanged, including the three treatment
-   remaps main has and the release branch lacks (`bone-marrow-transplant`,
-   `prostate-cancer-treatment`, `rhinoplasty`).
-
-## Seven held URLs (not in code)
-
-These stay **404** until the owner chooses **410** or **308**. They were in the
-original Batch J/K 410 list but each has a plausible live catalogue successor.
-A 410 would discard equity if the successor is the same entity.
-
-| Path | Current status | Proposed action | Candidate destination | Reason held |
-| --- | --- | --- | --- | --- |
-| `/doctors/dr-krishna-s-iyer` | 404 | hold (410 vs 308) | `/doctors/dr-krishna-subramony-iyer` | Same surname and "S" initial; owner must confirm identity |
-| `/doctors/dr-rahul-jain-plastic-surgeon` | 404 | hold (410 vs 308) | `/doctors/dr-rahul-jain` | Catalogue lists plastic/aesthetic surgery; owner must confirm identity |
-| `/doctors/dr-shiv-choudhary` | 404 | hold (410 vs 308) | `/doctors/dr-shiv-kumar-choudhary` | Same first name and surname; owner must confirm identity |
-| `/hospitals/apollo-hospitals-jubilee-hills-hyderabad` | 404 | hold (410 vs 308) | `/hospitals/apollo-hospital-jubilee-hills-hyderabad` | Same facility name; slug differs only in hospitals/hospital |
-| `/hospitals/apollo-hospitals-new-delhi` | 404 | hold (410 vs 308) | `/hospitals/apollo-delhi` | Likely Indraprastha Apollo; owner must confirm same facility |
-| `/hospitals/fortis-escorts-heart-institute-new-delhi` | 404 | hold (410 vs 308) | `/hospitals/fortis-escorts-heart-institute` | Same name minus city suffix |
-| `/hospitals/gleneagles-global-hospitals-mumbai` | 404 | hold (410 vs 308) | `/hospitals/gleneagles-hospital-mumbai` | Same brand and city |
-
-## Full URL-by-URL table
-
-Columns: kind, path, current production status, proposed destination or removal,
-recommendation, reason.
-
-### Five approved 308 redirects (in `legacy-redirects.mjs`)
-
-| Path | Current | Proposed destination | Recommendation | Reason |
+| Path | Current production status | Destination | Recommendation | Reason |
 | --- | --- | --- | --- | --- |
 | `/doctors/dr-meet-kumar` | 404 | `/doctors/dr-meet-kumar-1` | approve 308 | Successor verified; target 200 |
 | `/doctors/dr-mohd-qaleem` | 404 | `/doctors/dr-mohd-qaleem-1` | approve 308 | Successor verified; target 200 |
@@ -60,66 +17,81 @@ recommendation, reason.
 | `/hospitals/wockhardt-hospital-mumbai` | 404 | `/hospitals/wockhardt-hospital` | approve 308 | Successor verified; target 200 |
 | `/treatments/cardiology/pacemaker-implantation` | 404 | `/treatments/pacemaker-implantation-in-india` | approve 308 | Successor verified; target 200 |
 
-### Thirty-three proposed 410s (in `LEGACY_GONE_EXACT_PATHS`)
+Existing `main` redirects are unchanged (including treatment remaps for
+`bone-marrow-transplant`, `prostate-cancer-treatment`, `rhinoplasty`).
 
-| Path | Current | Proposed | Recommendation | Reason |
-| --- | --- | --- | --- | --- |
-| `/doctors/dr-dhruv-zutshi` | 404 | remove (410) | approve 410 | No catalogue match; Batch J/K RETIRE_410 |
-| `/doctors/dr-gazi-osman` | 404 | remove (410) | approve 410 | No catalogue match; Batch J/K RETIRE_410 |
-| `/doctors/dr-imran-khan-fortis` | 404 | remove (410) | approve 410 | No catalogue match; Batch J/K RETIRE_410 |
-| `/doctors/dr-khaled-omar` | 404 | remove (410) | approve 410 | No catalogue match; Batch J/K RETIRE_410 |
-| `/doctors/dr-nandini-baruah` | 404 | remove (410) | approve 410 | No catalogue match; Batch J/K RETIRE_410 |
-| `/doctors/dr-neel-shah` | 404 | remove (410) | approve 410 | No catalogue match; Batch J/K RETIRE_410 |
-| `/doctors/dr-omar-maqbool` | 404 | remove (410) | approve 410 | No catalogue match; Batch J/K RETIRE_410 |
-| `/doctors/dr-pawanindra-lal` | 404 | remove (410) | approve 410 | No catalogue match; Batch J/K RETIRE_410 |
-| `/doctors/dr-prafulla-kumar-singh` | 404 | remove (410) | approve 410 | No catalogue match; Batch J/K RETIRE_410 |
-| `/doctors/dr-prem-kumar-arora` | 404 | remove (410) | approve 410 | No catalogue match; Batch J/K RETIRE_410 |
-| `/doctors/dr-rakesh-kumar-general-surgery` | 404 | remove (410) | approve 410 | No catalogue match; Batch J/K RETIRE_410 |
-| `/doctors/dr-roopesh-khanna-j` | 404 | remove (410) | approve 410 | No catalogue match; Batch J/K RETIRE_410 |
-| `/doctors/dr-sachin-mittal` | 404 | remove (410) | approve 410 | No catalogue match; Batch J/K RETIRE_410 |
-| `/doctors/dr-shaik-javed-hussain` | 404 | remove (410) | approve 410 | No catalogue match; Batch J/K RETIRE_410 |
-| `/doctors/dr-sriharish-vankayalapati` | 404 | remove (410) | approve 410 | No catalogue match; Batch J/K RETIRE_410 |
-| `/doctors/dr-subramanian-iyer` | 404 | remove (410) | approve 410 | No catalogue match; Batch J/K RETIRE_410 |
-| `/doctors/dr-suman-lal` | 404 | remove (410) | approve 410 | No catalogue match; Batch J/K RETIRE_410 |
-| `/doctors/dr-vikas-choudhary` | 404 | remove (410) | approve 410 | No catalogue match; Batch J/K RETIRE_410 |
-| `/doctors/dr-yugal-kishore-mishra` | 404 | remove (410) | approve 410 | No catalogue match; Batch J/K RETIRE_410 |
-| `/hospitals/best-hospitals-for-knee-replacement-in-india` | 404 | remove (410) | approve 410 | Listicle slug; no catalogue entity |
-| `/hospitals/best-hospitals-for-tavi-procedure-in-india-for-international-patients` | 404 | remove (410) | approve 410 | Listicle slug; no catalogue entity |
-| `/hospitals/burjeel-hospital-advanced-surgery-dubai` | 404 | remove (410) | approve 410 | No live same-facility entry; backlink risk unknown |
-| `/hospitals/fortis-escorts-hospital-faridabad` | 404 | remove (410) | approve 410 | No live same-facility entry; backlink risk unknown |
-| `/hospitals/fortis-memorial-research-institute-gurgaon` | 404 | remove (410) | approve 410 | No live same-facility entry; backlink risk unknown |
-| `/hospitals/hcg-cancer-centre-bangalore` | 404 | remove (410) | approve 410 | No live same-facility entry; backlink risk unknown |
-| `/hospitals/kings-college-hospital-dubai` | 404 | remove (410) | approve 410 | No live same-facility entry; backlink risk unknown |
-| `/hospitals/kokilaben-dhirubhai-ambani-hospital-mumbai` | 404 | remove (410) | approve 410 | No live same-facility entry; backlink risk unknown |
-| `/hospitals/manipal-hospitals-bengaluru` | 404 | remove (410) | approve 410 | No live same-facility entry; backlink risk unknown |
-| `/hospitals/manipal-hospitals-dwarka-delhi` | 404 | remove (410) | approve 410 | No live same-facility entry; backlink risk unknown |
-| `/hospitals/medanta-the-medicity` | 404 | remove (410) | approve 410 | No live same-facility entry; backlink risk unknown |
-| `/hospitals/metro-hospital-heart-institute-noida-sector-12` | 404 | remove (410) | approve 410 | No live same-facility entry; backlink risk unknown |
-| `/hospitals/shalby-hospital-jaipur` | 404 | remove (410) | approve 410 | No live same-facility entry; backlink risk unknown |
-| `/hospitals/sims-hospital-vadapalani-chennai` | 404 | remove (410) | approve 410 | No live same-facility entry; backlink risk unknown |
+## Held: thirty-three proposed 410s (not in `LEGACY_GONE_EXACT_PATHS`)
 
-### Seven held URLs (not shipped)
+Production currently returns **404** for each. Moving them to 410 needs owner
+sign-off after traffic/backlink review.
 
-See the table in the previous section. They remain 404 until the owner decides.
+### Evidence availability
 
-**GSC Links / backlink data** for these URLs is not in the repository. Decisions
-that depend on inbound links need an export from Search Console.
+| Source | What it contains for these 33 | Impression / click / backlink counts |
+| --- | --- | --- |
+| Live production (2026-12-14/15 read-only) | HTTP **404** for all 33 | n/a |
+| `docs/seo-recovery/url-level-action-plan.csv` (SEO recovery branch) | All 33 classified `RETIRE_410` / `legacy_doctor_410` or hospital equivalent; planned action “Keep permanent 410” | **None** — no impressions, clicks or link columns |
+| `docs/seo-recovery/unmatched-old-urls.csv` (main) | 12 of 33 listed as “No exact or mechanical equivalent… Do not invent a redirect.” | **None** |
+| Phase 1 impact report | Notes Batch J/K 410 as a class; one example URL (`dr-omar-maqbool`) | **No per-URL GSC Performance or Links export in the repository** |
+| GSC Links / 16-month Performance exports | Required by the earlier recovery plan to unlock further 410s | **Not present in this repository** |
+
+### URL-by-URL evidence table (33)
+
+| Path | Live status now | Catalogue match | In unmatched-old-urls | ULAP bucket / action | Historical traffic / backlinks in repo | Recommendation |
+| --- | --- | --- | --- | --- | --- | --- |
+| `/doctors/dr-dhruv-zutshi` | 404 | none | yes | RETIRE_410 | **not available** | hold 410 |
+| `/doctors/dr-gazi-osman` | 404 | none | no | RETIRE_410 | **not available** | hold 410 |
+| `/doctors/dr-imran-khan-fortis` | 404 | none | yes | RETIRE_410 | **not available** | hold 410 |
+| `/doctors/dr-khaled-omar` | 404 | none | no | RETIRE_410 | **not available** | hold 410 |
+| `/doctors/dr-nandini-baruah` | 404 | none | no | RETIRE_410 | **not available** | hold 410 |
+| `/doctors/dr-neel-shah` | 404 | none | no | RETIRE_410 | **not available** | hold 410 |
+| `/doctors/dr-omar-maqbool` | 404 | none | no | RETIRE_410 | **not available** (cited as Batch J/K example in Phase 1) | hold 410 |
+| `/doctors/dr-pawanindra-lal` | 404 | none | no | RETIRE_410 | **not available** | hold 410 |
+| `/doctors/dr-prafulla-kumar-singh` | 404 | none | no | RETIRE_410 | **not available** | hold 410 |
+| `/doctors/dr-prem-kumar-arora` | 404 | none | no | RETIRE_410 | **not available** | hold 410 |
+| `/doctors/dr-rakesh-kumar-general-surgery` | 404 | none | yes | RETIRE_410 | **not available** | hold 410 |
+| `/doctors/dr-roopesh-khanna-j` | 404 | none | no | RETIRE_410 | **not available** | hold 410 |
+| `/doctors/dr-sachin-mittal` | 404 | none | no | RETIRE_410 | **not available** | hold 410 |
+| `/doctors/dr-shaik-javed-hussain` | 404 | none | no | RETIRE_410 | **not available** | hold 410 |
+| `/doctors/dr-sriharish-vankayalapati` | 404 | none | no | RETIRE_410 | **not available** | hold 410 |
+| `/doctors/dr-subramanian-iyer` | 404 | none | yes | RETIRE_410 | **not available** | hold 410 |
+| `/doctors/dr-suman-lal` | 404 | none | yes | RETIRE_410 | **not available** | hold 410 |
+| `/doctors/dr-vikas-choudhary` | 404 | none | yes | RETIRE_410 | **not available** | hold 410 |
+| `/doctors/dr-yugal-kishore-mishra` | 404 | none | yes | RETIRE_410 | **not available** | hold 410 |
+| `/hospitals/best-hospitals-for-knee-replacement-in-india` | 404 | none (listicle) | yes | RETIRE_410 | **not available** | hold 410 |
+| `/hospitals/best-hospitals-for-tavi-procedure-in-india-for-international-patients` | 404 | none (listicle) | yes | RETIRE_410 | **not available** | hold 410 |
+| `/hospitals/burjeel-hospital-advanced-surgery-dubai` | 404 | none | no | RETIRE_410 | **not available** | hold 410 |
+| `/hospitals/fortis-escorts-hospital-faridabad` | 404 | none | no | RETIRE_410 | **not available** | hold 410 |
+| `/hospitals/fortis-memorial-research-institute-gurgaon` | 404 | none | yes | RETIRE_410 | **not available** | hold 410 |
+| `/hospitals/hcg-cancer-centre-bangalore` | 404 | none | no | RETIRE_410 | **not available** | hold 410 |
+| `/hospitals/kings-college-hospital-dubai` | 404 | none | no | RETIRE_410 | **not available** | hold 410 |
+| `/hospitals/kokilaben-dhirubhai-ambani-hospital-mumbai` | 404 | none | yes | RETIRE_410 | **not available** | hold 410 |
+| `/hospitals/manipal-hospitals-bengaluru` | 404 | none | yes | RETIRE_410 | **not available** | hold 410 |
+| `/hospitals/manipal-hospitals-dwarka-delhi` | 404 | none | no | RETIRE_410 | **not available** | hold 410 |
+| `/hospitals/medanta-the-medicity` | 404 | none | no | RETIRE_410 | **not available** | hold 410 |
+| `/hospitals/metro-hospital-heart-institute-noida-sector-12` | 404 | none | no | RETIRE_410 | **not available** | hold 410 |
+| `/hospitals/shalby-hospital-jaipur` | 404 | none | no | RETIRE_410 | **not available** | hold 410 |
+| `/hospitals/sims-hospital-vadapalani-chennai` | 404 | none | no | RETIRE_410 | **not available** | hold 410 |
+
+To unlock these 410s, supply Search Console **Links** and **16-month Performance**
+exports for the paths above (or confirm zero meaningful traffic/backlinks).
+
+## Held: seven identity / facility questions (unresolved)
+
+Still **404**. Do not 410 or 308 until identity/facility is verified.
+
+| Path | Candidate destination | Open question |
+| --- | --- | --- |
+| `/doctors/dr-krishna-s-iyer` | `/doctors/dr-krishna-subramony-iyer` | Same person? |
+| `/doctors/dr-rahul-jain-plastic-surgeon` | `/doctors/dr-rahul-jain` | Same person? |
+| `/doctors/dr-shiv-choudhary` | `/doctors/dr-shiv-kumar-choudhary` | Same person? |
+| `/hospitals/apollo-hospitals-jubilee-hills-hyderabad` | `/hospitals/apollo-hospital-jubilee-hills-hyderabad` | Same facility (hospitals vs hospital)? |
+| `/hospitals/apollo-hospitals-new-delhi` | `/hospitals/apollo-delhi` | Same as Indraprastha Apollo? |
+| `/hospitals/fortis-escorts-heart-institute-new-delhi` | `/hospitals/fortis-escorts-heart-institute` | Same facility minus city suffix? |
+| `/hospitals/gleneagles-global-hospitals-mumbai` | `/hospitals/gleneagles-hospital-mumbai` | Same brand/city facility? |
 
 ## Deliberately not done
 
-| Item | Why it waits |
-| --- | --- |
-| Broad 410 for unknown `/doctor`, `/hospital`, `/blog` slugs (release `legacy-entity.ts`) | It would 410 every unknown slug, including ones that may have traffic or backlinks. Main currently 308s `/doctor/*`, `/hospital/*`, `/blog/*` to the hubs, which is safe. Needs Search Console traffic and Links data first. |
-| Known `/blog/<slug>` to `/blogs/<slug>` deep redirects | Correct and valuable; blog reconciliation (#77) is merged. Port `legacy-entity.ts` with unknown slugs still going to the hub (308), not 410 — separate PR. |
-| 666 remaining legacy 404 candidates | Release analysis marked `verified_safe_410 = 0`; needs GSC Links and 16-month Performance exports. |
-| 12 nested treatment `CANDIDATE` redirects (10 with a live target, 2 whose Arabic target is 404) | Need clinical and intent sign-off; never redirect the 2 with a 404 target. |
-| `/ru`, `/fr`, `/sw` unpublished locale URLs | Keep 404; never cross-language redirect; explicit 410 only after the 11 RU URLs with 10+ 28-day impressions are reviewed. |
-| `/ireland` (85 28-day impressions) and 24 other unknowns | Owner data required. |
-
-## What the owner can supply to unlock the rest
-
-Search Console exports (Links, Indexing, 16-month Performance) for the legacy
-URL list in `docs/seo-recovery/unmatched-old-urls.csv`. With those, further 410
-and redirect batches can be added as small exact-path PRs like this one.
- Decisions on the seven held URLs above can land as a follow-up one-line change
- either into `LEGACY_GONE_EXACT_PATHS` or into `legacy-redirects.mjs`.
+Broad unknown-slug 410s, blog deep redirects, nested treatment candidates,
+unpublished locales, and `/ireland` remain out of scope (see earlier recovery
+notes). Existing WordPress/system 410 rules in `legacy-urls.ts` are unchanged.

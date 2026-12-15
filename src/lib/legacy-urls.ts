@@ -53,46 +53,14 @@ const GONE_FIRST_SEGMENTS = new Set([
 ]);
 
 /**
- * 33 proposed Batch J/K exact-path 410s (2026-11-21 retirements with no
- * current catalogue equivalent). Seven Batch J/K URLs that have a plausible
- * live successor, Tata Memorial, and the five verified 308 sources are
- * intentionally absent — see docs/recovery/redirect-410-plan.md.
+ * Exact-path 410s beyond the WordPress/prefix rules below.
+ *
+ * Batch J/K doctor/hospital retirements (33 proposed + 7 held) are intentionally
+ * absent until the owner reviews traffic/backlink evidence. See
+ * docs/recovery/redirect-410-plan.md. The five verified 308 successors live in
+ * legacy-redirects.mjs, not here.
  */
-const LEGACY_GONE_EXACT_PATHS = new Set([
-  "/doctors/dr-dhruv-zutshi",
-  "/doctors/dr-gazi-osman",
-  "/doctors/dr-imran-khan-fortis",
-  "/doctors/dr-khaled-omar",
-  "/doctors/dr-nandini-baruah",
-  "/doctors/dr-neel-shah",
-  "/doctors/dr-omar-maqbool",
-  "/doctors/dr-pawanindra-lal",
-  "/doctors/dr-prafulla-kumar-singh",
-  "/doctors/dr-prem-kumar-arora",
-  "/doctors/dr-rakesh-kumar-general-surgery",
-  "/doctors/dr-roopesh-khanna-j",
-  "/doctors/dr-sachin-mittal",
-  "/doctors/dr-shaik-javed-hussain",
-  "/doctors/dr-sriharish-vankayalapati",
-  "/doctors/dr-subramanian-iyer",
-  "/doctors/dr-suman-lal",
-  "/doctors/dr-vikas-choudhary",
-  "/doctors/dr-yugal-kishore-mishra",
-  "/hospitals/best-hospitals-for-knee-replacement-in-india",
-  "/hospitals/best-hospitals-for-tavi-procedure-in-india-for-international-patients",
-  "/hospitals/burjeel-hospital-advanced-surgery-dubai",
-  "/hospitals/fortis-escorts-hospital-faridabad",
-  "/hospitals/fortis-memorial-research-institute-gurgaon",
-  "/hospitals/hcg-cancer-centre-bangalore",
-  "/hospitals/kings-college-hospital-dubai",
-  "/hospitals/kokilaben-dhirubhai-ambani-hospital-mumbai",
-  "/hospitals/manipal-hospitals-bengaluru",
-  "/hospitals/manipal-hospitals-dwarka-delhi",
-  "/hospitals/medanta-the-medicity",
-  "/hospitals/metro-hospital-heart-institute-noida-sector-12",
-  "/hospitals/shalby-hospital-jaipur",
-  "/hospitals/sims-hospital-vadapalani-chennai",
-]);
+const LEGACY_GONE_EXACT_PATHS = new Set<string>([]);
 
 function normalizeLegacyPathname(pathname: string): string {
   if (pathname.length > 1 && pathname.endsWith("/")) return pathname.slice(0, -1);
