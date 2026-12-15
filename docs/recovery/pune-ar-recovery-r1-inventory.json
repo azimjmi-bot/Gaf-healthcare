@@ -1,0 +1,3551 @@
+{
+  "generated_from": {
+    "main": "a6b27b2a3b827d62be9efd3fd3cc3d59f350efbb",
+    "release": "971406370173f080150735703a1d092b5648b75d",
+    "release_branch": "release/stage4-rsc-prod"
+  },
+  "hospitals": [
+    {
+      "slug": "lokmanya-hospital-chinchwad",
+      "name": "Lokmanya Hospital - Chinchwad, Pune",
+      "city": "Pune",
+      "specialty": "",
+      "image": "",
+      "imagePath": null,
+      "imageInReleaseTree": false,
+      "doctorCount": 10
+    },
+    {
+      "slug": "lokmanya-hospital-nigdi",
+      "name": "Lokmanya Hospital - Nigdi, Pune",
+      "city": "Pune",
+      "specialty": "",
+      "image": "",
+      "imagePath": null,
+      "imageInReleaseTree": false,
+      "doctorCount": 13
+    },
+    {
+      "slug": "lokmanya-hospital-sb-road",
+      "name": "Lokmanya Hospital - S B Road, Pune",
+      "city": "Pune",
+      "specialty": "",
+      "image": "",
+      "imagePath": null,
+      "imageInReleaseTree": false,
+      "doctorCount": 32
+    },
+    {
+      "slug": "manipal-hospitals-baner",
+      "name": "Manipal Hospitals, Baner",
+      "city": "Pune",
+      "specialty": "",
+      "image": "",
+      "imagePath": null,
+      "imageInReleaseTree": false,
+      "doctorCount": 61
+    },
+    {
+      "slug": "sahyadri-super-speciality-hospital-deccan-gymkhana",
+      "name": "Sahyadri Super Speciality Hospital, Deccan Gymkhana",
+      "city": "Pune",
+      "specialty": "",
+      "image": "",
+      "imagePath": null,
+      "imageInReleaseTree": false,
+      "doctorCount": 63
+    },
+    {
+      "slug": "sahyadri-super-speciality-hospital-hadapsar",
+      "name": "Sahyadri Super Speciality Hospital, Hadapsar",
+      "city": "Pune",
+      "specialty": "",
+      "image": "",
+      "imagePath": null,
+      "imageInReleaseTree": false,
+      "doctorCount": 32
+    },
+    {
+      "slug": "sahyadri-super-speciality-hospital-nagar-road",
+      "name": "Sahyadri Super Speciality Hospital, Nagar Road",
+      "city": "Pune",
+      "specialty": "",
+      "image": "",
+      "imagePath": null,
+      "imageInReleaseTree": false,
+      "doctorCount": 42
+    }
+  ],
+  "doctors": [
+    {
+      "slug": "dr-aashish-arbat",
+      "name": "Dr. Aashish Arbat",
+      "specialty": "Orthopedics",
+      "city": "Pune",
+      "hospitalSlug": "manipal-hospitals-baner",
+      "hospitalSlugs": [
+        "manipal-hospitals-baner"
+      ],
+      "hospitalName": "Manipal Hospitals, Baner",
+      "image": "/doctors/manipal-baner/dr-aashish-arbat.webp",
+      "imagePath": "public/doctors/manipal-baner/dr-aashish-arbat.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-abhay-kulkarni",
+      "name": "Dr. Abhay Kulkarni",
+      "specialty": "Orthopedics",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-deccan-gymkhana",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-deccan-gymkhana"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Deccan Gymkhana",
+      "image": "/doctors/sahyadri/dr-abhay-kulkarni.webp",
+      "imagePath": "public/doctors/sahyadri/dr-abhay-kulkarni.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-abhijeet-palshikar",
+      "name": "Dr. Abhijeet Palshikar",
+      "specialty": "Cardiology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-deccan-gymkhana",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-deccan-gymkhana"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Deccan Gymkhana",
+      "image": "/doctors/sahyadri/dr-abhijeet-palshikar.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-abhijeet-palshikar.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-abhijeet-wahegaonkar",
+      "name": "Dr. Abhijeet Wahegaonkar",
+      "specialty": "Orthopedics",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-deccan-gymkhana",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-deccan-gymkhana"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Deccan Gymkhana",
+      "image": "/doctors/sahyadri/dr-abhijeet-wahegaonkar.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-abhijeet-wahegaonkar.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-abhijit-agashe",
+      "name": "Dr. Abhijit Agashe",
+      "specialty": "Orthopedics",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-deccan-gymkhana",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-deccan-gymkhana",
+        "sahyadri-super-speciality-hospital-nagar-road",
+        "manipal-hospitals-baner"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Deccan Gymkhana",
+      "image": "/doctors/sahyadri/dr-abhijit-agashe.webp",
+      "imagePath": "public/doctors/sahyadri/dr-abhijit-agashe.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-abhijit-balkrishna-jagdale-",
+      "name": "Dr. Abhijit Balkrishna Jagdale",
+      "specialty": "Surgical Gastroenterology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-nagar-road",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-nagar-road",
+        "sahyadri-super-speciality-hospital-hadapsar"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Nagar Road",
+      "image": "/doctors/sahyadri/dr-abhijit-balkrishna-jagdale-.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-abhijit-balkrishna-jagdale-.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-abhijit-giram",
+      "name": "Dr. Abhijit Giram",
+      "specialty": "Hematology",
+      "city": "Pune",
+      "hospitalSlug": "manipal-hospitals-baner",
+      "hospitalSlugs": [
+        "manipal-hospitals-baner"
+      ],
+      "hospitalName": "Manipal Hospitals, Baner",
+      "image": "/doctors/manipal-baner/dr-abhijit-giram.webp",
+      "imagePath": "public/doctors/manipal-baner/dr-abhijit-giram.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-abhijit-joshi",
+      "name": "Dr. Abhijit Joshi",
+      "specialty": "Cardiology",
+      "city": "Pune",
+      "hospitalSlug": "manipal-hospitals-baner",
+      "hospitalSlugs": [
+        "manipal-hospitals-baner"
+      ],
+      "hospitalName": "Manipal Hospitals, Baner",
+      "image": "/doctors/manipal-baner/dr-abhijit-joshi.webp",
+      "imagePath": "public/doctors/manipal-baner/dr-abhijit-joshi.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-advait-kothurkar",
+      "name": "Dr. Advait Kothurkar",
+      "specialty": "Cardiac Surgery",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-deccan-gymkhana",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-deccan-gymkhana"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Deccan Gymkhana",
+      "image": "/doctors/sahyadri/dr-advait-kothurkar.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-advait-kothurkar.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-ahilya-aghav",
+      "name": "Dr. Ahilya Aghav",
+      "specialty": "Pulmonology",
+      "city": "Pune",
+      "hospitalSlug": "lokmanya-hospital-sb-road",
+      "hospitalSlugs": [
+        "lokmanya-hospital-sb-road"
+      ],
+      "hospitalName": "Lokmanya Hospital - S B Road, Pune",
+      "image": "/doctors/lokmanya/dr-ahilya-aghav.webp",
+      "imagePath": "public/doctors/lokmanya/dr-ahilya-aghav.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-ajita-kendre",
+      "name": "Dr. Ajita Kendre",
+      "specialty": "Radiation Oncology",
+      "city": "Pune",
+      "hospitalSlug": "manipal-hospitals-baner",
+      "hospitalSlugs": [
+        "manipal-hospitals-baner"
+      ],
+      "hospitalName": "Manipal Hospitals, Baner",
+      "image": "/doctors/manipal-baner/dr-ajita-kendre.webp",
+      "imagePath": "public/doctors/manipal-baner/dr-ajita-kendre.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-akshay-kashid",
+      "name": "Dr. Akshay Kashid",
+      "specialty": "Cardiology",
+      "city": "Pune",
+      "hospitalSlug": "manipal-hospitals-baner",
+      "hospitalSlugs": [
+        "manipal-hospitals-baner"
+      ],
+      "hospitalName": "Manipal Hospitals, Baner",
+      "image": "/doctors/manipal-baner/dr-akshay-kashid.webp",
+      "imagePath": "public/doctors/manipal-baner/dr-akshay-kashid.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-ambarish-mathesul",
+      "name": "Dr. Ambarish Mathesul",
+      "specialty": "Orthopedics",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-nagar-road",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-nagar-road"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Nagar Road",
+      "image": "/doctors/sahyadri/dr-ambarish-mathesul.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-ambarish-mathesul.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-amit-bhatt",
+      "name": "Dr. Amit Bhatt",
+      "specialty": "Medical Oncology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-deccan-gymkhana",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-deccan-gymkhana"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Deccan Gymkhana",
+      "image": "",
+      "imagePath": null,
+      "imageInReleaseTree": false,
+      "imageFieldMissing": true
+    },
+    {
+      "slug": "dr-amit-dhakoji",
+      "name": "Dr. Amit Dhakoji",
+      "specialty": "Neurosurgery",
+      "city": "Pune",
+      "hospitalSlug": "manipal-hospitals-baner",
+      "hospitalSlugs": [
+        "manipal-hospitals-baner"
+      ],
+      "hospitalName": "Manipal Hospitals, Baner",
+      "image": "/doctors/manipal-baner/dr-amit-dhakoji.webp",
+      "imagePath": "public/doctors/manipal-baner/dr-amit-dhakoji.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-amit-pande",
+      "name": "Dr. Amit Pande",
+      "specialty": "Neurology",
+      "city": "Pune",
+      "hospitalSlug": "lokmanya-hospital-nigdi",
+      "hospitalSlugs": [
+        "lokmanya-hospital-nigdi"
+      ],
+      "hospitalName": "Lokmanya Hospital - Nigdi, Pune",
+      "image": "",
+      "imagePath": null,
+      "imageInReleaseTree": false,
+      "imageFieldMissing": true
+    },
+    {
+      "slug": "dr-amit-parasnis",
+      "name": "Dr. Amit Parasnis",
+      "specialty": "Surgical Oncology",
+      "city": "Pune",
+      "hospitalSlug": "manipal-hospitals-baner",
+      "hospitalSlugs": [
+        "manipal-hospitals-baner"
+      ],
+      "hospitalName": "Manipal Hospitals, Baner",
+      "image": "/doctors/manipal-baner/dr-amit-parasnis.webp",
+      "imagePath": "public/doctors/manipal-baner/dr-amit-parasnis.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-ammbalal-gurram",
+      "name": "Dr. Ammbalal Gurram",
+      "specialty": "Gynecology",
+      "city": "Pune",
+      "hospitalSlug": "manipal-hospitals-baner",
+      "hospitalSlugs": [
+        "manipal-hospitals-baner"
+      ],
+      "hospitalName": "Manipal Hospitals, Baner",
+      "image": "/doctors/manipal-baner/dr-ammbalal-gurram.webp",
+      "imagePath": "public/doctors/manipal-baner/dr-ammbalal-gurram.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-amol-tapadia",
+      "name": "Dr. Amol Tapadia",
+      "specialty": "Orthopedics",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-hadapsar",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-hadapsar"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Hadapsar",
+      "image": "/doctors/sahyadri/dr-amol-tapadia.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-amol-tapadia.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-anagha-behere",
+      "name": "Dr. Anagha Behere",
+      "specialty": "Ophthalmology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-deccan-gymkhana",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-deccan-gymkhana"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Deccan Gymkhana",
+      "image": "/doctors/sahyadri/dr-anagha-behere.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-anagha-behere.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-anand-dharaskar",
+      "name": "Dr. Anand Dharaskar",
+      "specialty": "Urology",
+      "city": "Pune",
+      "hospitalSlug": "manipal-hospitals-baner",
+      "hospitalSlugs": [
+        "manipal-hospitals-baner"
+      ],
+      "hospitalName": "Manipal Hospitals, Baner",
+      "image": "/doctors/manipal-baner/dr-anand-dharaskar.webp",
+      "imagePath": "public/doctors/manipal-baner/dr-anand-dharaskar.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-anand-jadhav",
+      "name": "Dr. Anand Jadhav",
+      "specialty": "Orthopedics",
+      "city": "Pune",
+      "hospitalSlug": "manipal-hospitals-baner",
+      "hospitalSlugs": [
+        "manipal-hospitals-baner"
+      ],
+      "hospitalName": "Manipal Hospitals, Baner",
+      "image": "/doctors/manipal-baner/dr-anand-jadhav.webp",
+      "imagePath": "public/doctors/manipal-baner/dr-anand-jadhav.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-aniket-payagude",
+      "name": "Dr. Aniket Payagude",
+      "specialty": "Surgical Gastroenterology",
+      "city": "Pune",
+      "hospitalSlug": "manipal-hospitals-baner",
+      "hospitalSlugs": [
+        "manipal-hospitals-baner"
+      ],
+      "hospitalName": "Manipal Hospitals, Baner",
+      "image": "/doctors/manipal-baner/dr-aniket-payagude.webp",
+      "imagePath": "public/doctors/manipal-baner/dr-aniket-payagude.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-anil-godbole",
+      "name": "Dr. Anil Godbole",
+      "specialty": "Nephrology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-deccan-gymkhana",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-deccan-gymkhana"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Deccan Gymkhana",
+      "image": "/doctors/sahyadri/dr-anil-godbole.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-anil-godbole.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-aniruddha-bhosale",
+      "name": "Dr. Aniruddha Bhosale",
+      "specialty": "Surgical Gastroenterology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-deccan-gymkhana",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-deccan-gymkhana"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Deccan Gymkhana",
+      "image": "/doctors/sahyadri/dr-aniruddha-bhosale.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-aniruddha-bhosale.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-annapoorna-kalia",
+      "name": "Dr. Annapoorna Kalia",
+      "specialty": "Cardiology",
+      "city": "Pune",
+      "hospitalSlug": "lokmanya-hospital-chinchwad",
+      "hospitalSlugs": [
+        "lokmanya-hospital-chinchwad",
+        "lokmanya-hospital-nigdi",
+        "lokmanya-hospital-sb-road"
+      ],
+      "hospitalName": "Lokmanya Hospital - Chinchwad, Pune",
+      "image": "/doctors/lokmanya/dr-annapoorna-kalia.webp",
+      "imagePath": "public/doctors/lokmanya/dr-annapoorna-kalia.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-anup-bansode",
+      "name": "Dr. Anup Bansode",
+      "specialty": "Orthopedics",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-deccan-gymkhana",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-deccan-gymkhana"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Deccan Gymkhana",
+      "image": "/doctors/sahyadri/dr-anup-bansode.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-anup-bansode.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-anup-bende",
+      "name": "Dr. Anup Bende",
+      "specialty": "Neurology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-hadapsar",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-hadapsar"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Hadapsar",
+      "image": "/doctors/sahyadri/dr-anup-bende.webp",
+      "imagePath": "public/doctors/sahyadri/dr-anup-bende.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-apurv-deshpande",
+      "name": "Dr. Apurv Deshpande",
+      "specialty": "Surgical Gastroenterology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-hadapsar",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-hadapsar",
+        "sahyadri-super-speciality-hospital-nagar-road"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Hadapsar",
+      "image": "/doctors/sahyadri/dr-apurv-deshpande.webp",
+      "imagePath": "public/doctors/sahyadri/dr-apurv-deshpande.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-aradhana-chauhan",
+      "name": "Dr. Aradhana Chauhan",
+      "specialty": "Neurology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-deccan-gymkhana",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-deccan-gymkhana"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Deccan Gymkhana",
+      "image": "/doctors/sahyadri/dr-aradhana-chauhan.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-aradhana-chauhan.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-ashish-bhave",
+      "name": "Dr. Ashish Bhave",
+      "specialty": "Urology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-nagar-road",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-nagar-road"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Nagar Road",
+      "image": "/doctors/sahyadri/dr-ashish-bhave.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-ashish-bhave.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-asma-sadique-pathan",
+      "name": "Dr. Asma Pathan",
+      "specialty": "Medical Oncology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-hadapsar",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-hadapsar"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Hadapsar",
+      "image": "/doctors/sahyadri/dr-asma-sadique-pathan.webp",
+      "imagePath": "public/doctors/sahyadri/dr-asma-sadique-pathan.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-atul-d-sajgure",
+      "name": "Dr. Atul D. Sajgure",
+      "specialty": "Nephrology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-deccan-gymkhana",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-deccan-gymkhana"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Deccan Gymkhana",
+      "image": "/doctors/sahyadri/dr-atul-d-sajgure.png",
+      "imagePath": "public/doctors/sahyadri/dr-atul-d-sajgure.png",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-balaji-nalwad",
+      "name": "Dr. Balaji Nalwad",
+      "specialty": "Gynecology",
+      "city": "Pune",
+      "hospitalSlug": "manipal-hospitals-baner",
+      "hospitalSlugs": [
+        "manipal-hospitals-baner"
+      ],
+      "hospitalName": "Manipal Hospitals, Baner",
+      "image": "/doctors/manipal-baner/dr-balaji-nalwad.webp",
+      "imagePath": "public/doctors/manipal-baner/dr-balaji-nalwad.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-bhavana-mangal",
+      "name": "Dr. Bhavana Mangal",
+      "specialty": "Gynecology",
+      "city": "Pune",
+      "hospitalSlug": "manipal-hospitals-baner",
+      "hospitalSlugs": [
+        "manipal-hospitals-baner"
+      ],
+      "hospitalName": "Manipal Hospitals, Baner",
+      "image": "/doctors/manipal-baner/dr-bhavana-mangal.webp",
+      "imagePath": "public/doctors/manipal-baner/dr-bhavana-mangal.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-bhushan-ganvir",
+      "name": "Dr. Bhushan Ganvir",
+      "specialty": "Orthopedics",
+      "city": "Pune",
+      "hospitalSlug": "lokmanya-hospital-chinchwad",
+      "hospitalSlugs": [
+        "lokmanya-hospital-chinchwad",
+        "lokmanya-hospital-nigdi"
+      ],
+      "hospitalName": "Lokmanya Hospital - Chinchwad, Pune",
+      "image": "/doctors/lokmanya/dr-bhushan-ganvir.webp",
+      "imagePath": "public/doctors/lokmanya/dr-bhushan-ganvir.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-bhushan-s-bhalgat",
+      "name": "Dr. Bhushan S. Bhalgat",
+      "specialty": "Surgical Oncology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-nagar-road",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-nagar-road"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Nagar Road",
+      "image": "/doctors/sahyadri/dr-bhushan-s-bhalgat.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-bhushan-s-bhalgat.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-bipin-vibhute",
+      "name": "Dr. Bipin Vibhute",
+      "specialty": "Nephrology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-deccan-gymkhana",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-deccan-gymkhana"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Deccan Gymkhana",
+      "image": "/doctors/sahyadri/dr-bipin-vibhute.webp",
+      "imagePath": "public/doctors/sahyadri/dr-bipin-vibhute.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-borde-mandar-deepak",
+      "name": "Dr. Borde Mandar Deepak",
+      "specialty": "Spine Surgery",
+      "city": "Pune",
+      "hospitalSlug": "manipal-hospitals-baner",
+      "hospitalSlugs": [
+        "manipal-hospitals-baner"
+      ],
+      "hospitalName": "Manipal Hospitals, Baner",
+      "image": "",
+      "imagePath": null,
+      "imageInReleaseTree": false,
+      "imageFieldMissing": true
+    },
+    {
+      "slug": "dr-chandrakant-lahane",
+      "name": "Dr. Chandrakant Lahane",
+      "specialty": "Hematology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-hadapsar",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-hadapsar"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Hadapsar",
+      "image": "/doctors/sahyadri/dr-chandrakant-lahane.webp",
+      "imagePath": "public/doctors/sahyadri/dr-chandrakant-lahane.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-chandrakant-upadhyay",
+      "name": "Dr. Chandrakant Upadhyay",
+      "specialty": "Cardiology",
+      "city": "Pune",
+      "hospitalSlug": "lokmanya-hospital-nigdi",
+      "hospitalSlugs": [
+        "lokmanya-hospital-nigdi"
+      ],
+      "hospitalName": "Lokmanya Hospital - Nigdi, Pune",
+      "image": "",
+      "imagePath": null,
+      "imageInReleaseTree": false,
+      "imageFieldMissing": true
+    },
+    {
+      "slug": "dr-charuchandra-joshi",
+      "name": "Dr. Charuchandra Joshi",
+      "specialty": "Gynecology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-deccan-gymkhana",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-deccan-gymkhana"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Deccan Gymkhana",
+      "image": "/doctors/sahyadri/dr-charuchandra-joshi.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-charuchandra-joshi.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-charudutt-apte",
+      "name": "Dr. Charudutt Apte",
+      "specialty": "Neurosurgery",
+      "city": "Pune",
+      "hospitalSlug": "lokmanya-hospital-nigdi",
+      "hospitalSlugs": [
+        "lokmanya-hospital-nigdi",
+        "lokmanya-hospital-sb-road"
+      ],
+      "hospitalName": "Lokmanya Hospital - Nigdi, Pune",
+      "image": "/doctors/lokmanya/dr-charudutt-apte.webp",
+      "imagePath": "public/doctors/lokmanya/dr-charudutt-apte.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-charusheela-sabane",
+      "name": "Dr. Charusheela Sabane",
+      "specialty": "Gynecology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-deccan-gymkhana",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-deccan-gymkhana"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Deccan Gymkhana",
+      "image": "/doctors/sahyadri/dr-charusheela-sabane.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-charusheela-sabane.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-chetan-padghan",
+      "name": "Dr. Chetan Padghan",
+      "specialty": "Neurology",
+      "city": "Pune",
+      "hospitalSlug": "lokmanya-hospital-sb-road",
+      "hospitalSlugs": [
+        "lokmanya-hospital-sb-road"
+      ],
+      "hospitalName": "Lokmanya Hospital - S B Road, Pune",
+      "image": "",
+      "imagePath": null,
+      "imageInReleaseTree": false,
+      "imageFieldMissing": true
+    },
+    {
+      "slug": "dr-chetankumar-oswal",
+      "name": "Dr. Chetankumar Oswal",
+      "specialty": "Gastroenterology",
+      "city": "Pune",
+      "hospitalSlug": "lokmanya-hospital-chinchwad",
+      "hospitalSlugs": [
+        "lokmanya-hospital-chinchwad",
+        "lokmanya-hospital-nigdi",
+        "lokmanya-hospital-sb-road"
+      ],
+      "hospitalName": "Lokmanya Hospital - Chinchwad, Pune",
+      "image": "/doctors/lokmanya/dr-chetankumar-oswal.webp",
+      "imagePath": "public/doctors/lokmanya/dr-chetankumar-oswal.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-chinmay-kumbhar",
+      "name": "Dr. Chinmay Kumbhar",
+      "specialty": "Neurology",
+      "city": "Pune",
+      "hospitalSlug": "manipal-hospitals-baner",
+      "hospitalSlugs": [
+        "manipal-hospitals-baner"
+      ],
+      "hospitalName": "Manipal Hospitals, Baner",
+      "image": "/doctors/manipal-baner/dr-chinmay-kumbhar.webp",
+      "imagePath": "public/doctors/manipal-baner/dr-chinmay-kumbhar.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-deepa-divekar",
+      "name": "Dr. Deepa Divekar",
+      "specialty": "Neurology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-deccan-gymkhana",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-deccan-gymkhana"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Deccan Gymkhana",
+      "image": "/doctors/sahyadri/dr-deepa-divekar.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-deepa-divekar.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-dinesh-zirpe",
+      "name": "Dr. Dinesh Zirpe",
+      "specialty": "Surgical Gastroenterology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-deccan-gymkhana",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-deccan-gymkhana"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Deccan Gymkhana",
+      "image": "/doctors/sahyadri/dr-dinesh-zirpe.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-dinesh-zirpe.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-gajanan-chaudhari",
+      "name": "Dr. Gajanan Chaudhari",
+      "specialty": "Urology",
+      "city": "Pune",
+      "hospitalSlug": "lokmanya-hospital-chinchwad",
+      "hospitalSlugs": [
+        "lokmanya-hospital-chinchwad",
+        "lokmanya-hospital-nigdi",
+        "lokmanya-hospital-sb-road"
+      ],
+      "hospitalName": "Lokmanya Hospital - Chinchwad, Pune",
+      "image": "",
+      "imagePath": null,
+      "imageInReleaseTree": false,
+      "imageFieldMissing": true
+    },
+    {
+      "slug": "dr-gaurav-chamania",
+      "name": "Dr. Gaurav Chamania",
+      "specialty": "ENT",
+      "city": "Pune",
+      "hospitalSlug": "manipal-hospitals-baner",
+      "hospitalSlugs": [
+        "manipal-hospitals-baner"
+      ],
+      "hospitalName": "Manipal Hospitals, Baner",
+      "image": "/doctors/manipal-baner/dr-gaurav-chamania.webp",
+      "imagePath": "public/doctors/manipal-baner/dr-gaurav-chamania.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-gauri-barve",
+      "name": "Dr. Gauri Barve",
+      "specialty": "Gynecology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-deccan-gymkhana",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-deccan-gymkhana"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Deccan Gymkhana",
+      "image": "/doctors/sahyadri/dr-gauri-barve.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-gauri-barve.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-girija-ghate",
+      "name": "Dr. Girija Ghate",
+      "specialty": "ENT",
+      "city": "Pune",
+      "hospitalSlug": "manipal-hospitals-baner",
+      "hospitalSlugs": [
+        "manipal-hospitals-baner"
+      ],
+      "hospitalName": "Manipal Hospitals, Baner",
+      "image": "/doctors/manipal-baner/dr-girija-ghate.webp",
+      "imagePath": "public/doctors/manipal-baner/dr-girija-ghate.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-harsha-jain-sahyadri-pune",
+      "name": "Dr. Harsha Jain",
+      "specialty": "Pulmonology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-deccan-gymkhana",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-deccan-gymkhana"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Deccan Gymkhana",
+      "image": "/doctors/sahyadri/dr-harsha-jain-sahyadri-pune.webp",
+      "imagePath": "public/doctors/sahyadri/dr-harsha-jain-sahyadri-pune.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-harshad-prabhakar-patankar",
+      "name": "Dr. Harshad Prabhakar Patankar",
+      "specialty": "Orthopedics",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-nagar-road",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-nagar-road"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Nagar Road",
+      "image": "/doctors/sahyadri/dr-harshad-prabhakar-patankar.webp",
+      "imagePath": "public/doctors/sahyadri/dr-harshad-prabhakar-patankar.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-hemant-k-chaudhary",
+      "name": "Dr. Hemant K Chaudhary",
+      "specialty": "Cardiac Surgery",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-nagar-road",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-nagar-road"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Nagar Road",
+      "image": "/doctors/sahyadri/dr-hemant-k-chaudhary.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-hemant-k-chaudhary.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-hemant-sant",
+      "name": "Dr. Hemant Sant",
+      "specialty": "Neurology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-deccan-gymkhana",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-deccan-gymkhana",
+        "lokmanya-hospital-sb-road"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Deccan Gymkhana",
+      "image": "/doctors/sahyadri/dr-hemant-sant.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-hemant-sant.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-hrushikesh-mehata",
+      "name": "Dr. Hrushikesh Mehata",
+      "specialty": "Spine Surgery",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-hadapsar",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-hadapsar"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Hadapsar",
+      "image": "/doctors/sahyadri/dr-hrushikesh-mehata.webp",
+      "imagePath": "public/doctors/sahyadri/dr-hrushikesh-mehata.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-jagadish-shejul",
+      "name": "Dr. Jagadish Shejul",
+      "specialty": "Radiation Oncology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-deccan-gymkhana",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-deccan-gymkhana"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Deccan Gymkhana",
+      "image": "/doctors/sahyadri/dr-jagadish-shejul.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-jagadish-shejul.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-jagjeet-deshmukh",
+      "name": "Dr. Jagjeet Deshmukh",
+      "specialty": "Cardiology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-hadapsar",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-hadapsar"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Hadapsar",
+      "image": "/doctors/sahyadri/dr-jagjeet-deshmukh.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-jagjeet-deshmukh.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-jaydev-panchawagh",
+      "name": "Dr. Jaydev Panchawagh",
+      "specialty": "Neurosurgery",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-deccan-gymkhana",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-deccan-gymkhana"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Deccan Gymkhana",
+      "image": "/doctors/sahyadri/dr-jaydev-panchawagh.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-jaydev-panchawagh.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-jayjeet-lokhande",
+      "name": "Dr. Jayjeet Lokhande",
+      "specialty": "ENT",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-nagar-road",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-nagar-road"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Nagar Road",
+      "image": "/doctors/sahyadri/dr-jayjeet-lokhande.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-jayjeet-lokhande.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-jignesh-taswala",
+      "name": "Dr. Jignesh Taswala",
+      "specialty": "Ophthalmology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-nagar-road",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-nagar-road"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Nagar Road",
+      "image": "",
+      "imagePath": null,
+      "imageInReleaseTree": false,
+      "imageFieldMissing": true
+    },
+    {
+      "slug": "dr-josna-sabnis",
+      "name": "Dr. Josna Sabnis",
+      "specialty": "Neurosurgery",
+      "city": "Pune",
+      "hospitalSlug": "lokmanya-hospital-sb-road",
+      "hospitalSlugs": [
+        "lokmanya-hospital-sb-road"
+      ],
+      "hospitalName": "Lokmanya Hospital - S B Road, Pune",
+      "image": "/doctors/lokmanya/dr-josna-sabnis.webp",
+      "imagePath": "public/doctors/lokmanya/dr-josna-sabnis.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-joy-ghose",
+      "name": "Dr. Joy Ghose",
+      "specialty": "Surgical Oncology",
+      "city": "Pune",
+      "hospitalSlug": "lokmanya-hospital-sb-road",
+      "hospitalSlugs": [
+        "lokmanya-hospital-sb-road"
+      ],
+      "hospitalName": "Lokmanya Hospital - S B Road, Pune",
+      "image": "/doctors/lokmanya/dr-joy-ghose.webp",
+      "imagePath": "public/doctors/lokmanya/dr-joy-ghose.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-juie-ashish-dhavale",
+      "name": "Dr. Juie Ashish Dhavale",
+      "specialty": "Dentistry",
+      "city": "Pune",
+      "hospitalSlug": "manipal-hospitals-baner",
+      "hospitalSlugs": [
+        "manipal-hospitals-baner"
+      ],
+      "hospitalName": "Manipal Hospitals, Baner",
+      "image": "/doctors/manipal-baner/dr-juie-ashish-dhavale.webp",
+      "imagePath": "public/doctors/manipal-baner/dr-juie-ashish-dhavale.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-kalpesh-saswade",
+      "name": "Dr. Kalpesh Saswade",
+      "specialty": "Urology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-nagar-road",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-nagar-road"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Nagar Road",
+      "image": "/doctors/sahyadri/dr-kalpesh-saswade.webp",
+      "imagePath": "public/doctors/sahyadri/dr-kalpesh-saswade.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-kalyani-vks",
+      "name": "Dr. Kalyani V.K.S.",
+      "specialty": "Ophthalmology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-hadapsar",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-hadapsar"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Hadapsar",
+      "image": "/doctors/sahyadri/dr-kalyani-vks.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-kalyani-vks.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-kannan-subramanian",
+      "name": "Dr. Kannan Subramanian",
+      "specialty": "Hematology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-deccan-gymkhana",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-deccan-gymkhana",
+        "sahyadri-super-speciality-hospital-nagar-road",
+        "manipal-hospitals-baner"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Deccan Gymkhana",
+      "image": "/doctors/sahyadri/dr-kannan-subramanian.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-kannan-subramanian.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-kedar-kulkarni",
+      "name": "Dr. Kedar Kulkarni",
+      "specialty": "Cardiology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-deccan-gymkhana",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-deccan-gymkhana"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Deccan Gymkhana",
+      "image": "/doctors/sahyadri/dr-kedar-kulkarni.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-kedar-kulkarni.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-ketan-pai",
+      "name": "Dr. Ketan Pai",
+      "specialty": "Urology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-deccan-gymkhana",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-deccan-gymkhana",
+        "sahyadri-super-speciality-hospital-nagar-road"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Deccan Gymkhana",
+      "image": "/doctors/sahyadri/dr-ketan-pai.webp",
+      "imagePath": "public/doctors/sahyadri/dr-ketan-pai.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-kiran-shinde",
+      "name": "Dr. Kiran Shinde",
+      "specialty": "Gastroenterology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-hadapsar",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-hadapsar"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Hadapsar",
+      "image": "/doctors/sahyadri/dr-kiran-shinde.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-kiran-shinde.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-kiran-urabinahatti",
+      "name": "Dr. Kiran Urabinahatti",
+      "specialty": "Surgical Gastroenterology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-deccan-gymkhana",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-deccan-gymkhana"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Deccan Gymkhana",
+      "image": "/doctors/sahyadri/dr-kiran-urabinahatti.webp",
+      "imagePath": "public/doctors/sahyadri/dr-kiran-urabinahatti.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-ksheetij-kothari",
+      "name": "Dr. Ksheetij Kothari",
+      "specialty": "Gastroenterology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-hadapsar",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-hadapsar"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Hadapsar",
+      "image": "/doctors/sahyadri/dr-ksheetij-kothari.webp",
+      "imagePath": "public/doctors/sahyadri/dr-ksheetij-kothari.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-kuldeep-dole",
+      "name": "Dr. Kuldeep Dole",
+      "specialty": "Ophthalmology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-deccan-gymkhana",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-deccan-gymkhana"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Deccan Gymkhana",
+      "image": "/doctors/sahyadri/dr-kuldeep-dole.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-kuldeep-dole.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-lakhan-kashyap",
+      "name": "Dr. Lakhan Kashyap",
+      "specialty": "Medical Oncology",
+      "city": "Pune",
+      "hospitalSlug": "manipal-hospitals-baner",
+      "hospitalSlugs": [
+        "manipal-hospitals-baner"
+      ],
+      "hospitalName": "Manipal Hospitals, Baner",
+      "image": "/doctors/manipal-baner/dr-lakhan-kashyap.webp",
+      "imagePath": "public/doctors/manipal-baner/dr-lakhan-kashyap.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-lomesh-bhirud",
+      "name": "Dr. Lomesh Bhirud",
+      "specialty": "Neurology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-nagar-road",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-nagar-road"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Nagar Road",
+      "image": "/doctors/sahyadri/dr-lomesh-bhirud.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-lomesh-bhirud.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-mahesh-rokade",
+      "name": "Dr. Mahesh Rokade",
+      "specialty": "Nephrology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-hadapsar",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-hadapsar"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Hadapsar",
+      "image": "/doctors/sahyadri/dr-mahesh-rokade.webp",
+      "imagePath": "public/doctors/sahyadri/dr-mahesh-rokade.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-mahima-kharbanda",
+      "name": "Dr. Mahima Kharbanda",
+      "specialty": "Medical Oncology",
+      "city": "Pune",
+      "hospitalSlug": "lokmanya-hospital-sb-road",
+      "hospitalSlugs": [
+        "lokmanya-hospital-sb-road"
+      ],
+      "hospitalName": "Lokmanya Hospital - S B Road, Pune",
+      "image": "/doctors/lokmanya/dr-mahima-kharbanda.webp",
+      "imagePath": "public/doctors/lokmanya/dr-mahima-kharbanda.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-mamta-parade",
+      "name": "Dr. Mamta Parade",
+      "specialty": "Gynecology",
+      "city": "Pune",
+      "hospitalSlug": "lokmanya-hospital-chinchwad",
+      "hospitalSlugs": [
+        "lokmanya-hospital-chinchwad"
+      ],
+      "hospitalName": "Lokmanya Hospital - Chinchwad, Pune",
+      "image": "",
+      "imagePath": null,
+      "imageInReleaseTree": false,
+      "imageFieldMissing": true
+    },
+    {
+      "slug": "dr-manan-doshi",
+      "name": "Dr. Manan Doshi",
+      "specialty": "Nephrology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-deccan-gymkhana",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-deccan-gymkhana",
+        "sahyadri-super-speciality-hospital-hadapsar",
+        "sahyadri-super-speciality-hospital-nagar-road"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Deccan Gymkhana",
+      "image": "/doctors/sahyadri/dr-manan-doshi.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-manan-doshi.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-mangesh-mekha",
+      "name": "Dr. Mangesh Mekha",
+      "specialty": "Medical Oncology",
+      "city": "Pune",
+      "hospitalSlug": "manipal-hospitals-baner",
+      "hospitalSlugs": [
+        "manipal-hospitals-baner"
+      ],
+      "hospitalName": "Manipal Hospitals, Baner",
+      "image": "/doctors/manipal-baner/dr-mangesh-mekha.webp",
+      "imagePath": "public/doctors/manipal-baner/dr-mangesh-mekha.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-mangesh-udar",
+      "name": "Dr. Mangesh Udar",
+      "specialty": "Neurology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-deccan-gymkhana",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-deccan-gymkhana",
+        "manipal-hospitals-baner"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Deccan Gymkhana",
+      "image": "/doctors/sahyadri/dr-mangesh-udar.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-mangesh-udar.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-manish-mali",
+      "name": "Dr. Manish Mali",
+      "specialty": "Nephrology",
+      "city": "Pune",
+      "hospitalSlug": "lokmanya-hospital-nigdi",
+      "hospitalSlugs": [
+        "lokmanya-hospital-nigdi",
+        "lokmanya-hospital-sb-road"
+      ],
+      "hospitalName": "Lokmanya Hospital - Nigdi, Pune",
+      "image": "/doctors/lokmanya/dr-manish-mali.webp",
+      "imagePath": "public/doctors/lokmanya/dr-manish-mali.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-manish-pathak",
+      "name": "Dr. Manish Pathak",
+      "specialty": "Surgical Gastroenterology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-deccan-gymkhana",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-deccan-gymkhana"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Deccan Gymkhana",
+      "image": "/doctors/sahyadri/dr-manish-pathak.webp",
+      "imagePath": "public/doctors/sahyadri/dr-manish-pathak.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-manish-sabnis",
+      "name": "Dr. Manish Sabnis",
+      "specialty": "Neurosurgery",
+      "city": "Pune",
+      "hospitalSlug": "lokmanya-hospital-sb-road",
+      "hospitalSlugs": [
+        "lokmanya-hospital-sb-road"
+      ],
+      "hospitalName": "Lokmanya Hospital - S B Road, Pune",
+      "image": "/doctors/lokmanya/dr-manish-sabnis.webp",
+      "imagePath": "public/doctors/lokmanya/dr-manish-sabnis.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-manish-salunkhe",
+      "name": "Dr. Manish Salunkhe",
+      "specialty": "Neurology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-deccan-gymkhana",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-deccan-gymkhana"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Deccan Gymkhana",
+      "image": "/doctors/sahyadri/dr-manish-salunkhe.webp",
+      "imagePath": "public/doctors/sahyadri/dr-manish-salunkhe.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-manoj-bhise",
+      "name": "Dr. Manoj Bhise",
+      "specialty": "Cardiology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-deccan-gymkhana",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-deccan-gymkhana"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Deccan Gymkhana",
+      "image": "/doctors/sahyadri/dr-manoj-bhise.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-manoj-bhise.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-manoj-durairaj",
+      "name": "Dr. Manoj Durairaj",
+      "specialty": "Cardiac Surgery",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-deccan-gymkhana",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-deccan-gymkhana",
+        "sahyadri-super-speciality-hospital-nagar-road"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Deccan Gymkhana",
+      "image": "/doctors/sahyadri/dr-manoj-durairaj.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-manoj-durairaj.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-manoj-kolhe",
+      "name": "Dr. Manoj Kolhe",
+      "specialty": "Gastroenterology",
+      "city": "Pune",
+      "hospitalSlug": "manipal-hospitals-baner",
+      "hospitalSlugs": [
+        "manipal-hospitals-baner"
+      ],
+      "hospitalName": "Manipal Hospitals, Baner",
+      "image": "/doctors/manipal-baner/dr-manoj-kolhe.webp",
+      "imagePath": "public/doctors/manipal-baner/dr-manoj-kolhe.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-manoj-raut",
+      "name": "Dr. Manoj Raut",
+      "specialty": "Surgical Gastroenterology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-deccan-gymkhana",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-deccan-gymkhana"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Deccan Gymkhana",
+      "image": "/doctors/sahyadri/dr-manoj-raut.webp",
+      "imagePath": "public/doctors/sahyadri/dr-manoj-raut.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-meetali-vaidya",
+      "name": "Dr. Meetali Vaidya",
+      "specialty": "Dentistry",
+      "city": "Pune",
+      "hospitalSlug": "lokmanya-hospital-sb-road",
+      "hospitalSlugs": [
+        "lokmanya-hospital-sb-road"
+      ],
+      "hospitalName": "Lokmanya Hospital - S B Road, Pune",
+      "image": "/doctors/lokmanya/dr-meetali-vaidya.webp",
+      "imagePath": "public/doctors/lokmanya/dr-meetali-vaidya.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-milind-gadkari",
+      "name": "Dr. Milind Gadkari",
+      "specialty": "Cardiology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-deccan-gymkhana",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-deccan-gymkhana"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Deccan Gymkhana",
+      "image": "/doctors/sahyadri/dr-milind-gadkari.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-milind-gadkari.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-milind-kulkarni",
+      "name": "Dr. Milind Kulkarni",
+      "specialty": "Pulmonology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-nagar-road",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-nagar-road"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Nagar Road",
+      "image": "/doctors/sahyadri/dr-milind-kulkarni.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-milind-kulkarni.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-mrunal-parab",
+      "name": "Dr. Mrunal Parab",
+      "specialty": "Surgical Oncology",
+      "city": "Pune",
+      "hospitalSlug": "manipal-hospitals-baner",
+      "hospitalSlugs": [
+        "manipal-hospitals-baner"
+      ],
+      "hospitalName": "Manipal Hospitals, Baner",
+      "image": "/doctors/manipal-baner/dr-mrunal-parab.webp",
+      "imagePath": "public/doctors/manipal-baner/dr-mrunal-parab.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-mudit-maheshwari",
+      "name": "Dr. Mudit Maheshwari",
+      "specialty": "Urology",
+      "city": "Pune",
+      "hospitalSlug": "manipal-hospitals-baner",
+      "hospitalSlugs": [
+        "manipal-hospitals-baner"
+      ],
+      "hospitalName": "Manipal Hospitals, Baner",
+      "image": "/doctors/manipal-baner/dr-mudit-maheshwari.webp",
+      "imagePath": "public/doctors/manipal-baner/dr-mudit-maheshwari.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-muzammil-ambekar",
+      "name": "Dr. Muzammil Ambekar",
+      "specialty": "Neurosurgery",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-deccan-gymkhana",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-deccan-gymkhana"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Deccan Gymkhana",
+      "image": "/doctors/sahyadri/dr-muzammil-ambekar.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-muzammil-ambekar.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-nagesh-dhadge",
+      "name": "Dr. Nagesh Dhadge",
+      "specialty": "Pulmonology",
+      "city": "Pune",
+      "hospitalSlug": "manipal-hospitals-baner",
+      "hospitalSlugs": [
+        "manipal-hospitals-baner"
+      ],
+      "hospitalName": "Manipal Hospitals, Baner",
+      "image": "/doctors/manipal-baner/dr-nagesh-dhadge.webp",
+      "imagePath": "public/doctors/manipal-baner/dr-nagesh-dhadge.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-nana-jare",
+      "name": "Dr. Nana Jare",
+      "specialty": "Ophthalmology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-hadapsar",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-hadapsar"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Hadapsar",
+      "image": "/doctors/sahyadri/dr-nana-jare.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-nana-jare.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-nana-kunjir",
+      "name": "Dr. Nana Kunjir",
+      "specialty": "Pulmonology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-hadapsar",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-hadapsar"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Hadapsar",
+      "image": "/doctors/sahyadri/dr-nana-kunjir.webp",
+      "imagePath": "public/doctors/sahyadri/dr-nana-kunjir.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-narendra-vaidya",
+      "name": "Dr. Narendra Vaidya",
+      "specialty": "Orthopedics",
+      "city": "Pune",
+      "hospitalSlug": "lokmanya-hospital-chinchwad",
+      "hospitalSlugs": [
+        "lokmanya-hospital-chinchwad",
+        "lokmanya-hospital-nigdi",
+        "lokmanya-hospital-sb-road"
+      ],
+      "hospitalName": "Lokmanya Hospital - Chinchwad, Pune",
+      "image": "/doctors/lokmanya/dr-narendra-vaidya.webp",
+      "imagePath": "public/doctors/lokmanya/dr-narendra-vaidya.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-nasli-r-icchaporia",
+      "name": "Dr. Nasli R Icchaporia",
+      "specialty": "Neurology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-nagar-road",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-nagar-road"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Nagar Road",
+      "image": "/doctors/sahyadri/dr-nasli-r-icchaporia.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-nasli-r-icchaporia.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-nikhil-jadhav",
+      "name": "Dr. Nikhil Jadhav",
+      "specialty": "Orthopedics",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-nagar-road",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-nagar-road"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Nagar Road",
+      "image": "/doctors/sahyadri/dr-nikhil-jadhav.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-nikhil-jadhav.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-nikhil-jayprakash-jillawar",
+      "name": "Dr. Nikhil Jayprakash Jillawar",
+      "specialty": "Surgical Gastroenterology",
+      "city": "Pune",
+      "hospitalSlug": "manipal-hospitals-baner",
+      "hospitalSlugs": [
+        "manipal-hospitals-baner"
+      ],
+      "hospitalName": "Manipal Hospitals, Baner",
+      "image": "/doctors/manipal-baner/dr-nikhil-jayprakash-jillawar.webp",
+      "imagePath": "public/doctors/manipal-baner/dr-nikhil-jayprakash-jillawar.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-nikhil-likhate",
+      "name": "Dr. Nikhil Likhate",
+      "specialty": "Orthopedics",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-deccan-gymkhana",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-deccan-gymkhana",
+        "lokmanya-hospital-sb-road"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Deccan Gymkhana",
+      "image": "/doctors/sahyadri/dr-nikhil-likhate.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-nikhil-likhate.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-nikhila-sathe",
+      "name": "Dr. Nikhila Sathe",
+      "specialty": "Ophthalmology",
+      "city": "Pune",
+      "hospitalSlug": "manipal-hospitals-baner",
+      "hospitalSlugs": [
+        "manipal-hospitals-baner"
+      ],
+      "hospitalName": "Manipal Hospitals, Baner",
+      "image": "/doctors/manipal-baner/dr-nikhila-sathe.webp",
+      "imagePath": "public/doctors/manipal-baner/dr-nikhila-sathe.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-nilesh-yeole",
+      "name": "Dr. Nilesh Yeole",
+      "specialty": "Orthopedics",
+      "city": "Pune",
+      "hospitalSlug": "lokmanya-hospital-sb-road",
+      "hospitalSlugs": [
+        "lokmanya-hospital-sb-road"
+      ],
+      "hospitalName": "Lokmanya Hospital - S B Road, Pune",
+      "image": "/doctors/lokmanya/dr-nilesh-yeole.webp",
+      "imagePath": "public/doctors/lokmanya/dr-nilesh-yeole.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-nitin-bhave",
+      "name": "Dr. Nitin Bhave",
+      "specialty": "Surgical Oncology",
+      "city": "Pune",
+      "hospitalSlug": "lokmanya-hospital-sb-road",
+      "hospitalSlugs": [
+        "lokmanya-hospital-sb-road"
+      ],
+      "hospitalName": "Lokmanya Hospital - S B Road, Pune",
+      "image": "/doctors/lokmanya/dr-nitin-bhave.webp",
+      "imagePath": "public/doctors/lokmanya/dr-nitin-bhave.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-nitin-pathak",
+      "name": "Dr. Nitin Pathak",
+      "specialty": "Cardiac Surgery",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-deccan-gymkhana",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-deccan-gymkhana"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Deccan Gymkhana",
+      "image": "/doctors/sahyadri/dr-nitin-pathak.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-nitin-pathak.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-pallav-bhatia",
+      "name": "Dr. Pallav Bhatia",
+      "specialty": "Spine Surgery",
+      "city": "Pune",
+      "hospitalSlug": "lokmanya-hospital-nigdi",
+      "hospitalSlugs": [
+        "lokmanya-hospital-nigdi"
+      ],
+      "hospitalName": "Lokmanya Hospital - Nigdi, Pune",
+      "image": "/doctors/lokmanya/dr-pallav-bhatia.webp",
+      "imagePath": "public/doctors/lokmanya/dr-pallav-bhatia.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-parag-gulhane",
+      "name": "Dr. Parag Gulhane",
+      "specialty": "Urology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-hadapsar",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-hadapsar"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Hadapsar",
+      "image": "/doctors/sahyadri/dr-parag-gulhane.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-parag-gulhane.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-paras-r-borse",
+      "name": "Dr. Paras R Borse",
+      "specialty": "Neurology",
+      "city": "Pune",
+      "hospitalSlug": "manipal-hospitals-baner",
+      "hospitalSlugs": [
+        "manipal-hospitals-baner"
+      ],
+      "hospitalName": "Manipal Hospitals, Baner",
+      "image": "/doctors/manipal-baner/dr-paras-r-borse.webp",
+      "imagePath": "public/doctors/manipal-baner/dr-paras-r-borse.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-parmanand-chawan",
+      "name": "Dr. Parmanand Chawan",
+      "specialty": "ENT",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-nagar-road",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-nagar-road"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Nagar Road",
+      "image": "/doctors/sahyadri/dr-parmanand-chawan.png",
+      "imagePath": "public/doctors/sahyadri/dr-parmanand-chawan.png",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-pradeep-divate",
+      "name": "Dr. Pradeep Divate",
+      "specialty": "Neurology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-deccan-gymkhana",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-deccan-gymkhana"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Deccan Gymkhana",
+      "image": "/doctors/sahyadri/dr-pradeep-divate.webp",
+      "imagePath": "public/doctors/sahyadri/dr-pradeep-divate.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-pranav-more",
+      "name": "Dr. Pranav More",
+      "specialty": "Ophthalmology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-nagar-road",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-nagar-road"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Nagar Road",
+      "image": "",
+      "imagePath": null,
+      "imageInReleaseTree": false,
+      "imageFieldMissing": true
+    },
+    {
+      "slug": "dr-prasad-bhate",
+      "name": "Dr. Prasad Bhate",
+      "specialty": "Gastroenterology",
+      "city": "Pune",
+      "hospitalSlug": "manipal-hospitals-baner",
+      "hospitalSlugs": [
+        "manipal-hospitals-baner"
+      ],
+      "hospitalName": "Manipal Hospitals, Baner",
+      "image": "/doctors/manipal-baner/dr-prasad-bhate.webp",
+      "imagePath": "public/doctors/manipal-baner/dr-prasad-bhate.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-prashant-chandrakant-mundhe",
+      "name": "Dr. Prashant Chandrakant Mundhe",
+      "specialty": "Orthopedics",
+      "city": "Pune",
+      "hospitalSlug": "lokmanya-hospital-chinchwad",
+      "hospitalSlugs": [
+        "lokmanya-hospital-chinchwad"
+      ],
+      "hospitalName": "Lokmanya Hospital - Chinchwad, Pune",
+      "image": "",
+      "imagePath": null,
+      "imageInReleaseTree": false,
+      "imageFieldMissing": true
+    },
+    {
+      "slug": "dr-pravin-bhosale",
+      "name": "Dr. Pravin Bhosale",
+      "specialty": "ENT",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-hadapsar",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-hadapsar"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Hadapsar",
+      "image": "/doctors/sahyadri/dr-pravin-bhosale.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-pravin-bhosale.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-priya-palimkar",
+      "name": "Dr. Priya Palimkar",
+      "specialty": "Cardiology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-nagar-road",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-nagar-road"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Nagar Road",
+      "image": "/doctors/sahyadri/dr-priya-palimkar.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-priya-palimkar.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-radhika-chavan",
+      "name": "Dr. Radhika Chavan",
+      "specialty": "Gastroenterology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-deccan-gymkhana",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-deccan-gymkhana"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Deccan Gymkhana",
+      "image": "/doctors/sahyadri/dr-radhika-chavan.png",
+      "imagePath": "public/doctors/sahyadri/dr-radhika-chavan.png",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-rahul-bhausaheb-pathade",
+      "name": "Dr. Rahul Pathade",
+      "specialty": "Medical Oncology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-deccan-gymkhana",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-deccan-gymkhana",
+        "sahyadri-super-speciality-hospital-hadapsar"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Deccan Gymkhana",
+      "image": "/doctors/sahyadri/dr-rahul-bhausaheb-pathade.webp",
+      "imagePath": "public/doctors/sahyadri/dr-rahul-bhausaheb-pathade.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-rahul-chaudhari",
+      "name": "Dr. Rahul Chaudhari",
+      "specialty": "Spine Surgery",
+      "city": "Pune",
+      "hospitalSlug": "manipal-hospitals-baner",
+      "hospitalSlugs": [
+        "manipal-hospitals-baner"
+      ],
+      "hospitalName": "Manipal Hospitals, Baner",
+      "image": "/doctors/manipal-baner/dr-rahul-chaudhari.webp",
+      "imagePath": "public/doctors/manipal-baner/dr-rahul-chaudhari.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-rahul-dalal",
+      "name": "Dr. Rahul Dalal",
+      "specialty": "Cosmetic Surgery",
+      "city": "Pune",
+      "hospitalSlug": "manipal-hospitals-baner",
+      "hospitalSlugs": [
+        "manipal-hospitals-baner"
+      ],
+      "hospitalName": "Manipal Hospitals, Baner",
+      "image": "/doctors/manipal-baner/dr-rahul-dalal.webp",
+      "imagePath": "public/doctors/manipal-baner/dr-rahul-dalal.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-rahul-magar",
+      "name": "Dr. Rahul Magar",
+      "specialty": "ENT",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-deccan-gymkhana",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-deccan-gymkhana",
+        "sahyadri-super-speciality-hospital-hadapsar",
+        "sahyadri-super-speciality-hospital-nagar-road"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Deccan Gymkhana",
+      "image": "/doctors/sahyadri/dr-rahul-magar.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-rahul-magar.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-rahul-prakash-wagh",
+      "name": "Dr. Rahul Prakash Wagh",
+      "specialty": "Surgical Oncology",
+      "city": "Pune",
+      "hospitalSlug": "lokmanya-hospital-sb-road",
+      "hospitalSlugs": [
+        "lokmanya-hospital-sb-road"
+      ],
+      "hospitalName": "Lokmanya Hospital - S B Road, Pune",
+      "image": "",
+      "imagePath": null,
+      "imageInReleaseTree": false,
+      "imageFieldMissing": true
+    },
+    {
+      "slug": "dr-rahul-wagh",
+      "name": "Dr. Rahul Wagh",
+      "specialty": "Surgical Oncology",
+      "city": "Pune",
+      "hospitalSlug": "manipal-hospitals-baner",
+      "hospitalSlugs": [
+        "manipal-hospitals-baner"
+      ],
+      "hospitalName": "Manipal Hospitals, Baner",
+      "image": "/doctors/manipal-baner/dr-rahul-wagh.webp",
+      "imagePath": "public/doctors/manipal-baner/dr-rahul-wagh.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-rajesh-kaushish",
+      "name": "Dr. Rajesh Kaushish",
+      "specialty": "Cardiac Surgery",
+      "city": "Pune",
+      "hospitalSlug": "lokmanya-hospital-sb-road",
+      "hospitalSlugs": [
+        "lokmanya-hospital-sb-road"
+      ],
+      "hospitalName": "Lokmanya Hospital - S B Road, Pune",
+      "image": "/doctors/lokmanya/dr-rajesh-kaushish.webp",
+      "imagePath": "public/doctors/lokmanya/dr-rajesh-kaushish.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-rajiv-sethi",
+      "name": "Dr. Rajiv Sethi",
+      "specialty": "Cardiology",
+      "city": "Pune",
+      "hospitalSlug": "manipal-hospitals-baner",
+      "hospitalSlugs": [
+        "manipal-hospitals-baner"
+      ],
+      "hospitalName": "Manipal Hospitals, Baner",
+      "image": "/doctors/manipal-baner/dr-rajiv-sethi.webp",
+      "imagePath": "public/doctors/manipal-baner/dr-rajiv-sethi.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-rakesh-patil",
+      "name": "Dr. Rakesh Patil",
+      "specialty": "Orthopedics",
+      "city": "Pune",
+      "hospitalSlug": "lokmanya-hospital-chinchwad",
+      "hospitalSlugs": [
+        "lokmanya-hospital-chinchwad",
+        "lokmanya-hospital-nigdi"
+      ],
+      "hospitalName": "Lokmanya Hospital - Chinchwad, Pune",
+      "image": "/doctors/lokmanya/dr-rakesh-patil.webp",
+      "imagePath": "public/doctors/lokmanya/dr-rakesh-patil.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-rakshit-ahuja",
+      "name": "Dr. Rakshit Ahuja",
+      "specialty": "Urology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-hadapsar",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-hadapsar",
+        "lokmanya-hospital-sb-road"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Hadapsar",
+      "image": "/doctors/sahyadri/dr-rakshit-ahuja.webp",
+      "imagePath": "public/doctors/sahyadri/dr-rakshit-ahuja.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-ranjeet-deshmukh",
+      "name": "Dr. Ranjit Deshmukh",
+      "specialty": "Neurosurgery",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-deccan-gymkhana",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-deccan-gymkhana"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Deccan Gymkhana",
+      "image": "/doctors/sahyadri/dr-ranjeet-deshmukh.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-ranjeet-deshmukh.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-rashmi-bhamare",
+      "name": "Dr. Rashmi Bhamare",
+      "specialty": "Gynecology",
+      "city": "Pune",
+      "hospitalSlug": "manipal-hospitals-baner",
+      "hospitalSlugs": [
+        "manipal-hospitals-baner"
+      ],
+      "hospitalName": "Manipal Hospitals, Baner",
+      "image": "/doctors/manipal-baner/dr-rashmi-bhamare.webp",
+      "imagePath": "public/doctors/manipal-baner/dr-rashmi-bhamare.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-reshma-kshirsagar",
+      "name": "Dr. Reshma Kshirsagar",
+      "specialty": "Cardiology",
+      "city": "Pune",
+      "hospitalSlug": "lokmanya-hospital-sb-road",
+      "hospitalSlugs": [
+        "lokmanya-hospital-sb-road"
+      ],
+      "hospitalName": "Lokmanya Hospital - S B Road, Pune",
+      "image": "",
+      "imagePath": null,
+      "imageInReleaseTree": false,
+      "imageFieldMissing": true
+    },
+    {
+      "slug": "dr-ritesh-bhalla",
+      "name": "Dr. Ritesh Bhalla",
+      "specialty": "Neurosurgery",
+      "city": "Pune",
+      "hospitalSlug": "lokmanya-hospital-chinchwad",
+      "hospitalSlugs": [
+        "lokmanya-hospital-chinchwad",
+        "lokmanya-hospital-nigdi",
+        "lokmanya-hospital-sb-road"
+      ],
+      "hospitalName": "Lokmanya Hospital - Chinchwad, Pune",
+      "image": "/doctors/lokmanya/dr-ritesh-bhalla.webp",
+      "imagePath": "public/doctors/lokmanya/dr-ritesh-bhalla.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-rituparna-suresh-shinde",
+      "name": "Dr. Rituparna Suresh Shinde",
+      "specialty": "Cardiology",
+      "city": "Pune",
+      "hospitalSlug": "lokmanya-hospital-sb-road",
+      "hospitalSlugs": [
+        "lokmanya-hospital-sb-road"
+      ],
+      "hospitalName": "Lokmanya Hospital - S B Road, Pune",
+      "image": "/doctors/lokmanya/dr-rituparna-suresh-shinde.webp",
+      "imagePath": "public/doctors/lokmanya/dr-rituparna-suresh-shinde.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-robert-lobo",
+      "name": "Dr. Robert Lobo",
+      "specialty": "ENT",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-hadapsar",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-hadapsar"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Hadapsar",
+      "image": "/doctors/sahyadri/dr-robert-lobo.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-robert-lobo.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-sachin-karkamkar",
+      "name": "Dr. Sachin Karkamkar",
+      "specialty": "Orthopedics",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-hadapsar",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-hadapsar",
+        "sahyadri-super-speciality-hospital-deccan-gymkhana"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Hadapsar",
+      "image": "/doctors/sahyadri/dr-sachin-karkamkar.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-sachin-karkamkar.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-sachin-mahajan",
+      "name": "Dr. Sachin Mahajan",
+      "specialty": "Neurosurgery",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-nagar-road",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-nagar-road",
+        "sahyadri-super-speciality-hospital-deccan-gymkhana"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Nagar Road",
+      "image": "/doctors/sahyadri/dr-sachin-mahajan.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-sachin-mahajan.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-sachin-pathak",
+      "name": "Dr. Sachin Pathak",
+      "specialty": "Spine Surgery",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-deccan-gymkhana",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-deccan-gymkhana"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Deccan Gymkhana",
+      "image": "/doctors/sahyadri/dr-sachin-pathak.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-sachin-pathak.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-sachin-patil",
+      "name": "Dr. Sachin Patil",
+      "specialty": "Nephrology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-hadapsar",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-hadapsar",
+        "sahyadri-super-speciality-hospital-nagar-road"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Hadapsar",
+      "image": "/doctors/sahyadri/dr-sachin-patil.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-sachin-patil.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-sachin-tapasvi",
+      "name": "Dr. Sachin Tapasvi",
+      "specialty": "Orthopedics",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-deccan-gymkhana",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-deccan-gymkhana",
+        "sahyadri-super-speciality-hospital-nagar-road"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Deccan Gymkhana",
+      "image": "/doctors/sahyadri/dr-sachin-tapasvi.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-sachin-tapasvi.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-sadique-pathan",
+      "name": "Dr. Sadique Pathan",
+      "specialty": "Neurology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-hadapsar",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-hadapsar",
+        "sahyadri-super-speciality-hospital-nagar-road"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Hadapsar",
+      "image": "/doctors/sahyadri/dr-sadique-pathan.webp",
+      "imagePath": "public/doctors/sahyadri/dr-sadique-pathan.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-sagar-daiv",
+      "name": "Dr. Sagar Daiv",
+      "specialty": "Cosmetic Surgery",
+      "city": "Pune",
+      "hospitalSlug": "manipal-hospitals-baner",
+      "hospitalSlugs": [
+        "manipal-hospitals-baner"
+      ],
+      "hospitalName": "Manipal Hospitals, Baner",
+      "image": "/doctors/manipal-baner/dr-sagar-daiv.webp",
+      "imagePath": "public/doctors/manipal-baner/dr-sagar-daiv.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-sanjay-chauhan",
+      "name": "Dr. Sanjay Chavan",
+      "specialty": "Orthopedics",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-deccan-gymkhana",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-deccan-gymkhana"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Deccan Gymkhana",
+      "image": "/doctors/sahyadri/dr-sanjay-chauhan.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-sanjay-chauhan.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-sanjay-hunugundmath",
+      "name": "Dr. Sanjay Hunugundmath",
+      "specialty": "Radiation Oncology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-hadapsar",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-hadapsar",
+        "sahyadri-super-speciality-hospital-deccan-gymkhana"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Hadapsar",
+      "image": "/doctors/sahyadri/dr-sanjay-hunugundmath.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-sanjay-hunugundmath.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-sanjay-kisan-pawar",
+      "name": "Dr. Sanjay Kisan Pawar",
+      "specialty": "Neurology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-nagar-road",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-nagar-road"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Nagar Road",
+      "image": "/doctors/sahyadri/dr-sanjay-kisan-pawar.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-sanjay-kisan-pawar.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-santosh-philip",
+      "name": "Dr. Santosh Philip",
+      "specialty": "Orthopedics",
+      "city": "Pune",
+      "hospitalSlug": "lokmanya-hospital-sb-road",
+      "hospitalSlugs": [
+        "lokmanya-hospital-sb-road"
+      ],
+      "hospitalName": "Lokmanya Hospital - S B Road, Pune",
+      "image": "/doctors/lokmanya/dr-santosh-philip.webp",
+      "imagePath": "public/doctors/lokmanya/dr-santosh-philip.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-sarang-gotecha",
+      "name": "Dr. Sarang Gotecha",
+      "specialty": "Neurosurgery",
+      "city": "Pune",
+      "hospitalSlug": "manipal-hospitals-baner",
+      "hospitalSlugs": [
+        "manipal-hospitals-baner"
+      ],
+      "hospitalName": "Manipal Hospitals, Baner",
+      "image": "/doctors/manipal-baner/dr-sarang-gotecha.webp",
+      "imagePath": "public/doctors/manipal-baner/dr-sarang-gotecha.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-sarang-rote",
+      "name": "Dr. Sarang Rote",
+      "specialty": "Neurosurgery",
+      "city": "Pune",
+      "hospitalSlug": "manipal-hospitals-baner",
+      "hospitalSlugs": [
+        "manipal-hospitals-baner"
+      ],
+      "hospitalName": "Manipal Hospitals, Baner",
+      "image": "/doctors/manipal-baner/dr-sarang-rote.webp",
+      "imagePath": "public/doctors/manipal-baner/dr-sarang-rote.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-satish-kale",
+      "name": "Dr. Satish kale",
+      "specialty": "Orthopedics",
+      "city": "Pune",
+      "hospitalSlug": "lokmanya-hospital-sb-road",
+      "hospitalSlugs": [
+        "lokmanya-hospital-sb-road"
+      ],
+      "hospitalName": "Lokmanya Hospital - S B Road, Pune",
+      "image": "/doctors/lokmanya/dr-satish-kale.webp",
+      "imagePath": "public/doctors/lokmanya/dr-satish-kale.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-satish-mane",
+      "name": "Dr. Satish Mane",
+      "specialty": "Orthopedics",
+      "city": "Pune",
+      "hospitalSlug": "manipal-hospitals-baner",
+      "hospitalSlugs": [
+        "manipal-hospitals-baner"
+      ],
+      "hospitalName": "Manipal Hospitals, Baner",
+      "image": "/doctors/manipal-baner/dr-satish-mane.webp",
+      "imagePath": "public/doctors/manipal-baner/dr-satish-mane.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-satish-sawant",
+      "name": "Dr. Satish Sawant",
+      "specialty": "Cardiology",
+      "city": "Pune",
+      "hospitalSlug": "lokmanya-hospital-sb-road",
+      "hospitalSlugs": [
+        "lokmanya-hospital-sb-road"
+      ],
+      "hospitalName": "Lokmanya Hospital - S B Road, Pune",
+      "image": "",
+      "imagePath": null,
+      "imageInReleaseTree": false,
+      "imageFieldMissing": true
+    },
+    {
+      "slug": "dr-saurabh-khiste",
+      "name": "Dr. Saurabh Khiste",
+      "specialty": "Nephrology",
+      "city": "Pune",
+      "hospitalSlug": "manipal-hospitals-baner",
+      "hospitalSlugs": [
+        "manipal-hospitals-baner"
+      ],
+      "hospitalName": "Manipal Hospitals, Baner",
+      "image": "/doctors/manipal-baner/dr-saurabh-khiste.webp",
+      "imagePath": "public/doctors/manipal-baner/dr-saurabh-khiste.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-shailesh-naik",
+      "name": "Dr. Shailesh Naik",
+      "specialty": "Surgical Oncology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-nagar-road",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-nagar-road"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Nagar Road",
+      "image": "/doctors/sahyadri/dr-shailesh-naik.webp",
+      "imagePath": "public/doctors/sahyadri/dr-shailesh-naik.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-shardul-soman",
+      "name": "Dr. Shardul Soman",
+      "specialty": "Spine Surgery",
+      "city": "Pune",
+      "hospitalSlug": "lokmanya-hospital-sb-road",
+      "hospitalSlugs": [
+        "lokmanya-hospital-sb-road"
+      ],
+      "hospitalName": "Lokmanya Hospital - S B Road, Pune",
+      "image": "",
+      "imagePath": null,
+      "imageInReleaseTree": false,
+      "imageFieldMissing": true
+    },
+    {
+      "slug": "dr-shashikant-apte",
+      "name": "Dr. Shashikant Apte",
+      "specialty": "Hematology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-deccan-gymkhana",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-deccan-gymkhana",
+        "sahyadri-super-speciality-hospital-nagar-road",
+        "manipal-hospitals-baner"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Deccan Gymkhana",
+      "image": "/doctors/sahyadri/dr-shashikant-apte.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-shashikant-apte.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-sheetal-mahajani",
+      "name": "Dr. Sheetal Mahajani",
+      "specialty": "Gastroenterology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-deccan-gymkhana",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-deccan-gymkhana",
+        "sahyadri-super-speciality-hospital-nagar-road"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Deccan Gymkhana",
+      "image": "/doctors/sahyadri/dr-sheetal-mahajani.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-sheetal-mahajani.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-shilpy-dolas",
+      "name": "Dr. Shilpy Dolas",
+      "specialty": "Surgical Oncology",
+      "city": "Pune",
+      "hospitalSlug": "manipal-hospitals-baner",
+      "hospitalSlugs": [
+        "manipal-hospitals-baner"
+      ],
+      "hospitalName": "Manipal Hospitals, Baner",
+      "image": "/doctors/manipal-baner/dr-shilpy-dolas.webp",
+      "imagePath": "public/doctors/manipal-baner/dr-shilpy-dolas.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-shivani-baheti",
+      "name": "Dr. Shivani Baheti",
+      "specialty": "Gynecology",
+      "city": "Pune",
+      "hospitalSlug": "lokmanya-hospital-sb-road",
+      "hospitalSlugs": [
+        "lokmanya-hospital-sb-road"
+      ],
+      "hospitalName": "Lokmanya Hospital - S B Road, Pune",
+      "image": "",
+      "imagePath": null,
+      "imageInReleaseTree": false,
+      "imageFieldMissing": true
+    },
+    {
+      "slug": "dr-shivprakash-mehta",
+      "name": "Dr. Shivprakash Mehta",
+      "specialty": "ENT",
+      "city": "Pune",
+      "hospitalSlug": "lokmanya-hospital-sb-road",
+      "hospitalSlugs": [
+        "lokmanya-hospital-sb-road"
+      ],
+      "hospitalName": "Lokmanya Hospital - S B Road, Pune",
+      "image": "",
+      "imagePath": null,
+      "imageInReleaseTree": false,
+      "imageFieldMissing": true
+    },
+    {
+      "slug": "dr-shona-nag",
+      "name": "Dr. Shona Nag",
+      "specialty": "Medical Oncology",
+      "city": "Pune",
+      "hospitalSlug": "lokmanya-hospital-chinchwad",
+      "hospitalSlugs": [
+        "lokmanya-hospital-chinchwad",
+        "lokmanya-hospital-nigdi",
+        "lokmanya-hospital-sb-road"
+      ],
+      "hospitalName": "Lokmanya Hospital - Chinchwad, Pune",
+      "image": "/doctors/lokmanya/dr-shona-nag.webp",
+      "imagePath": "public/doctors/lokmanya/dr-shona-nag.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-shrikant-mhaskar",
+      "name": "Dr. Shrikant Mhaskar",
+      "specialty": "Urology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-deccan-gymkhana",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-deccan-gymkhana",
+        "sahyadri-super-speciality-hospital-nagar-road"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Deccan Gymkhana",
+      "image": "/doctors/sahyadri/dr-shrikant-mhaskar.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-shrikant-mhaskar.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-shriniwas-kulkarni",
+      "name": "Dr. Shriniwas Kulkarni",
+      "specialty": "Medical Oncology",
+      "city": "Pune",
+      "hospitalSlug": "lokmanya-hospital-sb-road",
+      "hospitalSlugs": [
+        "lokmanya-hospital-sb-road"
+      ],
+      "hospitalName": "Lokmanya Hospital - S B Road, Pune",
+      "image": "/doctors/lokmanya/dr-shriniwas-kulkarni.webp",
+      "imagePath": "public/doctors/lokmanya/dr-shriniwas-kulkarni.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-shrirang-ranade",
+      "name": "Dr. Shrirang Ranade",
+      "specialty": "Cardiac Surgery",
+      "city": "Pune",
+      "hospitalSlug": "manipal-hospitals-baner",
+      "hospitalSlugs": [
+        "manipal-hospitals-baner"
+      ],
+      "hospitalName": "Manipal Hospitals, Baner",
+      "image": "/doctors/manipal-baner/dr-shrirang-ranade.webp",
+      "imagePath": "public/doctors/manipal-baner/dr-shrirang-ranade.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-shruti-satish-vadke",
+      "name": "Dr. Shruti Satish Vadke",
+      "specialty": "Neurology",
+      "city": "Pune",
+      "hospitalSlug": "manipal-hospitals-baner",
+      "hospitalSlugs": [
+        "manipal-hospitals-baner"
+      ],
+      "hospitalName": "Manipal Hospitals, Baner",
+      "image": "/doctors/manipal-baner/dr-shruti-satish-vadke.webp",
+      "imagePath": "public/doctors/manipal-baner/dr-shruti-satish-vadke.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-sinukumar-bhaskaran",
+      "name": "Dr. Sinukumar Bhaskaran",
+      "specialty": "Orthopedics",
+      "city": "Pune",
+      "hospitalSlug": "manipal-hospitals-baner",
+      "hospitalSlugs": [
+        "manipal-hospitals-baner"
+      ],
+      "hospitalName": "Manipal Hospitals, Baner",
+      "image": "/doctors/manipal-baner/dr-sinukumar-bhaskaran.webp",
+      "imagePath": "public/doctors/manipal-baner/dr-sinukumar-bhaskaran.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-siraj-basade",
+      "name": "Dr. Siraj Basade",
+      "specialty": "Neurosurgery",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-hadapsar",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-hadapsar"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Hadapsar",
+      "image": "/doctors/sahyadri/dr-siraj-basade.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-siraj-basade.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-srikanth-madikattu",
+      "name": "Dr. Srikanth Madikattu",
+      "specialty": "Orthopedics",
+      "city": "Pune",
+      "hospitalSlug": "manipal-hospitals-baner",
+      "hospitalSlugs": [
+        "manipal-hospitals-baner"
+      ],
+      "hospitalName": "Manipal Hospitals, Baner",
+      "image": "/doctors/manipal-baner/dr-srikanth-madikattu.webp",
+      "imagePath": "public/doctors/manipal-baner/dr-srikanth-madikattu.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-suhas-mondhe",
+      "name": "Dr. Suhas Mondhe",
+      "specialty": "Nephrology",
+      "city": "Pune",
+      "hospitalSlug": "manipal-hospitals-baner",
+      "hospitalSlugs": [
+        "manipal-hospitals-baner"
+      ],
+      "hospitalName": "Manipal Hospitals, Baner",
+      "image": "/doctors/manipal-baner/dr-suhas-mondhe.webp",
+      "imagePath": "public/doctors/manipal-baner/dr-suhas-mondhe.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-suhas-wagle",
+      "name": "Dr. Suhas Wagle",
+      "specialty": "Gastroenterology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-deccan-gymkhana",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-deccan-gymkhana"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Deccan Gymkhana",
+      "image": "/doctors/sahyadri/dr-suhas-wagle.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-suhas-wagle.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-sujata-sai",
+      "name": "Dr. Sujata Sai",
+      "specialty": "Surgical Oncology",
+      "city": "Pune",
+      "hospitalSlug": "lokmanya-hospital-sb-road",
+      "hospitalSlugs": [
+        "lokmanya-hospital-sb-road"
+      ],
+      "hospitalName": "Lokmanya Hospital - S B Road, Pune",
+      "image": "/doctors/lokmanya/dr-sujata-sai.webp",
+      "imagePath": "public/doctors/lokmanya/dr-sujata-sai.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-sumit-bhatti",
+      "name": "Dr. Sumit Bhatti",
+      "specialty": "ENT",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-nagar-road",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-nagar-road"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Nagar Road",
+      "image": "/doctors/sahyadri/dr-sumit-bhatti.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-sumit-bhatti.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-sunil-chillashetty",
+      "name": "Dr. sunil chillashetty",
+      "specialty": "Medical Oncology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-nagar-road",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-nagar-road"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Nagar Road",
+      "image": "/doctors/sahyadri/dr-sunil-chillashetty.webp",
+      "imagePath": "public/doctors/sahyadri/dr-sunil-chillashetty.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-sunil-sathe",
+      "name": "Dr. Sunil Sathe",
+      "specialty": "Cardiology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-deccan-gymkhana",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-deccan-gymkhana"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Deccan Gymkhana",
+      "image": "/doctors/sahyadri/dr-sunil-sathe.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-sunil-sathe.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-suraj-bhujbal",
+      "name": "Dr. Suraj Bhujbal",
+      "specialty": "Orthopedics",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-nagar-road",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-nagar-road"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Nagar Road",
+      "image": "/doctors/sahyadri/dr-suraj-bhujbal.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-suraj-bhujbal.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-surajkumar-lathiya",
+      "name": "Dr. Surajkumar Lathiya",
+      "specialty": "Neurosurgery",
+      "city": "Pune",
+      "hospitalSlug": "manipal-hospitals-baner",
+      "hospitalSlugs": [
+        "manipal-hospitals-baner"
+      ],
+      "hospitalName": "Manipal Hospitals, Baner",
+      "image": "/doctors/manipal-baner/dr-surajkumar-lathiya.webp",
+      "imagePath": "public/doctors/manipal-baner/dr-surajkumar-lathiya.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-surendra-patil",
+      "name": "Dr. Surendra Patil",
+      "specialty": "Orthopedics",
+      "city": "Pune",
+      "hospitalSlug": "manipal-hospitals-baner",
+      "hospitalSlugs": [
+        "manipal-hospitals-baner"
+      ],
+      "hospitalName": "Manipal Hospitals, Baner",
+      "image": "/doctors/manipal-baner/dr-surendra-patil.webp",
+      "imagePath": "public/doctors/manipal-baner/dr-surendra-patil.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-suresh-patil",
+      "name": "Dr. Suresh Patil",
+      "specialty": "Orthopedics",
+      "city": "Pune",
+      "hospitalSlug": "manipal-hospitals-baner",
+      "hospitalSlugs": [
+        "manipal-hospitals-baner"
+      ],
+      "hospitalName": "Manipal Hospitals, Baner",
+      "image": "/doctors/manipal-baner/dr-suresh-patil.webp",
+      "imagePath": "public/doctors/manipal-baner/dr-suresh-patil.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-sushrut-badve",
+      "name": "Dr. Sushrut Badve",
+      "specialty": "Orthopedics",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-deccan-gymkhana",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-deccan-gymkhana",
+        "sahyadri-super-speciality-hospital-nagar-road"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Deccan Gymkhana",
+      "image": "/doctors/sahyadri/dr-sushrut-badve.png",
+      "imagePath": "public/doctors/sahyadri/dr-sushrut-badve.png",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-suyog-doshi",
+      "name": "Dr. Suyog Doshi",
+      "specialty": "Neurology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-deccan-gymkhana",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-deccan-gymkhana"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Deccan Gymkhana",
+      "image": "/doctors/sahyadri/dr-suyog-doshi.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-suyog-doshi.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-swaminathan-ravi",
+      "name": "Dr. Swaminathan Ravi",
+      "specialty": "Cosmetic Surgery",
+      "city": "Pune",
+      "hospitalSlug": "manipal-hospitals-baner",
+      "hospitalSlugs": [
+        "manipal-hospitals-baner"
+      ],
+      "hospitalName": "Manipal Hospitals, Baner",
+      "image": "/doctors/manipal-baner/dr-swaminathan-ravi.webp",
+      "imagePath": "public/doctors/manipal-baner/dr-swaminathan-ravi.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-swanand-gholap",
+      "name": "Dr. Swanand Gholap",
+      "specialty": "ENT",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-deccan-gymkhana",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-deccan-gymkhana"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Deccan Gymkhana",
+      "image": "/doctors/sahyadri/dr-swanand-gholap.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-swanand-gholap.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-swatee-gaggare",
+      "name": "Dr. Swatee Gaggare",
+      "specialty": "Gynecology",
+      "city": "Pune",
+      "hospitalSlug": "manipal-hospitals-baner",
+      "hospitalSlugs": [
+        "manipal-hospitals-baner"
+      ],
+      "hospitalName": "Manipal Hospitals, Baner",
+      "image": "/doctors/manipal-baner/dr-swatee-gaggare.webp",
+      "imagePath": "public/doctors/manipal-baner/dr-swatee-gaggare.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-tanmay-kulkarni",
+      "name": "Dr. Tanmay Kulkarni",
+      "specialty": "Cardiology",
+      "city": "Pune",
+      "hospitalSlug": "manipal-hospitals-baner",
+      "hospitalSlugs": [
+        "manipal-hospitals-baner"
+      ],
+      "hospitalName": "Manipal Hospitals, Baner",
+      "image": "/doctors/manipal-baner/dr-tanmay-kulkarni.webp",
+      "imagePath": "public/doctors/manipal-baner/dr-tanmay-kulkarni.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-tarun-jeloka",
+      "name": "Dr. Tarun Jeloka",
+      "specialty": "Nephrology",
+      "city": "Pune",
+      "hospitalSlug": "manipal-hospitals-baner",
+      "hospitalSlugs": [
+        "manipal-hospitals-baner"
+      ],
+      "hospitalName": "Manipal Hospitals, Baner",
+      "image": "/doctors/manipal-baner/dr-tarun-jeloka.webp",
+      "imagePath": "public/doctors/manipal-baner/dr-tarun-jeloka.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-tushar-deore",
+      "name": "Dr. Tushar Deore",
+      "specialty": "Orthopedics",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-deccan-gymkhana",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-deccan-gymkhana",
+        "manipal-hospitals-baner"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Deccan Gymkhana",
+      "image": "/doctors/sahyadri/dr-tushar-deore.webp",
+      "imagePath": "public/doctors/sahyadri/dr-tushar-deore.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-tushar-patil-sahyadri-pune",
+      "name": "Dr. Tushar Patil",
+      "specialty": "Medical Oncology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-deccan-gymkhana",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-deccan-gymkhana",
+        "sahyadri-super-speciality-hospital-hadapsar",
+        "sahyadri-super-speciality-hospital-nagar-road"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Deccan Gymkhana",
+      "image": "/doctors/sahyadri/dr-tushar-patil-sahyadri-pune.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-tushar-patil-sahyadri-pune.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-uday-pote",
+      "name": "Dr. Uday Pote",
+      "specialty": "Spine Surgery",
+      "city": "Pune",
+      "hospitalSlug": "manipal-hospitals-baner",
+      "hospitalSlugs": [
+        "manipal-hospitals-baner"
+      ],
+      "hospitalName": "Manipal Hospitals, Baner",
+      "image": "/doctors/manipal-baner/dr-uday-pote.webp",
+      "imagePath": "public/doctors/manipal-baner/dr-uday-pote.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-ujwala-patil",
+      "name": "Dr. Ujwala Patil",
+      "specialty": "Gynecology",
+      "city": "Pune",
+      "hospitalSlug": "manipal-hospitals-baner",
+      "hospitalSlugs": [
+        "manipal-hospitals-baner"
+      ],
+      "hospitalName": "Manipal Hospitals, Baner",
+      "image": "/doctors/manipal-baner/dr-ujwala-patil.webp",
+      "imagePath": "public/doctors/manipal-baner/dr-ujwala-patil.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-varsha-dharmadhikari",
+      "name": "Dr. Varsha Dharmadhikari",
+      "specialty": "Ophthalmology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-nagar-road",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-nagar-road"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Nagar Road",
+      "image": "/doctors/sahyadri/dr-varsha-dharmadhikari.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-varsha-dharmadhikari.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-vijay-parbatani",
+      "name": "Dr. Vijay Parbatani",
+      "specialty": "Ophthalmology",
+      "city": "Pune",
+      "hospitalSlug": "manipal-hospitals-baner",
+      "hospitalSlugs": [
+        "manipal-hospitals-baner"
+      ],
+      "hospitalName": "Manipal Hospitals, Baner",
+      "image": "/doctors/manipal-baner/dr-vijay-parbatani.webp",
+      "imagePath": "public/doctors/manipal-baner/dr-vijay-parbatani.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-vikram-uttam-patil",
+      "name": "Dr. Vikram Uttam Patil",
+      "specialty": "Gastroenterology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-nagar-road",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-nagar-road"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Nagar Road",
+      "image": "/doctors/sahyadri/dr-vikram-uttam-patil.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-vikram-uttam-patil.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-vilas-shingare",
+      "name": "Dr. Vilas shingare",
+      "specialty": "Neurology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-nagar-road",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-nagar-road"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Nagar Road",
+      "image": "/doctors/sahyadri/dr-vilas-shingare.webp",
+      "imagePath": "public/doctors/sahyadri/dr-vilas-shingare.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-vinay-kumar-gautam",
+      "name": "Dr. Vinay Kumar Gautam",
+      "specialty": "Orthopedics",
+      "city": "Pune",
+      "hospitalSlug": "manipal-hospitals-baner",
+      "hospitalSlugs": [
+        "manipal-hospitals-baner"
+      ],
+      "hospitalName": "Manipal Hospitals, Baner",
+      "image": "/doctors/manipal-baner/dr-vinay-kumar-gautam.webp",
+      "imagePath": "public/doctors/manipal-baner/dr-vinay-kumar-gautam.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-vinayak-ghanate",
+      "name": "Dr. Vinayak Ghanate",
+      "specialty": "Orthopedics",
+      "city": "Pune",
+      "hospitalSlug": "manipal-hospitals-baner",
+      "hospitalSlugs": [
+        "manipal-hospitals-baner"
+      ],
+      "hospitalName": "Manipal Hospitals, Baner",
+      "image": "/doctors/manipal-baner/dr-vinayak-ghanate.webp",
+      "imagePath": "public/doctors/manipal-baner/dr-vinayak-ghanate.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-vini-talwar",
+      "name": "Dr. Vini Talwar",
+      "specialty": "Surgical Oncology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-deccan-gymkhana",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-deccan-gymkhana",
+        "sahyadri-super-speciality-hospital-hadapsar"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Deccan Gymkhana",
+      "image": "/doctors/sahyadri/dr-vini-talwar.webp",
+      "imagePath": "public/doctors/sahyadri/dr-vini-talwar.webp",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-vinod-gore",
+      "name": "Dr. Vinod Gore",
+      "specialty": "Surgical Oncology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-deccan-gymkhana",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-deccan-gymkhana",
+        "sahyadri-super-speciality-hospital-hadapsar"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Deccan Gymkhana",
+      "image": "/doctors/sahyadri/dr-vinod-gore.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-vinod-gore.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-vishal-murkute",
+      "name": "Dr. Vishal Murkute",
+      "specialty": "Orthopedics",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-nagar-road",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-nagar-road"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Nagar Road",
+      "image": "/doctors/sahyadri/dr-vishal-murkute.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-vishal-murkute.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-vishal-rokade",
+      "name": "Dr. Vishal Rokade",
+      "specialty": "Neurosurgery",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-hadapsar",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-hadapsar"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Hadapsar",
+      "image": "/doctors/sahyadri/dr-vishal-rokade.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-vishal-rokade.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-vishvesh-agarwal",
+      "name": "Dr. Vishvesh Agarwal",
+      "specialty": "Ophthalmology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-hadapsar",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-hadapsar",
+        "sahyadri-super-speciality-hospital-deccan-gymkhana",
+        "sahyadri-super-speciality-hospital-nagar-road"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Hadapsar",
+      "image": "/doctors/sahyadri/dr-vishvesh-agarwal.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-vishvesh-agarwal.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    },
+    {
+      "slug": "dr-yash-surendrakumar-mankoskar",
+      "name": "Dr. Yash Surendrakumar Mankoskar",
+      "specialty": "Gastroenterology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-deccan-gymkhana",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-deccan-gymkhana"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Deccan Gymkhana",
+      "image": "",
+      "imagePath": null,
+      "imageInReleaseTree": false,
+      "imageFieldMissing": true
+    },
+    {
+      "slug": "dr-yogesh-kaje",
+      "name": "Dr. Yogesh Kaje",
+      "specialty": "Urology",
+      "city": "Pune",
+      "hospitalSlug": "sahyadri-super-speciality-hospital-hadapsar",
+      "hospitalSlugs": [
+        "sahyadri-super-speciality-hospital-hadapsar"
+      ],
+      "hospitalName": "Sahyadri Super Speciality Hospital, Hadapsar",
+      "image": "/doctors/sahyadri/dr-yogesh-kaje.jpg",
+      "imagePath": "public/doctors/sahyadri/dr-yogesh-kaje.jpg",
+      "imageInReleaseTree": true,
+      "imageFieldMissing": false
+    }
+  ],
+  "doctors_without_image_field": [
+    "dr-amit-bhatt",
+    "dr-amit-pande",
+    "dr-borde-mandar-deepak",
+    "dr-chandrakant-upadhyay",
+    "dr-chetan-padghan",
+    "dr-gajanan-chaudhari",
+    "dr-jignesh-taswala",
+    "dr-mamta-parade",
+    "dr-pranav-more",
+    "dr-prashant-chandrakant-mundhe",
+    "dr-rahul-prakash-wagh",
+    "dr-reshma-kshirsagar",
+    "dr-satish-sawant",
+    "dr-shardul-soman",
+    "dr-shivani-baheti",
+    "dr-shivprakash-mehta",
+    "dr-yash-surendrakumar-mankoskar"
+  ],
+  "comparison": {
+    "baseline_main": "a6b27b2a3b827d62be9efd3fd3cc3d59f350efbb",
+    "release_ref": "971406370173f080150735703a1d092b5648b75d",
+    "ginger": {
+      "main_doctors": 2400,
+      "main_hospitals": 42,
+      "main_pune_doctors": 0,
+      "main_pune_hospitals": 0,
+      "release_doctors": 2602,
+      "release_hospitals": 49,
+      "release_pune_doctors": 202,
+      "release_pune_hospitals": 7
+    },
+    "ar_catalog_cms": {
+      "main_doctorOverrides": 2400,
+      "main_hospitalOverrides": 42,
+      "release_doctorOverrides": 2602,
+      "release_hospitalOverrides": 49,
+      "r2_doctorOverrides": 2602,
+      "r2_hospitalOverrides": 49,
+      "pune_doctors_in_main_ar": 0,
+      "pune_doctors_in_release_ar": 202,
+      "pune_doctors_in_r2_ar": 202,
+      "pune_hospitals_in_main_ar": 0,
+      "pune_hospitals_in_release_ar": 7,
+      "pune_hospitals_in_r2_ar": 7,
+      "r2_only_doctors_vs_main": [
+        "dr-aashish-arbat",
+        "dr-abhay-kulkarni",
+        "dr-abhijeet-palshikar",
+        "dr-abhijeet-wahegaonkar",
+        "dr-abhijit-agashe",
+        "dr-abhijit-balkrishna-jagdale-",
+        "dr-abhijit-giram",
+        "dr-abhijit-joshi",
+        "dr-advait-kothurkar",
+        "dr-ahilya-aghav",
+        "dr-ajita-kendre",
+        "dr-akshay-kashid",
+        "dr-ambarish-mathesul",
+        "dr-amit-bhatt",
+        "dr-amit-dhakoji",
+        "dr-amit-pande",
+        "dr-amit-parasnis",
+        "dr-ammbalal-gurram",
+        "dr-amol-tapadia",
+        "dr-anagha-behere",
+        "dr-anand-dharaskar",
+        "dr-anand-jadhav",
+        "dr-aniket-payagude",
+        "dr-anil-godbole",
+        "dr-aniruddha-bhosale",
+        "dr-annapoorna-kalia",
+        "dr-anup-bansode",
+        "dr-anup-bende",
+        "dr-apurv-deshpande",
+        "dr-aradhana-chauhan",
+        "dr-ashish-bhave",
+        "dr-asma-sadique-pathan",
+        "dr-atul-d-sajgure",
+        "dr-balaji-nalwad",
+        "dr-bhavana-mangal",
+        "dr-bhushan-ganvir",
+        "dr-bhushan-s-bhalgat",
+        "dr-bipin-vibhute",
+        "dr-borde-mandar-deepak",
+        "dr-chandrakant-lahane",
+        "dr-chandrakant-upadhyay",
+        "dr-charuchandra-joshi",
+        "dr-charudutt-apte",
+        "dr-charusheela-sabane",
+        "dr-chetan-padghan",
+        "dr-chetankumar-oswal",
+        "dr-chinmay-kumbhar",
+        "dr-deepa-divekar",
+        "dr-dinesh-zirpe",
+        "dr-gajanan-chaudhari",
+        "dr-gaurav-chamania",
+        "dr-gauri-barve",
+        "dr-girija-ghate",
+        "dr-harsha-jain-sahyadri-pune",
+        "dr-harshad-prabhakar-patankar",
+        "dr-hemant-k-chaudhary",
+        "dr-hemant-sant",
+        "dr-hrushikesh-mehata",
+        "dr-jagadish-shejul",
+        "dr-jagjeet-deshmukh",
+        "dr-jaydev-panchawagh",
+        "dr-jayjeet-lokhande",
+        "dr-jignesh-taswala",
+        "dr-josna-sabnis",
+        "dr-joy-ghose",
+        "dr-juie-ashish-dhavale",
+        "dr-kalpesh-saswade",
+        "dr-kalyani-vks",
+        "dr-kannan-subramanian",
+        "dr-kedar-kulkarni",
+        "dr-ketan-pai",
+        "dr-kiran-shinde",
+        "dr-kiran-urabinahatti",
+        "dr-ksheetij-kothari",
+        "dr-kuldeep-dole",
+        "dr-lakhan-kashyap",
+        "dr-lomesh-bhirud",
+        "dr-mahesh-rokade",
+        "dr-mahima-kharbanda",
+        "dr-mamta-parade",
+        "dr-manan-doshi",
+        "dr-mangesh-mekha",
+        "dr-mangesh-udar",
+        "dr-manish-mali",
+        "dr-manish-pathak",
+        "dr-manish-sabnis",
+        "dr-manish-salunkhe",
+        "dr-manoj-bhise",
+        "dr-manoj-durairaj",
+        "dr-manoj-kolhe",
+        "dr-manoj-raut",
+        "dr-meetali-vaidya",
+        "dr-milind-gadkari",
+        "dr-milind-kulkarni",
+        "dr-mrunal-parab",
+        "dr-mudit-maheshwari",
+        "dr-muzammil-ambekar",
+        "dr-nagesh-dhadge",
+        "dr-nana-jare",
+        "dr-nana-kunjir",
+        "dr-narendra-vaidya",
+        "dr-nasli-r-icchaporia",
+        "dr-nikhil-jadhav",
+        "dr-nikhil-jayprakash-jillawar",
+        "dr-nikhil-likhate",
+        "dr-nikhila-sathe",
+        "dr-nilesh-yeole",
+        "dr-nitin-bhave",
+        "dr-nitin-pathak",
+        "dr-pallav-bhatia",
+        "dr-parag-gulhane",
+        "dr-paras-r-borse",
+        "dr-parmanand-chawan",
+        "dr-pradeep-divate",
+        "dr-pranav-more",
+        "dr-prasad-bhate",
+        "dr-prashant-chandrakant-mundhe",
+        "dr-pravin-bhosale",
+        "dr-priya-palimkar",
+        "dr-radhika-chavan",
+        "dr-rahul-bhausaheb-pathade",
+        "dr-rahul-chaudhari",
+        "dr-rahul-dalal",
+        "dr-rahul-magar",
+        "dr-rahul-prakash-wagh",
+        "dr-rahul-wagh",
+        "dr-rajesh-kaushish",
+        "dr-rajiv-sethi",
+        "dr-rakesh-patil",
+        "dr-rakshit-ahuja",
+        "dr-ranjeet-deshmukh",
+        "dr-rashmi-bhamare",
+        "dr-reshma-kshirsagar",
+        "dr-ritesh-bhalla",
+        "dr-rituparna-suresh-shinde",
+        "dr-robert-lobo",
+        "dr-sachin-karkamkar",
+        "dr-sachin-mahajan",
+        "dr-sachin-pathak",
+        "dr-sachin-patil",
+        "dr-sachin-tapasvi",
+        "dr-sadique-pathan",
+        "dr-sagar-daiv",
+        "dr-sanjay-chauhan",
+        "dr-sanjay-hunugundmath",
+        "dr-sanjay-kisan-pawar",
+        "dr-santosh-philip",
+        "dr-sarang-gotecha",
+        "dr-sarang-rote",
+        "dr-satish-kale",
+        "dr-satish-mane",
+        "dr-satish-sawant",
+        "dr-saurabh-khiste",
+        "dr-shailesh-naik",
+        "dr-shardul-soman",
+        "dr-shashikant-apte",
+        "dr-sheetal-mahajani",
+        "dr-shilpy-dolas",
+        "dr-shivani-baheti",
+        "dr-shivprakash-mehta",
+        "dr-shona-nag",
+        "dr-shrikant-mhaskar",
+        "dr-shriniwas-kulkarni",
+        "dr-shrirang-ranade",
+        "dr-shruti-satish-vadke",
+        "dr-sinukumar-bhaskaran",
+        "dr-siraj-basade",
+        "dr-srikanth-madikattu",
+        "dr-suhas-mondhe",
+        "dr-suhas-wagle",
+        "dr-sujata-sai",
+        "dr-sumit-bhatti",
+        "dr-sunil-chillashetty",
+        "dr-sunil-sathe",
+        "dr-suraj-bhujbal",
+        "dr-surajkumar-lathiya",
+        "dr-surendra-patil",
+        "dr-suresh-patil",
+        "dr-sushrut-badve",
+        "dr-suyog-doshi",
+        "dr-swaminathan-ravi",
+        "dr-swanand-gholap",
+        "dr-swatee-gaggare",
+        "dr-tanmay-kulkarni",
+        "dr-tarun-jeloka",
+        "dr-tushar-deore",
+        "dr-tushar-patil-sahyadri-pune",
+        "dr-uday-pote",
+        "dr-ujwala-patil",
+        "dr-varsha-dharmadhikari",
+        "dr-vijay-parbatani",
+        "dr-vikram-uttam-patil",
+        "dr-vilas-shingare",
+        "dr-vinay-kumar-gautam",
+        "dr-vinayak-ghanate",
+        "dr-vini-talwar",
+        "dr-vinod-gore",
+        "dr-vishal-murkute",
+        "dr-vishal-rokade",
+        "dr-vishvesh-agarwal",
+        "dr-yash-surendrakumar-mankoskar",
+        "dr-yogesh-kaje"
+      ],
+      "r2_only_hospitals_vs_main": [
+        "lokmanya-hospital-chinchwad",
+        "lokmanya-hospital-nigdi",
+        "lokmanya-hospital-sb-road",
+        "manipal-hospitals-baner",
+        "sahyadri-super-speciality-hospital-deccan-gymkhana",
+        "sahyadri-super-speciality-hospital-hadapsar",
+        "sahyadri-super-speciality-hospital-nagar-road"
+      ],
+      "value_diffs_shared_doctors": 16
+    },
+    "name_maps": {
+      "src/data/hospital-names-ar.json": {
+        "main": 42,
+        "release": 49,
+        "release_only": [
+          "lokmanya-hospital-chinchwad",
+          "lokmanya-hospital-nigdi",
+          "lokmanya-hospital-sb-road",
+          "manipal-hospitals-baner",
+          "sahyadri-super-speciality-hospital-deccan-gymkhana",
+          "sahyadri-super-speciality-hospital-hadapsar",
+          "sahyadri-super-speciality-hospital-nagar-road"
+        ],
+        "main_only": []
+      },
+      "src/data/medical-oncologist-names-ar.json": {
+        "main": 86,
+        "release": 96,
+        "release_only": [
+          "dr-amit-bhatt",
+          "dr-asma-sadique-pathan",
+          "dr-lakhan-kashyap",
+          "dr-mahima-kharbanda",
+          "dr-mangesh-mekha",
+          "dr-rahul-bhausaheb-pathade",
+          "dr-shona-nag",
+          "dr-shriniwas-kulkarni",
+          "dr-sunil-chillashetty",
+          "dr-tushar-patil-sahyadri-pune"
+        ],
+        "main_only": []
+      },
+      "src/data/surgical-oncologist-names-ar.json": {
+        "main": 130,
+        "release": 142,
+        "release_only": [
+          "dr-amit-parasnis",
+          "dr-bhushan-s-bhalgat",
+          "dr-joy-ghose",
+          "dr-mrunal-parab",
+          "dr-nitin-bhave",
+          "dr-rahul-prakash-wagh",
+          "dr-rahul-wagh",
+          "dr-shailesh-naik",
+          "dr-shilpy-dolas",
+          "dr-sujata-sai",
+          "dr-vini-talwar",
+          "dr-vinod-gore"
+        ],
+        "main_only": []
+      }
+    },
+    "ar_articles": {
+      "main": 73,
+      "release": 73,
+      "identical_paths": true
+    },
+    "main_only_preserves": {
+      "ivf_treatment": {
+        "slug": "ivf-treatment-in-india",
+        "en_status": "published",
+        "ar_status": "draft",
+        "image": "/uploads/treatments/ivf-treatment-in-india.webp",
+        "in_main_ginger_or_curated": true
+      },
+      "bloom_ivf_bio": {
+        "slug": "bloom-ivf",
+        "bio_len": 657,
+        "has_four_nav_links": true
+      },
+      "curated_11": {
+        "slugs": [
+          "breast-cancer-treatment-in-india",
+          "prostate-cancer-treatment-in-india",
+          "colon-cancer-treatment-in-india",
+          "pancreatic-cancer-treatment-in-india",
+          "whipple-surgery-in-india",
+          "hipec-surgery-in-india",
+          "coronary-angioplasty-in-india",
+          "cabg-surgery-in-india",
+          "heart-valve-replacement-in-india",
+          "intraperitoneal-chemotherapy-in-india",
+          "chemotherapy-in-india"
+        ],
+        "count": 11
+      },
+      "blog": {
+        "main_article_count": 112,
+        "published": 112
+      },
+      "arabic_specialty_hub_parity": {
+        "main": true,
+        "release": true
+      },
+      "whatsapp_enquiry": {
+        "main": true,
+        "release": false,
+        "path": "src/lib/whatsapp-enquiry.ts",
+        "note": "Present on main; not present on release/stage4-rsc-prod tree — another reason not to bulk-merge release."
+      },
+      "production_safeguards": {
+        "version_stamp": "{\"groups\":{\"en\":\"07c4130\",\"ar\":\"07c4130\"},\"updatedAt\":\"07c4130\"}",
+        "note": "No R2 write or deploy in R1–R4 Git PRs; R6 requires separate approval; never upload main AR catalog until Git ⊇ R2 Pune keys"
+      }
+    },
+    "image_summary": {
+      "doctors_with_image_field": 185,
+      "doctors_without_image_field": [
+        "dr-amit-bhatt",
+        "dr-amit-pande",
+        "dr-borde-mandar-deepak",
+        "dr-chandrakant-upadhyay",
+        "dr-chetan-padghan",
+        "dr-gajanan-chaudhari",
+        "dr-jignesh-taswala",
+        "dr-mamta-parade",
+        "dr-pranav-more",
+        "dr-prashant-chandrakant-mundhe",
+        "dr-rahul-prakash-wagh",
+        "dr-reshma-kshirsagar",
+        "dr-satish-sawant",
+        "dr-shardul-soman",
+        "dr-shivani-baheti",
+        "dr-shivprakash-mehta",
+        "dr-yash-surendrakumar-mankoskar"
+      ],
+      "doctors_image_in_release_tree": 185
+    }
+  }
+}

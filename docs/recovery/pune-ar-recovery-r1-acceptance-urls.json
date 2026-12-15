@@ -1,0 +1,1141 @@
+{
+  "doctors": [
+    {
+      "slug": "dr-aashish-arbat",
+      "en": "/doctors/dr-aashish-arbat",
+      "ar": "/ar/doctors/dr-aashish-arbat"
+    },
+    {
+      "slug": "dr-abhay-kulkarni",
+      "en": "/doctors/dr-abhay-kulkarni",
+      "ar": "/ar/doctors/dr-abhay-kulkarni"
+    },
+    {
+      "slug": "dr-abhijeet-palshikar",
+      "en": "/doctors/dr-abhijeet-palshikar",
+      "ar": "/ar/doctors/dr-abhijeet-palshikar"
+    },
+    {
+      "slug": "dr-abhijeet-wahegaonkar",
+      "en": "/doctors/dr-abhijeet-wahegaonkar",
+      "ar": "/ar/doctors/dr-abhijeet-wahegaonkar"
+    },
+    {
+      "slug": "dr-abhijit-agashe",
+      "en": "/doctors/dr-abhijit-agashe",
+      "ar": "/ar/doctors/dr-abhijit-agashe"
+    },
+    {
+      "slug": "dr-abhijit-balkrishna-jagdale-",
+      "en": "/doctors/dr-abhijit-balkrishna-jagdale-",
+      "ar": "/ar/doctors/dr-abhijit-balkrishna-jagdale-"
+    },
+    {
+      "slug": "dr-abhijit-giram",
+      "en": "/doctors/dr-abhijit-giram",
+      "ar": "/ar/doctors/dr-abhijit-giram"
+    },
+    {
+      "slug": "dr-abhijit-joshi",
+      "en": "/doctors/dr-abhijit-joshi",
+      "ar": "/ar/doctors/dr-abhijit-joshi"
+    },
+    {
+      "slug": "dr-advait-kothurkar",
+      "en": "/doctors/dr-advait-kothurkar",
+      "ar": "/ar/doctors/dr-advait-kothurkar"
+    },
+    {
+      "slug": "dr-ahilya-aghav",
+      "en": "/doctors/dr-ahilya-aghav",
+      "ar": "/ar/doctors/dr-ahilya-aghav"
+    },
+    {
+      "slug": "dr-ajita-kendre",
+      "en": "/doctors/dr-ajita-kendre",
+      "ar": "/ar/doctors/dr-ajita-kendre"
+    },
+    {
+      "slug": "dr-akshay-kashid",
+      "en": "/doctors/dr-akshay-kashid",
+      "ar": "/ar/doctors/dr-akshay-kashid"
+    },
+    {
+      "slug": "dr-ambarish-mathesul",
+      "en": "/doctors/dr-ambarish-mathesul",
+      "ar": "/ar/doctors/dr-ambarish-mathesul"
+    },
+    {
+      "slug": "dr-amit-bhatt",
+      "en": "/doctors/dr-amit-bhatt",
+      "ar": "/ar/doctors/dr-amit-bhatt"
+    },
+    {
+      "slug": "dr-amit-dhakoji",
+      "en": "/doctors/dr-amit-dhakoji",
+      "ar": "/ar/doctors/dr-amit-dhakoji"
+    },
+    {
+      "slug": "dr-amit-pande",
+      "en": "/doctors/dr-amit-pande",
+      "ar": "/ar/doctors/dr-amit-pande"
+    },
+    {
+      "slug": "dr-amit-parasnis",
+      "en": "/doctors/dr-amit-parasnis",
+      "ar": "/ar/doctors/dr-amit-parasnis"
+    },
+    {
+      "slug": "dr-ammbalal-gurram",
+      "en": "/doctors/dr-ammbalal-gurram",
+      "ar": "/ar/doctors/dr-ammbalal-gurram"
+    },
+    {
+      "slug": "dr-amol-tapadia",
+      "en": "/doctors/dr-amol-tapadia",
+      "ar": "/ar/doctors/dr-amol-tapadia"
+    },
+    {
+      "slug": "dr-anagha-behere",
+      "en": "/doctors/dr-anagha-behere",
+      "ar": "/ar/doctors/dr-anagha-behere"
+    },
+    {
+      "slug": "dr-anand-dharaskar",
+      "en": "/doctors/dr-anand-dharaskar",
+      "ar": "/ar/doctors/dr-anand-dharaskar"
+    },
+    {
+      "slug": "dr-anand-jadhav",
+      "en": "/doctors/dr-anand-jadhav",
+      "ar": "/ar/doctors/dr-anand-jadhav"
+    },
+    {
+      "slug": "dr-aniket-payagude",
+      "en": "/doctors/dr-aniket-payagude",
+      "ar": "/ar/doctors/dr-aniket-payagude"
+    },
+    {
+      "slug": "dr-anil-godbole",
+      "en": "/doctors/dr-anil-godbole",
+      "ar": "/ar/doctors/dr-anil-godbole"
+    },
+    {
+      "slug": "dr-aniruddha-bhosale",
+      "en": "/doctors/dr-aniruddha-bhosale",
+      "ar": "/ar/doctors/dr-aniruddha-bhosale"
+    },
+    {
+      "slug": "dr-annapoorna-kalia",
+      "en": "/doctors/dr-annapoorna-kalia",
+      "ar": "/ar/doctors/dr-annapoorna-kalia"
+    },
+    {
+      "slug": "dr-anup-bansode",
+      "en": "/doctors/dr-anup-bansode",
+      "ar": "/ar/doctors/dr-anup-bansode"
+    },
+    {
+      "slug": "dr-anup-bende",
+      "en": "/doctors/dr-anup-bende",
+      "ar": "/ar/doctors/dr-anup-bende"
+    },
+    {
+      "slug": "dr-apurv-deshpande",
+      "en": "/doctors/dr-apurv-deshpande",
+      "ar": "/ar/doctors/dr-apurv-deshpande"
+    },
+    {
+      "slug": "dr-aradhana-chauhan",
+      "en": "/doctors/dr-aradhana-chauhan",
+      "ar": "/ar/doctors/dr-aradhana-chauhan"
+    },
+    {
+      "slug": "dr-ashish-bhave",
+      "en": "/doctors/dr-ashish-bhave",
+      "ar": "/ar/doctors/dr-ashish-bhave"
+    },
+    {
+      "slug": "dr-asma-sadique-pathan",
+      "en": "/doctors/dr-asma-sadique-pathan",
+      "ar": "/ar/doctors/dr-asma-sadique-pathan"
+    },
+    {
+      "slug": "dr-atul-d-sajgure",
+      "en": "/doctors/dr-atul-d-sajgure",
+      "ar": "/ar/doctors/dr-atul-d-sajgure"
+    },
+    {
+      "slug": "dr-balaji-nalwad",
+      "en": "/doctors/dr-balaji-nalwad",
+      "ar": "/ar/doctors/dr-balaji-nalwad"
+    },
+    {
+      "slug": "dr-bhavana-mangal",
+      "en": "/doctors/dr-bhavana-mangal",
+      "ar": "/ar/doctors/dr-bhavana-mangal"
+    },
+    {
+      "slug": "dr-bhushan-ganvir",
+      "en": "/doctors/dr-bhushan-ganvir",
+      "ar": "/ar/doctors/dr-bhushan-ganvir"
+    },
+    {
+      "slug": "dr-bhushan-s-bhalgat",
+      "en": "/doctors/dr-bhushan-s-bhalgat",
+      "ar": "/ar/doctors/dr-bhushan-s-bhalgat"
+    },
+    {
+      "slug": "dr-bipin-vibhute",
+      "en": "/doctors/dr-bipin-vibhute",
+      "ar": "/ar/doctors/dr-bipin-vibhute"
+    },
+    {
+      "slug": "dr-borde-mandar-deepak",
+      "en": "/doctors/dr-borde-mandar-deepak",
+      "ar": "/ar/doctors/dr-borde-mandar-deepak"
+    },
+    {
+      "slug": "dr-chandrakant-lahane",
+      "en": "/doctors/dr-chandrakant-lahane",
+      "ar": "/ar/doctors/dr-chandrakant-lahane"
+    },
+    {
+      "slug": "dr-chandrakant-upadhyay",
+      "en": "/doctors/dr-chandrakant-upadhyay",
+      "ar": "/ar/doctors/dr-chandrakant-upadhyay"
+    },
+    {
+      "slug": "dr-charuchandra-joshi",
+      "en": "/doctors/dr-charuchandra-joshi",
+      "ar": "/ar/doctors/dr-charuchandra-joshi"
+    },
+    {
+      "slug": "dr-charudutt-apte",
+      "en": "/doctors/dr-charudutt-apte",
+      "ar": "/ar/doctors/dr-charudutt-apte"
+    },
+    {
+      "slug": "dr-charusheela-sabane",
+      "en": "/doctors/dr-charusheela-sabane",
+      "ar": "/ar/doctors/dr-charusheela-sabane"
+    },
+    {
+      "slug": "dr-chetan-padghan",
+      "en": "/doctors/dr-chetan-padghan",
+      "ar": "/ar/doctors/dr-chetan-padghan"
+    },
+    {
+      "slug": "dr-chetankumar-oswal",
+      "en": "/doctors/dr-chetankumar-oswal",
+      "ar": "/ar/doctors/dr-chetankumar-oswal"
+    },
+    {
+      "slug": "dr-chinmay-kumbhar",
+      "en": "/doctors/dr-chinmay-kumbhar",
+      "ar": "/ar/doctors/dr-chinmay-kumbhar"
+    },
+    {
+      "slug": "dr-deepa-divekar",
+      "en": "/doctors/dr-deepa-divekar",
+      "ar": "/ar/doctors/dr-deepa-divekar"
+    },
+    {
+      "slug": "dr-dinesh-zirpe",
+      "en": "/doctors/dr-dinesh-zirpe",
+      "ar": "/ar/doctors/dr-dinesh-zirpe"
+    },
+    {
+      "slug": "dr-gajanan-chaudhari",
+      "en": "/doctors/dr-gajanan-chaudhari",
+      "ar": "/ar/doctors/dr-gajanan-chaudhari"
+    },
+    {
+      "slug": "dr-gaurav-chamania",
+      "en": "/doctors/dr-gaurav-chamania",
+      "ar": "/ar/doctors/dr-gaurav-chamania"
+    },
+    {
+      "slug": "dr-gauri-barve",
+      "en": "/doctors/dr-gauri-barve",
+      "ar": "/ar/doctors/dr-gauri-barve"
+    },
+    {
+      "slug": "dr-girija-ghate",
+      "en": "/doctors/dr-girija-ghate",
+      "ar": "/ar/doctors/dr-girija-ghate"
+    },
+    {
+      "slug": "dr-harsha-jain-sahyadri-pune",
+      "en": "/doctors/dr-harsha-jain-sahyadri-pune",
+      "ar": "/ar/doctors/dr-harsha-jain-sahyadri-pune"
+    },
+    {
+      "slug": "dr-harshad-prabhakar-patankar",
+      "en": "/doctors/dr-harshad-prabhakar-patankar",
+      "ar": "/ar/doctors/dr-harshad-prabhakar-patankar"
+    },
+    {
+      "slug": "dr-hemant-k-chaudhary",
+      "en": "/doctors/dr-hemant-k-chaudhary",
+      "ar": "/ar/doctors/dr-hemant-k-chaudhary"
+    },
+    {
+      "slug": "dr-hemant-sant",
+      "en": "/doctors/dr-hemant-sant",
+      "ar": "/ar/doctors/dr-hemant-sant"
+    },
+    {
+      "slug": "dr-hrushikesh-mehata",
+      "en": "/doctors/dr-hrushikesh-mehata",
+      "ar": "/ar/doctors/dr-hrushikesh-mehata"
+    },
+    {
+      "slug": "dr-jagadish-shejul",
+      "en": "/doctors/dr-jagadish-shejul",
+      "ar": "/ar/doctors/dr-jagadish-shejul"
+    },
+    {
+      "slug": "dr-jagjeet-deshmukh",
+      "en": "/doctors/dr-jagjeet-deshmukh",
+      "ar": "/ar/doctors/dr-jagjeet-deshmukh"
+    },
+    {
+      "slug": "dr-jaydev-panchawagh",
+      "en": "/doctors/dr-jaydev-panchawagh",
+      "ar": "/ar/doctors/dr-jaydev-panchawagh"
+    },
+    {
+      "slug": "dr-jayjeet-lokhande",
+      "en": "/doctors/dr-jayjeet-lokhande",
+      "ar": "/ar/doctors/dr-jayjeet-lokhande"
+    },
+    {
+      "slug": "dr-jignesh-taswala",
+      "en": "/doctors/dr-jignesh-taswala",
+      "ar": "/ar/doctors/dr-jignesh-taswala"
+    },
+    {
+      "slug": "dr-josna-sabnis",
+      "en": "/doctors/dr-josna-sabnis",
+      "ar": "/ar/doctors/dr-josna-sabnis"
+    },
+    {
+      "slug": "dr-joy-ghose",
+      "en": "/doctors/dr-joy-ghose",
+      "ar": "/ar/doctors/dr-joy-ghose"
+    },
+    {
+      "slug": "dr-juie-ashish-dhavale",
+      "en": "/doctors/dr-juie-ashish-dhavale",
+      "ar": "/ar/doctors/dr-juie-ashish-dhavale"
+    },
+    {
+      "slug": "dr-kalpesh-saswade",
+      "en": "/doctors/dr-kalpesh-saswade",
+      "ar": "/ar/doctors/dr-kalpesh-saswade"
+    },
+    {
+      "slug": "dr-kalyani-vks",
+      "en": "/doctors/dr-kalyani-vks",
+      "ar": "/ar/doctors/dr-kalyani-vks"
+    },
+    {
+      "slug": "dr-kannan-subramanian",
+      "en": "/doctors/dr-kannan-subramanian",
+      "ar": "/ar/doctors/dr-kannan-subramanian"
+    },
+    {
+      "slug": "dr-kedar-kulkarni",
+      "en": "/doctors/dr-kedar-kulkarni",
+      "ar": "/ar/doctors/dr-kedar-kulkarni"
+    },
+    {
+      "slug": "dr-ketan-pai",
+      "en": "/doctors/dr-ketan-pai",
+      "ar": "/ar/doctors/dr-ketan-pai"
+    },
+    {
+      "slug": "dr-kiran-shinde",
+      "en": "/doctors/dr-kiran-shinde",
+      "ar": "/ar/doctors/dr-kiran-shinde"
+    },
+    {
+      "slug": "dr-kiran-urabinahatti",
+      "en": "/doctors/dr-kiran-urabinahatti",
+      "ar": "/ar/doctors/dr-kiran-urabinahatti"
+    },
+    {
+      "slug": "dr-ksheetij-kothari",
+      "en": "/doctors/dr-ksheetij-kothari",
+      "ar": "/ar/doctors/dr-ksheetij-kothari"
+    },
+    {
+      "slug": "dr-kuldeep-dole",
+      "en": "/doctors/dr-kuldeep-dole",
+      "ar": "/ar/doctors/dr-kuldeep-dole"
+    },
+    {
+      "slug": "dr-lakhan-kashyap",
+      "en": "/doctors/dr-lakhan-kashyap",
+      "ar": "/ar/doctors/dr-lakhan-kashyap"
+    },
+    {
+      "slug": "dr-lomesh-bhirud",
+      "en": "/doctors/dr-lomesh-bhirud",
+      "ar": "/ar/doctors/dr-lomesh-bhirud"
+    },
+    {
+      "slug": "dr-mahesh-rokade",
+      "en": "/doctors/dr-mahesh-rokade",
+      "ar": "/ar/doctors/dr-mahesh-rokade"
+    },
+    {
+      "slug": "dr-mahima-kharbanda",
+      "en": "/doctors/dr-mahima-kharbanda",
+      "ar": "/ar/doctors/dr-mahima-kharbanda"
+    },
+    {
+      "slug": "dr-mamta-parade",
+      "en": "/doctors/dr-mamta-parade",
+      "ar": "/ar/doctors/dr-mamta-parade"
+    },
+    {
+      "slug": "dr-manan-doshi",
+      "en": "/doctors/dr-manan-doshi",
+      "ar": "/ar/doctors/dr-manan-doshi"
+    },
+    {
+      "slug": "dr-mangesh-mekha",
+      "en": "/doctors/dr-mangesh-mekha",
+      "ar": "/ar/doctors/dr-mangesh-mekha"
+    },
+    {
+      "slug": "dr-mangesh-udar",
+      "en": "/doctors/dr-mangesh-udar",
+      "ar": "/ar/doctors/dr-mangesh-udar"
+    },
+    {
+      "slug": "dr-manish-mali",
+      "en": "/doctors/dr-manish-mali",
+      "ar": "/ar/doctors/dr-manish-mali"
+    },
+    {
+      "slug": "dr-manish-pathak",
+      "en": "/doctors/dr-manish-pathak",
+      "ar": "/ar/doctors/dr-manish-pathak"
+    },
+    {
+      "slug": "dr-manish-sabnis",
+      "en": "/doctors/dr-manish-sabnis",
+      "ar": "/ar/doctors/dr-manish-sabnis"
+    },
+    {
+      "slug": "dr-manish-salunkhe",
+      "en": "/doctors/dr-manish-salunkhe",
+      "ar": "/ar/doctors/dr-manish-salunkhe"
+    },
+    {
+      "slug": "dr-manoj-bhise",
+      "en": "/doctors/dr-manoj-bhise",
+      "ar": "/ar/doctors/dr-manoj-bhise"
+    },
+    {
+      "slug": "dr-manoj-durairaj",
+      "en": "/doctors/dr-manoj-durairaj",
+      "ar": "/ar/doctors/dr-manoj-durairaj"
+    },
+    {
+      "slug": "dr-manoj-kolhe",
+      "en": "/doctors/dr-manoj-kolhe",
+      "ar": "/ar/doctors/dr-manoj-kolhe"
+    },
+    {
+      "slug": "dr-manoj-raut",
+      "en": "/doctors/dr-manoj-raut",
+      "ar": "/ar/doctors/dr-manoj-raut"
+    },
+    {
+      "slug": "dr-meetali-vaidya",
+      "en": "/doctors/dr-meetali-vaidya",
+      "ar": "/ar/doctors/dr-meetali-vaidya"
+    },
+    {
+      "slug": "dr-milind-gadkari",
+      "en": "/doctors/dr-milind-gadkari",
+      "ar": "/ar/doctors/dr-milind-gadkari"
+    },
+    {
+      "slug": "dr-milind-kulkarni",
+      "en": "/doctors/dr-milind-kulkarni",
+      "ar": "/ar/doctors/dr-milind-kulkarni"
+    },
+    {
+      "slug": "dr-mrunal-parab",
+      "en": "/doctors/dr-mrunal-parab",
+      "ar": "/ar/doctors/dr-mrunal-parab"
+    },
+    {
+      "slug": "dr-mudit-maheshwari",
+      "en": "/doctors/dr-mudit-maheshwari",
+      "ar": "/ar/doctors/dr-mudit-maheshwari"
+    },
+    {
+      "slug": "dr-muzammil-ambekar",
+      "en": "/doctors/dr-muzammil-ambekar",
+      "ar": "/ar/doctors/dr-muzammil-ambekar"
+    },
+    {
+      "slug": "dr-nagesh-dhadge",
+      "en": "/doctors/dr-nagesh-dhadge",
+      "ar": "/ar/doctors/dr-nagesh-dhadge"
+    },
+    {
+      "slug": "dr-nana-jare",
+      "en": "/doctors/dr-nana-jare",
+      "ar": "/ar/doctors/dr-nana-jare"
+    },
+    {
+      "slug": "dr-nana-kunjir",
+      "en": "/doctors/dr-nana-kunjir",
+      "ar": "/ar/doctors/dr-nana-kunjir"
+    },
+    {
+      "slug": "dr-narendra-vaidya",
+      "en": "/doctors/dr-narendra-vaidya",
+      "ar": "/ar/doctors/dr-narendra-vaidya"
+    },
+    {
+      "slug": "dr-nasli-r-icchaporia",
+      "en": "/doctors/dr-nasli-r-icchaporia",
+      "ar": "/ar/doctors/dr-nasli-r-icchaporia"
+    },
+    {
+      "slug": "dr-nikhil-jadhav",
+      "en": "/doctors/dr-nikhil-jadhav",
+      "ar": "/ar/doctors/dr-nikhil-jadhav"
+    },
+    {
+      "slug": "dr-nikhil-jayprakash-jillawar",
+      "en": "/doctors/dr-nikhil-jayprakash-jillawar",
+      "ar": "/ar/doctors/dr-nikhil-jayprakash-jillawar"
+    },
+    {
+      "slug": "dr-nikhil-likhate",
+      "en": "/doctors/dr-nikhil-likhate",
+      "ar": "/ar/doctors/dr-nikhil-likhate"
+    },
+    {
+      "slug": "dr-nikhila-sathe",
+      "en": "/doctors/dr-nikhila-sathe",
+      "ar": "/ar/doctors/dr-nikhila-sathe"
+    },
+    {
+      "slug": "dr-nilesh-yeole",
+      "en": "/doctors/dr-nilesh-yeole",
+      "ar": "/ar/doctors/dr-nilesh-yeole"
+    },
+    {
+      "slug": "dr-nitin-bhave",
+      "en": "/doctors/dr-nitin-bhave",
+      "ar": "/ar/doctors/dr-nitin-bhave"
+    },
+    {
+      "slug": "dr-nitin-pathak",
+      "en": "/doctors/dr-nitin-pathak",
+      "ar": "/ar/doctors/dr-nitin-pathak"
+    },
+    {
+      "slug": "dr-pallav-bhatia",
+      "en": "/doctors/dr-pallav-bhatia",
+      "ar": "/ar/doctors/dr-pallav-bhatia"
+    },
+    {
+      "slug": "dr-parag-gulhane",
+      "en": "/doctors/dr-parag-gulhane",
+      "ar": "/ar/doctors/dr-parag-gulhane"
+    },
+    {
+      "slug": "dr-paras-r-borse",
+      "en": "/doctors/dr-paras-r-borse",
+      "ar": "/ar/doctors/dr-paras-r-borse"
+    },
+    {
+      "slug": "dr-parmanand-chawan",
+      "en": "/doctors/dr-parmanand-chawan",
+      "ar": "/ar/doctors/dr-parmanand-chawan"
+    },
+    {
+      "slug": "dr-pradeep-divate",
+      "en": "/doctors/dr-pradeep-divate",
+      "ar": "/ar/doctors/dr-pradeep-divate"
+    },
+    {
+      "slug": "dr-pranav-more",
+      "en": "/doctors/dr-pranav-more",
+      "ar": "/ar/doctors/dr-pranav-more"
+    },
+    {
+      "slug": "dr-prasad-bhate",
+      "en": "/doctors/dr-prasad-bhate",
+      "ar": "/ar/doctors/dr-prasad-bhate"
+    },
+    {
+      "slug": "dr-prashant-chandrakant-mundhe",
+      "en": "/doctors/dr-prashant-chandrakant-mundhe",
+      "ar": "/ar/doctors/dr-prashant-chandrakant-mundhe"
+    },
+    {
+      "slug": "dr-pravin-bhosale",
+      "en": "/doctors/dr-pravin-bhosale",
+      "ar": "/ar/doctors/dr-pravin-bhosale"
+    },
+    {
+      "slug": "dr-priya-palimkar",
+      "en": "/doctors/dr-priya-palimkar",
+      "ar": "/ar/doctors/dr-priya-palimkar"
+    },
+    {
+      "slug": "dr-radhika-chavan",
+      "en": "/doctors/dr-radhika-chavan",
+      "ar": "/ar/doctors/dr-radhika-chavan"
+    },
+    {
+      "slug": "dr-rahul-bhausaheb-pathade",
+      "en": "/doctors/dr-rahul-bhausaheb-pathade",
+      "ar": "/ar/doctors/dr-rahul-bhausaheb-pathade"
+    },
+    {
+      "slug": "dr-rahul-chaudhari",
+      "en": "/doctors/dr-rahul-chaudhari",
+      "ar": "/ar/doctors/dr-rahul-chaudhari"
+    },
+    {
+      "slug": "dr-rahul-dalal",
+      "en": "/doctors/dr-rahul-dalal",
+      "ar": "/ar/doctors/dr-rahul-dalal"
+    },
+    {
+      "slug": "dr-rahul-magar",
+      "en": "/doctors/dr-rahul-magar",
+      "ar": "/ar/doctors/dr-rahul-magar"
+    },
+    {
+      "slug": "dr-rahul-prakash-wagh",
+      "en": "/doctors/dr-rahul-prakash-wagh",
+      "ar": "/ar/doctors/dr-rahul-prakash-wagh"
+    },
+    {
+      "slug": "dr-rahul-wagh",
+      "en": "/doctors/dr-rahul-wagh",
+      "ar": "/ar/doctors/dr-rahul-wagh"
+    },
+    {
+      "slug": "dr-rajesh-kaushish",
+      "en": "/doctors/dr-rajesh-kaushish",
+      "ar": "/ar/doctors/dr-rajesh-kaushish"
+    },
+    {
+      "slug": "dr-rajiv-sethi",
+      "en": "/doctors/dr-rajiv-sethi",
+      "ar": "/ar/doctors/dr-rajiv-sethi"
+    },
+    {
+      "slug": "dr-rakesh-patil",
+      "en": "/doctors/dr-rakesh-patil",
+      "ar": "/ar/doctors/dr-rakesh-patil"
+    },
+    {
+      "slug": "dr-rakshit-ahuja",
+      "en": "/doctors/dr-rakshit-ahuja",
+      "ar": "/ar/doctors/dr-rakshit-ahuja"
+    },
+    {
+      "slug": "dr-ranjeet-deshmukh",
+      "en": "/doctors/dr-ranjeet-deshmukh",
+      "ar": "/ar/doctors/dr-ranjeet-deshmukh"
+    },
+    {
+      "slug": "dr-rashmi-bhamare",
+      "en": "/doctors/dr-rashmi-bhamare",
+      "ar": "/ar/doctors/dr-rashmi-bhamare"
+    },
+    {
+      "slug": "dr-reshma-kshirsagar",
+      "en": "/doctors/dr-reshma-kshirsagar",
+      "ar": "/ar/doctors/dr-reshma-kshirsagar"
+    },
+    {
+      "slug": "dr-ritesh-bhalla",
+      "en": "/doctors/dr-ritesh-bhalla",
+      "ar": "/ar/doctors/dr-ritesh-bhalla"
+    },
+    {
+      "slug": "dr-rituparna-suresh-shinde",
+      "en": "/doctors/dr-rituparna-suresh-shinde",
+      "ar": "/ar/doctors/dr-rituparna-suresh-shinde"
+    },
+    {
+      "slug": "dr-robert-lobo",
+      "en": "/doctors/dr-robert-lobo",
+      "ar": "/ar/doctors/dr-robert-lobo"
+    },
+    {
+      "slug": "dr-sachin-karkamkar",
+      "en": "/doctors/dr-sachin-karkamkar",
+      "ar": "/ar/doctors/dr-sachin-karkamkar"
+    },
+    {
+      "slug": "dr-sachin-mahajan",
+      "en": "/doctors/dr-sachin-mahajan",
+      "ar": "/ar/doctors/dr-sachin-mahajan"
+    },
+    {
+      "slug": "dr-sachin-pathak",
+      "en": "/doctors/dr-sachin-pathak",
+      "ar": "/ar/doctors/dr-sachin-pathak"
+    },
+    {
+      "slug": "dr-sachin-patil",
+      "en": "/doctors/dr-sachin-patil",
+      "ar": "/ar/doctors/dr-sachin-patil"
+    },
+    {
+      "slug": "dr-sachin-tapasvi",
+      "en": "/doctors/dr-sachin-tapasvi",
+      "ar": "/ar/doctors/dr-sachin-tapasvi"
+    },
+    {
+      "slug": "dr-sadique-pathan",
+      "en": "/doctors/dr-sadique-pathan",
+      "ar": "/ar/doctors/dr-sadique-pathan"
+    },
+    {
+      "slug": "dr-sagar-daiv",
+      "en": "/doctors/dr-sagar-daiv",
+      "ar": "/ar/doctors/dr-sagar-daiv"
+    },
+    {
+      "slug": "dr-sanjay-chauhan",
+      "en": "/doctors/dr-sanjay-chauhan",
+      "ar": "/ar/doctors/dr-sanjay-chauhan"
+    },
+    {
+      "slug": "dr-sanjay-hunugundmath",
+      "en": "/doctors/dr-sanjay-hunugundmath",
+      "ar": "/ar/doctors/dr-sanjay-hunugundmath"
+    },
+    {
+      "slug": "dr-sanjay-kisan-pawar",
+      "en": "/doctors/dr-sanjay-kisan-pawar",
+      "ar": "/ar/doctors/dr-sanjay-kisan-pawar"
+    },
+    {
+      "slug": "dr-santosh-philip",
+      "en": "/doctors/dr-santosh-philip",
+      "ar": "/ar/doctors/dr-santosh-philip"
+    },
+    {
+      "slug": "dr-sarang-gotecha",
+      "en": "/doctors/dr-sarang-gotecha",
+      "ar": "/ar/doctors/dr-sarang-gotecha"
+    },
+    {
+      "slug": "dr-sarang-rote",
+      "en": "/doctors/dr-sarang-rote",
+      "ar": "/ar/doctors/dr-sarang-rote"
+    },
+    {
+      "slug": "dr-satish-kale",
+      "en": "/doctors/dr-satish-kale",
+      "ar": "/ar/doctors/dr-satish-kale"
+    },
+    {
+      "slug": "dr-satish-mane",
+      "en": "/doctors/dr-satish-mane",
+      "ar": "/ar/doctors/dr-satish-mane"
+    },
+    {
+      "slug": "dr-satish-sawant",
+      "en": "/doctors/dr-satish-sawant",
+      "ar": "/ar/doctors/dr-satish-sawant"
+    },
+    {
+      "slug": "dr-saurabh-khiste",
+      "en": "/doctors/dr-saurabh-khiste",
+      "ar": "/ar/doctors/dr-saurabh-khiste"
+    },
+    {
+      "slug": "dr-shailesh-naik",
+      "en": "/doctors/dr-shailesh-naik",
+      "ar": "/ar/doctors/dr-shailesh-naik"
+    },
+    {
+      "slug": "dr-shardul-soman",
+      "en": "/doctors/dr-shardul-soman",
+      "ar": "/ar/doctors/dr-shardul-soman"
+    },
+    {
+      "slug": "dr-shashikant-apte",
+      "en": "/doctors/dr-shashikant-apte",
+      "ar": "/ar/doctors/dr-shashikant-apte"
+    },
+    {
+      "slug": "dr-sheetal-mahajani",
+      "en": "/doctors/dr-sheetal-mahajani",
+      "ar": "/ar/doctors/dr-sheetal-mahajani"
+    },
+    {
+      "slug": "dr-shilpy-dolas",
+      "en": "/doctors/dr-shilpy-dolas",
+      "ar": "/ar/doctors/dr-shilpy-dolas"
+    },
+    {
+      "slug": "dr-shivani-baheti",
+      "en": "/doctors/dr-shivani-baheti",
+      "ar": "/ar/doctors/dr-shivani-baheti"
+    },
+    {
+      "slug": "dr-shivprakash-mehta",
+      "en": "/doctors/dr-shivprakash-mehta",
+      "ar": "/ar/doctors/dr-shivprakash-mehta"
+    },
+    {
+      "slug": "dr-shona-nag",
+      "en": "/doctors/dr-shona-nag",
+      "ar": "/ar/doctors/dr-shona-nag"
+    },
+    {
+      "slug": "dr-shrikant-mhaskar",
+      "en": "/doctors/dr-shrikant-mhaskar",
+      "ar": "/ar/doctors/dr-shrikant-mhaskar"
+    },
+    {
+      "slug": "dr-shriniwas-kulkarni",
+      "en": "/doctors/dr-shriniwas-kulkarni",
+      "ar": "/ar/doctors/dr-shriniwas-kulkarni"
+    },
+    {
+      "slug": "dr-shrirang-ranade",
+      "en": "/doctors/dr-shrirang-ranade",
+      "ar": "/ar/doctors/dr-shrirang-ranade"
+    },
+    {
+      "slug": "dr-shruti-satish-vadke",
+      "en": "/doctors/dr-shruti-satish-vadke",
+      "ar": "/ar/doctors/dr-shruti-satish-vadke"
+    },
+    {
+      "slug": "dr-sinukumar-bhaskaran",
+      "en": "/doctors/dr-sinukumar-bhaskaran",
+      "ar": "/ar/doctors/dr-sinukumar-bhaskaran"
+    },
+    {
+      "slug": "dr-siraj-basade",
+      "en": "/doctors/dr-siraj-basade",
+      "ar": "/ar/doctors/dr-siraj-basade"
+    },
+    {
+      "slug": "dr-srikanth-madikattu",
+      "en": "/doctors/dr-srikanth-madikattu",
+      "ar": "/ar/doctors/dr-srikanth-madikattu"
+    },
+    {
+      "slug": "dr-suhas-mondhe",
+      "en": "/doctors/dr-suhas-mondhe",
+      "ar": "/ar/doctors/dr-suhas-mondhe"
+    },
+    {
+      "slug": "dr-suhas-wagle",
+      "en": "/doctors/dr-suhas-wagle",
+      "ar": "/ar/doctors/dr-suhas-wagle"
+    },
+    {
+      "slug": "dr-sujata-sai",
+      "en": "/doctors/dr-sujata-sai",
+      "ar": "/ar/doctors/dr-sujata-sai"
+    },
+    {
+      "slug": "dr-sumit-bhatti",
+      "en": "/doctors/dr-sumit-bhatti",
+      "ar": "/ar/doctors/dr-sumit-bhatti"
+    },
+    {
+      "slug": "dr-sunil-chillashetty",
+      "en": "/doctors/dr-sunil-chillashetty",
+      "ar": "/ar/doctors/dr-sunil-chillashetty"
+    },
+    {
+      "slug": "dr-sunil-sathe",
+      "en": "/doctors/dr-sunil-sathe",
+      "ar": "/ar/doctors/dr-sunil-sathe"
+    },
+    {
+      "slug": "dr-suraj-bhujbal",
+      "en": "/doctors/dr-suraj-bhujbal",
+      "ar": "/ar/doctors/dr-suraj-bhujbal"
+    },
+    {
+      "slug": "dr-surajkumar-lathiya",
+      "en": "/doctors/dr-surajkumar-lathiya",
+      "ar": "/ar/doctors/dr-surajkumar-lathiya"
+    },
+    {
+      "slug": "dr-surendra-patil",
+      "en": "/doctors/dr-surendra-patil",
+      "ar": "/ar/doctors/dr-surendra-patil"
+    },
+    {
+      "slug": "dr-suresh-patil",
+      "en": "/doctors/dr-suresh-patil",
+      "ar": "/ar/doctors/dr-suresh-patil"
+    },
+    {
+      "slug": "dr-sushrut-badve",
+      "en": "/doctors/dr-sushrut-badve",
+      "ar": "/ar/doctors/dr-sushrut-badve"
+    },
+    {
+      "slug": "dr-suyog-doshi",
+      "en": "/doctors/dr-suyog-doshi",
+      "ar": "/ar/doctors/dr-suyog-doshi"
+    },
+    {
+      "slug": "dr-swaminathan-ravi",
+      "en": "/doctors/dr-swaminathan-ravi",
+      "ar": "/ar/doctors/dr-swaminathan-ravi"
+    },
+    {
+      "slug": "dr-swanand-gholap",
+      "en": "/doctors/dr-swanand-gholap",
+      "ar": "/ar/doctors/dr-swanand-gholap"
+    },
+    {
+      "slug": "dr-swatee-gaggare",
+      "en": "/doctors/dr-swatee-gaggare",
+      "ar": "/ar/doctors/dr-swatee-gaggare"
+    },
+    {
+      "slug": "dr-tanmay-kulkarni",
+      "en": "/doctors/dr-tanmay-kulkarni",
+      "ar": "/ar/doctors/dr-tanmay-kulkarni"
+    },
+    {
+      "slug": "dr-tarun-jeloka",
+      "en": "/doctors/dr-tarun-jeloka",
+      "ar": "/ar/doctors/dr-tarun-jeloka"
+    },
+    {
+      "slug": "dr-tushar-deore",
+      "en": "/doctors/dr-tushar-deore",
+      "ar": "/ar/doctors/dr-tushar-deore"
+    },
+    {
+      "slug": "dr-tushar-patil-sahyadri-pune",
+      "en": "/doctors/dr-tushar-patil-sahyadri-pune",
+      "ar": "/ar/doctors/dr-tushar-patil-sahyadri-pune"
+    },
+    {
+      "slug": "dr-uday-pote",
+      "en": "/doctors/dr-uday-pote",
+      "ar": "/ar/doctors/dr-uday-pote"
+    },
+    {
+      "slug": "dr-ujwala-patil",
+      "en": "/doctors/dr-ujwala-patil",
+      "ar": "/ar/doctors/dr-ujwala-patil"
+    },
+    {
+      "slug": "dr-varsha-dharmadhikari",
+      "en": "/doctors/dr-varsha-dharmadhikari",
+      "ar": "/ar/doctors/dr-varsha-dharmadhikari"
+    },
+    {
+      "slug": "dr-vijay-parbatani",
+      "en": "/doctors/dr-vijay-parbatani",
+      "ar": "/ar/doctors/dr-vijay-parbatani"
+    },
+    {
+      "slug": "dr-vikram-uttam-patil",
+      "en": "/doctors/dr-vikram-uttam-patil",
+      "ar": "/ar/doctors/dr-vikram-uttam-patil"
+    },
+    {
+      "slug": "dr-vilas-shingare",
+      "en": "/doctors/dr-vilas-shingare",
+      "ar": "/ar/doctors/dr-vilas-shingare"
+    },
+    {
+      "slug": "dr-vinay-kumar-gautam",
+      "en": "/doctors/dr-vinay-kumar-gautam",
+      "ar": "/ar/doctors/dr-vinay-kumar-gautam"
+    },
+    {
+      "slug": "dr-vinayak-ghanate",
+      "en": "/doctors/dr-vinayak-ghanate",
+      "ar": "/ar/doctors/dr-vinayak-ghanate"
+    },
+    {
+      "slug": "dr-vini-talwar",
+      "en": "/doctors/dr-vini-talwar",
+      "ar": "/ar/doctors/dr-vini-talwar"
+    },
+    {
+      "slug": "dr-vinod-gore",
+      "en": "/doctors/dr-vinod-gore",
+      "ar": "/ar/doctors/dr-vinod-gore"
+    },
+    {
+      "slug": "dr-vishal-murkute",
+      "en": "/doctors/dr-vishal-murkute",
+      "ar": "/ar/doctors/dr-vishal-murkute"
+    },
+    {
+      "slug": "dr-vishal-rokade",
+      "en": "/doctors/dr-vishal-rokade",
+      "ar": "/ar/doctors/dr-vishal-rokade"
+    },
+    {
+      "slug": "dr-vishvesh-agarwal",
+      "en": "/doctors/dr-vishvesh-agarwal",
+      "ar": "/ar/doctors/dr-vishvesh-agarwal"
+    },
+    {
+      "slug": "dr-yash-surendrakumar-mankoskar",
+      "en": "/doctors/dr-yash-surendrakumar-mankoskar",
+      "ar": "/ar/doctors/dr-yash-surendrakumar-mankoskar"
+    },
+    {
+      "slug": "dr-yogesh-kaje",
+      "en": "/doctors/dr-yogesh-kaje",
+      "ar": "/ar/doctors/dr-yogesh-kaje"
+    }
+  ],
+  "hospitals": [
+    {
+      "slug": "lokmanya-hospital-chinchwad",
+      "en": "/hospitals/lokmanya-hospital-chinchwad",
+      "ar": "/ar/hospitals/lokmanya-hospital-chinchwad"
+    },
+    {
+      "slug": "lokmanya-hospital-nigdi",
+      "en": "/hospitals/lokmanya-hospital-nigdi",
+      "ar": "/ar/hospitals/lokmanya-hospital-nigdi"
+    },
+    {
+      "slug": "lokmanya-hospital-sb-road",
+      "en": "/hospitals/lokmanya-hospital-sb-road",
+      "ar": "/ar/hospitals/lokmanya-hospital-sb-road"
+    },
+    {
+      "slug": "manipal-hospitals-baner",
+      "en": "/hospitals/manipal-hospitals-baner",
+      "ar": "/ar/hospitals/manipal-hospitals-baner"
+    },
+    {
+      "slug": "sahyadri-super-speciality-hospital-deccan-gymkhana",
+      "en": "/hospitals/sahyadri-super-speciality-hospital-deccan-gymkhana",
+      "ar": "/ar/hospitals/sahyadri-super-speciality-hospital-deccan-gymkhana"
+    },
+    {
+      "slug": "sahyadri-super-speciality-hospital-hadapsar",
+      "en": "/hospitals/sahyadri-super-speciality-hospital-hadapsar",
+      "ar": "/ar/hospitals/sahyadri-super-speciality-hospital-hadapsar"
+    },
+    {
+      "slug": "sahyadri-super-speciality-hospital-nagar-road",
+      "en": "/hospitals/sahyadri-super-speciality-hospital-nagar-road",
+      "ar": "/ar/hospitals/sahyadri-super-speciality-hospital-nagar-road"
+    }
+  ],
+  "facets": [
+    {
+      "kind": "doctors-city",
+      "en": "/doctors/india/pune",
+      "ar": "/ar/doctors/india/pune"
+    },
+    {
+      "kind": "hospitals-city",
+      "en": "/hospitals/india/pune",
+      "ar": "/ar/hospitals/india/pune"
+    }
+  ],
+  "sample_for_manual_staging": {
+    "doctors": [
+      {
+        "slug": "dr-aashish-arbat",
+        "en": "/doctors/dr-aashish-arbat",
+        "ar": "/ar/doctors/dr-aashish-arbat"
+      },
+      {
+        "slug": "dr-gaurav-chamania",
+        "en": "/doctors/dr-gaurav-chamania",
+        "ar": "/ar/doctors/dr-gaurav-chamania"
+      },
+      {
+        "slug": "dr-narendra-vaidya",
+        "en": "/doctors/dr-narendra-vaidya",
+        "ar": "/ar/doctors/dr-narendra-vaidya"
+      },
+      {
+        "slug": "dr-satish-mane",
+        "en": "/doctors/dr-satish-mane",
+        "ar": "/ar/doctors/dr-satish-mane"
+      },
+      {
+        "slug": "dr-yogesh-kaje",
+        "en": "/doctors/dr-yogesh-kaje",
+        "ar": "/ar/doctors/dr-yogesh-kaje"
+      }
+    ],
+    "hospitals": [
+      {
+        "slug": "lokmanya-hospital-chinchwad",
+        "en": "/hospitals/lokmanya-hospital-chinchwad",
+        "ar": "/ar/hospitals/lokmanya-hospital-chinchwad"
+      },
+      {
+        "slug": "lokmanya-hospital-nigdi",
+        "en": "/hospitals/lokmanya-hospital-nigdi",
+        "ar": "/ar/hospitals/lokmanya-hospital-nigdi"
+      },
+      {
+        "slug": "lokmanya-hospital-sb-road",
+        "en": "/hospitals/lokmanya-hospital-sb-road",
+        "ar": "/ar/hospitals/lokmanya-hospital-sb-road"
+      },
+      {
+        "slug": "manipal-hospitals-baner",
+        "en": "/hospitals/manipal-hospitals-baner",
+        "ar": "/ar/hospitals/manipal-hospitals-baner"
+      },
+      {
+        "slug": "sahyadri-super-speciality-hospital-deccan-gymkhana",
+        "en": "/hospitals/sahyadri-super-speciality-hospital-deccan-gymkhana",
+        "ar": "/ar/hospitals/sahyadri-super-speciality-hospital-deccan-gymkhana"
+      },
+      {
+        "slug": "sahyadri-super-speciality-hospital-hadapsar",
+        "en": "/hospitals/sahyadri-super-speciality-hospital-hadapsar",
+        "ar": "/ar/hospitals/sahyadri-super-speciality-hospital-hadapsar"
+      },
+      {
+        "slug": "sahyadri-super-speciality-hospital-nagar-road",
+        "en": "/hospitals/sahyadri-super-speciality-hospital-nagar-road",
+        "ar": "/ar/hospitals/sahyadri-super-speciality-hospital-nagar-road"
+      }
+    ],
+    "facets": [
+      {
+        "kind": "doctors-city",
+        "en": "/doctors/india/pune",
+        "ar": "/ar/doctors/india/pune"
+      },
+      {
+        "kind": "hospitals-city",
+        "en": "/hospitals/india/pune",
+        "ar": "/ar/hospitals/india/pune"
+      }
+    ]
+  }
+}
