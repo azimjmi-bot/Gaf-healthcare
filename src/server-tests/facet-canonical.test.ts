@@ -56,7 +56,8 @@ const arabicSlugs = (path: string) => {
 test("a doctor facet identical to its parent names the parent as canonical", () => {
   withGateOpen("doctorFacet", () => {
     const published = doctorFacets().filter((path) => localePageState("ar", path) === "published");
-    assert.equal(published.length, 1308, "stage 1 is the population under test");
+    // Post-R3 catalogue includes Pune city facets (was 1308 before Pune restore).
+    assert.equal(published.length, 1428, "stage 1 is the population under test");
 
     const redirected: string[] = [];
     for (const path of published) {
@@ -76,8 +77,8 @@ test("a doctor facet identical to its parent names the parent as canonical", () 
 
     assert.equal(
       redirected.length,
-      115,
-      "the 115 doctor facets whose Arabic result set equals their parent's",
+      120,
+      "the 120 doctor facets whose Arabic result set equals their parent's",
     );
   });
 });
@@ -137,6 +138,16 @@ test("English facets keep self-canonical regardless of overlap", () => {
     meta.alternates?.canonical,
     "https://gaf.healthcare/doctors/india/radiation-oncology",
   );
+});
+
+test("Arabic self-canonical facets keep the request path when only casing differs", () => {
+  // Public URLs are lowercase; prettyCatalogPath emits Title Case. Casing alone
+  // must not look like a parent-duplicate rewrite (R4 Pune city-facet hreflang).
+  const title = doctorsPath({ destination: "India", city: "Pune" });
+  const lower = title.toLowerCase();
+  assert.equal(localePageState("ar", lower), "published");
+  assert.equal(canonicalFacetPath(lower, "ar"), lower);
+  assert.equal(canonicalFacetPath(title, "ar"), title);
 });
 
 test("an unpublished facet makes no canonical claim yet", () => {

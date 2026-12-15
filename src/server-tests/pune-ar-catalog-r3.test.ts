@@ -58,13 +58,14 @@ test("hreflang includes Arabic for restored Pune profile routes", () => {
   }
 });
 
-test("Arabic city-facet hreflang follows canonicalFacetPath casing rules", () => {
-  // Documented implication: publishedLocalesForPath requires canonical === path.
-  // For /doctors/india/pune the Arabic canonical currently rewrites casing.
-  const path = "/doctors/india/pune";
-  assert.equal(localePageState("ar", path), "published");
-  const canonical = canonicalFacetPath(path, "ar");
-  assert.equal(canonical === path, publishedLocalesForPath(path).includes("ar"));
+test("Arabic city-facet hreflang includes ar for public lowercase Pune paths (R4)", () => {
+  // R4: casing-only prettyCatalogPath reformatting must not drop Arabic from
+  // publishedLocalesForPath. See src/server-tests/pune-seo-hreflang-r4.test.ts.
+  for (const path of ["/doctors/india/pune", "/hospitals/india/pune"]) {
+    assert.equal(localePageState("ar", path), "published", path);
+    assert.equal(canonicalFacetPath(path, "ar"), path, path);
+    assert.ok(publishedLocalesForPath(path).includes("ar"), path);
+  }
 });
 
 test("Arabic sitemap lists all restored Pune doctor and hospital profiles plus city facets", () => {
