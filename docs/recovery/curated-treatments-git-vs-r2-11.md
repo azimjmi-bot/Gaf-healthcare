@@ -1,5 +1,7 @@
 # Git versus R2 curated-treatment differences (11 rows)
 
+> **Separate workstreams.** This comparison does not choose values and must not be used to write the 11 records to production R2. The IVF hub (`ivf-treatment-in-india`) is out of scope here. Reconciliation of these 11 rows (if approved) lives on branch `cursor/curated-11-reconcile-a1a9`.
+
 Status: **owner decision required**. This document does not choose a side.
 Values are taken from `origin/main` `content/curated-treatments.json` and a
 read-only GET of production R2 `content/curated-treatments.json`.
