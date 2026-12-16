@@ -4,14 +4,14 @@
 
 ## PR lineage
 
-| Role | PR | Branch | Tip (at stack creation) |
+| Role | PR | Status | Where |
 | --- | --- | --- | --- |
-| Original audit findings only | **#91** | `cursor/r7-arabic-shared-audit-a1a9` | `9a2e61f` (based on `main` @ `fb3e844`) |
-| Implementation + updated audit status | **#92** | `cursor/r7-arabic-shared-impl-a1a9` | stacks on #91 @ `9a2e61f` |
+| Original 16-record audit findings | **#91** | Merged into `main` | Merge commit `ae17a86b7d3556c7d537733c3b2a19ee8e028c95`. Audit commit was `9a2e61f` on `cursor/r7-arabic-shared-audit-a1a9`. |
+| Implementation status and regression tests | **#92** | Open; targets `main` | `cursor/r7-arabic-shared-impl-a1a9`. Current base is `main` @ `ae17a86b7d3556c7d537733c3b2a19ee8e028c95`. Head before this documentation correction: `d52bf8ce7ac3a7fab8137dd0eee184bbd83216f6`. |
 
-- **PR #91** introduces the original 16-record audit findings and remains the audit-only parent.
-- **PR #92** is the current implementation branch; it updates these same audit docs with implementation status and adds before/after + tests.
-- Merge order when approved: **#91 → #92**. Neither PR is merged by this update.
+- **PR #91** introduced the original audit findings and is merged into `main`.
+- **PR #92** remains open, targets `main`, and carries the implementation status plus regression tests.
+- Historically, #92 was stacked on #91 @ `9a2e61f`. That is no longer the base.
 
 ## Implementation status (post-approval)
 
@@ -22,8 +22,8 @@
 - `dr-mahesh-koregol`: **partial** — Git `bio` locked (no R2 Pune suffix); Bengaluru vs Delhi NCR and 18 vs 19 narrative **still deferred**.
 - Production R2 **not** written; merge / deploy **not** authorized.
 
-- Current document location: **PR #92** branch `cursor/r7-arabic-shared-impl-a1a9` (not the audit-only branch).
-- Audit-only parent: **PR #91** branch `cursor/r7-arabic-shared-audit-a1a9` @ `9a2e61f`, based on `main` @ `fb3e844`.
+- Current document location: open **PR #92** (`cursor/r7-arabic-shared-impl-a1a9`), which targets `main`.
+- Original findings source: merged **PR #91** (audit commit `9a2e61f`, now on `main` via `ae17a86b7d3556c7d537733c3b2a19ee8e028c95`).
 - Machine-readable twin: `docs/recovery/r7-arabic-shared-record-audit.json`
 
 ## Sources (evidence)

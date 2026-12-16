@@ -2,19 +2,24 @@
 
 **Status: Git values locked; catalogue byte-identical to main `fb3e844`; production R2 not written; merge not authorized.**
 
-- Branch: `cursor/r7-arabic-shared-impl-a1a9` (PR #92)
-- Base: stacks on `cursor/r7-arabic-shared-audit-a1a9` @ `9a2e61f` (PR #91); that audit branch itself is based on `main` @ `fb3e844` (includes R4)
+- Branch: `cursor/r7-arabic-shared-impl-a1a9` (PR #92, open)
+- Current base: `main` @ `ae17a86b7d3556c7d537733c3b2a19ee8e028c95` (merge commit of PR #91). PR #92 targets that commit.
+- Head before this documentation correction: `d52bf8ce7ac3a7fab8137dd0eee184bbd83216f6`
 - Audit: `docs/recovery/r7-arabic-shared-record-audit.md` / `.json` (updated with implementation status on this branch)
 - Machine-readable twin: `docs/recovery/r7-arabic-shared-impl-before-after.json`
 - Arabic catalogue sha256 (unchanged): `b650eedc89c5222033bfaa8f844cc4a46a929871afc87b3b8b594fc639ee52c4`
 - Production R2 Arabic sha256 (read-only): `9e94fb6ad6e483b2ad78612581e970336e3c5d7fcfd48aba52fb6d2ab43e80e2`
 
-## PR dependency / merge order
+## Current base
 
-- **Canonical audit introduction:** PR #91 (`cursor/r7-arabic-shared-audit-a1a9`) — original 16-record findings only.
-- **This implementation PR (#92)** stacks on #91 and **updates** the same audit files with implementation status (preferred canonical post-approval state).
-- **Merge order (when approved):** merge #91 into `main`, then merge #92 into `main` (or merge the stack bottom-up). Do **not** merge #92 directly onto `main` while #91 is open without retargeting.
-- Original findings remain in #91 history; implementation status is retained in #92’s updated audit docs.
+- **PR #91 is merged** into `main`. Merge commit: `ae17a86b7d3556c7d537733c3b2a19ee8e028c95`.
+- **PR #92 is open** and targets `main` at that exact commit.
+- Original 16-record findings were introduced by #91. Implementation status and regression tests are carried by #92.
+- Merge of #92 is not part of this documentation correction.
+
+## Historical lineage
+
+#92 was originally developed as a stack on #91 (`cursor/r7-arabic-shared-audit-a1a9` @ `9a2e61f`, itself based on `main` @ `fb3e844`). That stack is history. The current base is `main` @ `ae17a86b7d3556c7d537733c3b2a19ee8e028c95`, not the audit branch.
 
 ## What this PR does
 
