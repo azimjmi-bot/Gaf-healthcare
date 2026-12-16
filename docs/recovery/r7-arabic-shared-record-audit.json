@@ -1,0 +1,843 @@
+{
+  "title": "R7 Arabic shared-record audit (16 deferred doctors)",
+  "status": "audit_only_no_catalogue_changes",
+  "created_at": "2026-12-15T10:15:22.063Z",
+  "git_head": "fb3e844",
+  "base_main_contains_r4": "fb3e844",
+  "sources": {
+    "english_git": "src/data/ginger-catalog.json",
+    "arabic_git_overlay": "content/ar/catalog-cms.json",
+    "production_r2_arabic_overlay": {
+      "bucket": "gaf-content-production",
+      "key": "content/ar/catalog-cms.json",
+      "access": "read-only Cloudflare audit API GET",
+      "sha256": "9e94fb6ad6e483b2ad78612581e970336e3c5d7fcfd48aba52fb6d2ab43e80e2",
+      "version_stamp": {
+        "groups": {
+          "en": "07c4130",
+          "ar": "07c4130"
+        },
+        "updatedAt": "07c4130"
+      },
+      "note": "Matches prior R3 R2 snapshot; production stamp still 07c4130"
+    },
+    "prior_plan": "docs/recovery/arabic-doctor-overlay-update-plan.md"
+  },
+  "methodology": {
+    "compared_fields": [
+      "name",
+      "title",
+      "qualifications",
+      "experience",
+      "languages",
+      "imageAlt",
+      "bio",
+      "proceduresExpertise",
+      "specializations",
+      "education",
+      "affiliations",
+      "memberships",
+      "awards",
+      "research",
+      "status"
+    ],
+    "classification_labels": [
+      "translation_or_transliteration_issue",
+      "missing_information",
+      "factual_conflict",
+      "harmless_wording_variation",
+      "insufficient_evidence"
+    ],
+    "actions": [
+      "correct",
+      "retain",
+      "defer",
+      "correct_partial_then_defer_remainder"
+    ],
+    "constraints": [
+      "No catalogue content modified in this pass",
+      "Do not invent Arabic procedure expertise",
+      "Do not assume R2 or literal English translation is automatically correct",
+      "No production R2 writes / deploy / DNS / secrets"
+    ]
+  },
+  "totals": {
+    "records": 16,
+    "recommend_correct": 14,
+    "recommend_defer": 1,
+    "recommend_partial": 1,
+    "clarification_needed": 2
+  },
+  "records": [
+    {
+      "slug": "dr-abhilash-bhaskaran",
+      "english_identity": {
+        "name": "Dr. Abhilash Bhaskaran",
+        "specialty": "Dentistry",
+        "city": "Chennai",
+        "hospitalSlug": "gleneagles-healthcity-chennai",
+        "hospitalName": "Gleneagles HealthCity Chennai",
+        "hospitalCity": "Chennai",
+        "experience": "26+ Years Experience"
+      },
+      "differing_fields": [
+        "imageAlt"
+      ],
+      "field_diffs": [
+        {
+          "field": "imageAlt",
+          "classification": "harmless_wording_variation",
+          "git_value": "د. Abhilash Bhaskaran، استشاري أول, طب الأسنان في غلين إيغلز هيلث سيتي تشيناي — دليل GAF Healthcare لـطب الأسنان في الهند حسب البلد والمدينة والتخصص والإجراء",
+          "r2_value": "د. Abhilash Bhaskaran، استشاري أول, طب الأسنان في غلين إيغلز هيلث سيتي تشيناي، تشيناي — دليل GAF Healthcare لـطب الأسنان في الهند حسب البلد والمدينة والتخصص والإجراء"
+        }
+      ],
+      "classification": {
+        "primary_class": "harmless_wording_variation",
+        "secondary_classes": [
+          "translation_or_transliteration_issue"
+        ],
+        "recommended_action": "correct",
+        "risk": "low",
+        "summary": "R2 inserts a redundant city into imageAlt and/or bio relative to Git. Git removes the duplication while preserving meaning. Prefer Git overlay values for differing fields only.",
+        "exact_fields_that_would_change_if_approved": [
+          "imageAlt"
+        ],
+        "proposed_correction": "Replace R2 values with current Git Arabic overlay values for the differing fields listed.",
+        "clarification_needed": false,
+        "is_city_insertion_pattern": true
+      }
+    },
+    {
+      "slug": "dr-adhishwar-sharma",
+      "english_identity": {
+        "name": "Dr. Adhishwar Sharma",
+        "specialty": "Cosmetic Surgery",
+        "city": "Delhi NCR",
+        "hospitalSlug": "fortis-escorts-heart-institute",
+        "hospitalName": "Fortis Escorts Heart Institute",
+        "hospitalCity": "Delhi NCR",
+        "experience": "28+ years Experience"
+      },
+      "differing_fields": [
+        "proceduresExpertise"
+      ],
+      "field_diffs": [
+        {
+          "field": "proceduresExpertise",
+          "classification": "missing_information",
+          "git_value": [
+            "الجراحة التجميلية"
+          ],
+          "r2_value": [],
+          "english_reference": [
+            "Hand Reconstruction Surgery",
+            "Peripheral Nerve Injury Repair",
+            "Peripheral Nerve Repair",
+            "Free Flap Reconstruction",
+            "Skin Grafting",
+            "Chronic Wound Management",
+            "Non-Healing Wound Treatment",
+            "Wound Reconstruction Surgery",
+            "Contracture Release Surgery",
+            "Local Flap Reconstruction",
+            "Scar Revision & Correction",
+            "Post-Cancer Reconstruction"
+          ]
+        }
+      ],
+      "classification": {
+        "primary_class": "missing_information",
+        "secondary_classes": [
+          "insufficient_evidence"
+        ],
+        "recommended_action": "defer",
+        "risk": "high",
+        "summary": "R2 proceduresExpertise is empty; Git has a single generic Arabic item. English lists 12 specific procedures with no verified Arabic translations in-repo. Do not invent procedure expertise.",
+        "exact_fields_that_would_change_if_approved": [
+          "proceduresExpertise"
+        ],
+        "proposed_correction": null,
+        "options": [
+          {
+            "id": "A",
+            "action": "defer",
+            "note": "Hold until qualified Arabic medical review translates the English procedure list (recommended)."
+          },
+          {
+            "id": "B",
+            "action": "correct",
+            "note": "Interim: ship Git generic [\"الجراحة التجميلية\"] to fill empty R2 field only."
+          },
+          {
+            "id": "C",
+            "action": "retain",
+            "note": "Leave R2 empty."
+          }
+        ],
+        "clarification_needed": true
+      }
+    },
+    {
+      "slug": "dr-anisha-maydeo",
+      "english_identity": {
+        "name": "Dr. Anisha Maydeo",
+        "specialty": "Dentistry",
+        "city": "Mumbai",
+        "hospitalSlug": "gleneagles-hospital-mumbai",
+        "hospitalName": "Gleneagles Hospital, Mumbai",
+        "hospitalCity": "Mumbai",
+        "experience": "14+ Years Experience"
+      },
+      "differing_fields": [
+        "imageAlt",
+        "bio"
+      ],
+      "field_diffs": [
+        {
+          "field": "imageAlt",
+          "classification": "harmless_wording_variation",
+          "git_value": "د. انيسها مايديو، استشاري طب الأسنان في مستشفى غلين إيغلز، مومباي — دليل GAF Healthcare لـطب الأسنان في الهند حسب البلد والمدينة والتخصص والإجراء",
+          "r2_value": "د. انيسها مايديو، استشاري طب الأسنان في مستشفى غلين إيغلز، مومباي، مومباي — دليل GAF Healthcare لـطب الأسنان في الهند حسب البلد والمدينة والتخصص والإجراء"
+        },
+        {
+          "field": "bio",
+          "classification": "harmless_wording_variation",
+          "git_value": "يربط ملف د. انيسها مايديو بين مستشفى غلين إيغلز، مومباي وتخصص طب الأسنان في الهند. وهو استشاري طب الأسنان بخبرة مهنية منشورة تتجاوز 14 سنة، مع خبرة مرتبطة بـزراعة الأسنان وتيجان وجسور الأسنان وأطقم الأسنان. يمكن استخدام الملف لمقارنة الاختصاص والإجراءات والموقع قبل طلب رأي طبي. يُنظَّم الملف في دليل GAF Healthcare تحت الهند / مومباي / طب الأسنان / زراعة الأسنان، مع الحفاظ على مفاتيح البلد والمدينة والتخصص والإجراء للبحث والمقارنة. تبدأ المطابقة بمراجعة صور الأسنان أو التصوير المقطعي للأسنان وحالة اللثة والسجلات السابقة، ثم رأي طبي عن بُعد قبل تثبيت العيادة أو خطة السفر. ملاءمة زراعة الأسنان أو تيجان وجسور الأسنان قرار سريري بعد مراجعة طبيب مرخّص؛ والإدراج معلوماتي وليس ترتيبًا للأطباء أو ضمانًا للنتيجة.",
+          "r2_value": "يربط ملف د. انيسها مايديو بين مستشفى غلين إيغلز، مومباي ومدينة مومباي وتخصص طب الأسنان في الهند. وهو استشاري طب الأسنان بخبرة مهنية منشورة تتجاوز 14 سنة، مع خبرة مرتبطة بـزراعة الأسنان وتيجان وجسور الأسنان وأطقم الأسنان. يمكن استخدام الملف لمقارنة الاختصاص والإجراءات والموقع قبل طلب رأي طبي. يُنظَّم الملف في دليل GAF Healthcare تحت الهند / مومباي / طب الأسنان / زراعة الأسنان، مع الحفاظ على مفاتيح البلد والمدينة والتخصص والإجراء للبحث والمقارنة. تبدأ المطابقة بمراجعة صور الأسنان أو التصوير المقطعي للأسنان وحالة اللثة والسجلات السابقة، ثم رأي طبي عن بُعد قبل تثبيت العيادة أو خطة السفر. ملاءمة زراعة الأسنان أو تيجان وجسور الأسنان قرار سريري بعد مراجعة طبيب مرخّص؛ والإدراج معلوماتي وليس ترتيبًا للأطباء أو ضمانًا للنتيجة.",
+          "english_reference": "Dr. Anisha Maydeo is Senior Consultant, Dentistry at Gleneagles Hospital, Mumbai in Mumbai, India, with 14+ years experience in dentistry. Credentials include BDS. The practice focus covers Dental Implants, Dental Crowns and Bridges, Dentures, Full Mouth Rehabilitation, Wisdom Tooth Removal and Root Canal Treatment, with treatment plans built after examination, imaging and a clear discussion of restorative or surgical options.\n\nInternational patients comparing dental care in Mumbai can use this profile to shortlist a named dentist, confirm hospital affiliation and request an itemised plan before travel. Final recommendations, timelines and costs depend on clinical findings and the treating campus."
+        }
+      ],
+      "classification": {
+        "primary_class": "harmless_wording_variation",
+        "secondary_classes": [
+          "translation_or_transliteration_issue"
+        ],
+        "recommended_action": "correct",
+        "risk": "low",
+        "summary": "R2 inserts a redundant city into imageAlt and/or bio relative to Git. Git removes the duplication while preserving meaning. Prefer Git overlay values for differing fields only.",
+        "exact_fields_that_would_change_if_approved": [
+          "imageAlt",
+          "bio"
+        ],
+        "proposed_correction": "Replace R2 values with current Git Arabic overlay values for the differing fields listed.",
+        "clarification_needed": false,
+        "is_city_insertion_pattern": true
+      }
+    },
+    {
+      "slug": "dr-banka-sreevidya",
+      "english_identity": {
+        "name": "Dr. Banka Sreevidya",
+        "specialty": "Dentistry",
+        "city": "Bengaluru",
+        "hospitalSlug": "medicover-hospital-bangalore",
+        "hospitalName": "Medicover Hospital, Bengaluru",
+        "hospitalCity": "Bengaluru",
+        "experience": "18+ Years Experience"
+      },
+      "differing_fields": [
+        "imageAlt",
+        "bio"
+      ],
+      "field_diffs": [
+        {
+          "field": "imageAlt",
+          "classification": "harmless_wording_variation",
+          "git_value": "د. بانكا سرييفيديا، استشاري طب الأسنان في مستشفى ميديكوفر، بنغالور — دليل GAF Healthcare لـطب الأسنان في الهند حسب البلد والمدينة والتخصص والإجراء",
+          "r2_value": "د. بانكا سرييفيديا، استشاري طب الأسنان في مستشفى ميديكوفر، بنغالور، بنغالور — دليل GAF Healthcare لـطب الأسنان في الهند حسب البلد والمدينة والتخصص والإجراء"
+        },
+        {
+          "field": "bio",
+          "classification": "harmless_wording_variation",
+          "git_value": "د. بانكا سرييفيديا، استشاري طب الأسنان في مستشفى ميديكوفر، بنغالور، الهند، بخبرة مهنية منشورة تتجاوز 18 سنة. يعرض الملف مجالات مرتبطة مثل زراعة الأسنان لكامل الفم وزراعة الأسنان وتيجان وجسور الأسنان لمساعدة المرضى الدوليين في فرز الخيارات وتجهيز ملف طبي كامل. لا تُستنتج الملاءمة من اسم الإجراء وحده. يُنظَّم الملف في دليل GAF Healthcare تحت الهند / بنغالور / طب الأسنان / زراعة الأسنان لكامل الفم، مع الحفاظ على مفاتيح البلد والمدينة والتخصص والإجراء للبحث والمقارنة. تبدأ المطابقة بمراجعة صور الأسنان أو التصوير المقطعي للأسنان وحالة اللثة والسجلات السابقة، ثم رأي طبي عن بُعد قبل تثبيت العيادة أو خطة السفر. ملاءمة زراعة الأسنان لكامل الفم أو زراعة الأسنان قرار سريري بعد مراجعة طبيب مرخّص؛ والإدراج معلوماتي وليس ترتيبًا للأطباء أو ضمانًا للنتيجة.",
+          "r2_value": "د. بانكا سرييفيديا، استشاري طب الأسنان في مستشفى ميديكوفر، بنغالور، بنغالور، الهند، بخبرة مهنية منشورة تتجاوز 18 سنة. يعرض الملف مجالات مرتبطة مثل زراعة الأسنان لكامل الفم وزراعة الأسنان وتيجان وجسور الأسنان لمساعدة المرضى الدوليين في فرز الخيارات وتجهيز ملف طبي كامل. لا تُستنتج الملاءمة من اسم الإجراء وحده. يُنظَّم الملف في دليل GAF Healthcare تحت الهند / بنغالور / طب الأسنان / زراعة الأسنان لكامل الفم، مع الحفاظ على مفاتيح البلد والمدينة والتخصص والإجراء للبحث والمقارنة. تبدأ المطابقة بمراجعة صور الأسنان أو التصوير المقطعي للأسنان وحالة اللثة والسجلات السابقة، ثم رأي طبي عن بُعد قبل تثبيت العيادة أو خطة السفر. ملاءمة زراعة الأسنان لكامل الفم أو زراعة الأسنان قرار سريري بعد مراجعة طبيب مرخّص؛ والإدراج معلوماتي وليس ترتيبًا للأطباء أو ضمانًا للنتيجة.",
+          "english_reference": "Dr. Banka Sreevidya is Consultant Dentist, Dentistry at Medicover Hospital, Bengaluru in Bengaluru, India, with 18+ years experience in dentistry. Credentials include MDS. The practice focus covers Full Mouth Dental Implants, Dental Implants, Dental Crowns and Bridges, Full Mouth Rehabilitation, Wisdom Tooth Removal and Jaw Surgery, with treatment plans built after examination, imaging and a clear discussion of restorative or surgical options.\n\nInternational patients comparing dental care in Bengaluru can use this profile to shortlist a named dentist, confirm hospital affiliation and request an itemised plan before travel. Final recommendations, timelines and costs depend on clinical findings and the treating campus."
+        }
+      ],
+      "classification": {
+        "primary_class": "harmless_wording_variation",
+        "secondary_classes": [
+          "translation_or_transliteration_issue"
+        ],
+        "recommended_action": "correct",
+        "risk": "low",
+        "summary": "R2 inserts a redundant city into imageAlt and/or bio relative to Git. Git removes the duplication while preserving meaning. Prefer Git overlay values for differing fields only.",
+        "exact_fields_that_would_change_if_approved": [
+          "imageAlt",
+          "bio"
+        ],
+        "proposed_correction": "Replace R2 values with current Git Arabic overlay values for the differing fields listed.",
+        "clarification_needed": false,
+        "is_city_insertion_pattern": true
+      }
+    },
+    {
+      "slug": "dr-chirag-desai",
+      "english_identity": {
+        "name": "Dr. Chirag Desai",
+        "specialty": "Dentistry",
+        "city": "Mumbai",
+        "hospitalSlug": "wockhardt-hospital",
+        "hospitalName": "Wockhardt Hospital, Mumbai",
+        "hospitalCity": "Mumbai",
+        "experience": "10+ Years Experience"
+      },
+      "differing_fields": [
+        "imageAlt",
+        "bio"
+      ],
+      "field_diffs": [
+        {
+          "field": "imageAlt",
+          "classification": "harmless_wording_variation",
+          "git_value": "د. كهيراغ ديساي، استشاري طب الأسنان في مستشفى ووكهارت، مومباي — دليل GAF Healthcare لـطب الأسنان في الهند حسب البلد والمدينة والتخصص والإجراء",
+          "r2_value": "د. كهيراغ ديساي، استشاري طب الأسنان في مستشفى ووكهارت، مومباي، مومباي — دليل GAF Healthcare لـطب الأسنان في الهند حسب البلد والمدينة والتخصص والإجراء"
+        },
+        {
+          "field": "bio",
+          "classification": "harmless_wording_variation",
+          "git_value": "عند البحث عن طب الأسنان في الهند، يعرض GAF Healthcare ملف د. كهيراغ ديساي في مستشفى ووكهارت، مومباي. وهو استشاري طب الأسنان بخبرة مهنية منشورة تتجاوز 10 سنة، وتشمل الإجراءات المطابقة زراعة الأسنان لكامل الفم وزراعة الأسنان وتيجان وجسور الأسنان. تركز الصفحة على الأدلة والسجلات المطلوبة قبل السفر. يُنظَّم الملف في دليل GAF Healthcare تحت الهند / مومباي / طب الأسنان / زراعة الأسنان لكامل الفم، مع الحفاظ على مفاتيح البلد والمدينة والتخصص والإجراء للبحث والمقارنة. تبدأ المطابقة بمراجعة صور الأسنان أو التصوير المقطعي للأسنان وحالة اللثة والسجلات السابقة، ثم رأي طبي عن بُعد قبل تثبيت العيادة أو خطة السفر. ملاءمة زراعة الأسنان لكامل الفم أو زراعة الأسنان قرار سريري بعد مراجعة طبيب مرخّص؛ والإدراج معلوماتي وليس ترتيبًا للأطباء أو ضمانًا للنتيجة.",
+          "r2_value": "عند البحث عن طب الأسنان في الهند، يعرض GAF Healthcare ملف د. كهيراغ ديساي في مستشفى ووكهارت، مومباي بمدينة مومباي. وهو استشاري طب الأسنان بخبرة مهنية منشورة تتجاوز 10 سنة، وتشمل الإجراءات المطابقة زراعة الأسنان لكامل الفم وزراعة الأسنان وتيجان وجسور الأسنان. تركز الصفحة على الأدلة والسجلات المطلوبة قبل السفر. يُنظَّم الملف في دليل GAF Healthcare تحت الهند / مومباي / طب الأسنان / زراعة الأسنان لكامل الفم، مع الحفاظ على مفاتيح البلد والمدينة والتخصص والإجراء للبحث والمقارنة. تبدأ المطابقة بمراجعة صور الأسنان أو التصوير المقطعي للأسنان وحالة اللثة والسجلات السابقة، ثم رأي طبي عن بُعد قبل تثبيت العيادة أو خطة السفر. ملاءمة زراعة الأسنان لكامل الفم أو زراعة الأسنان قرار سريري بعد مراجعة طبيب مرخّص؛ والإدراج معلوماتي وليس ترتيبًا للأطباء أو ضمانًا للنتيجة.",
+          "english_reference": "Dr. Chirag Desai is Consultant Dental Surgeon, Dentistry at Wockhardt Hospital, Mumbai in Mumbai, India, with 10+ years experience in dentistry. Credentials include BDS, MDS. The practice focus covers Full Mouth Dental Implants, Dental Implants, Dental Crowns and Bridges, Full Mouth Rehabilitation, Braces and Orthodontic Treatment and Wisdom Tooth Removal, with treatment plans built after examination, imaging and a clear discussion of restorative or surgical options.\n\nInternational patients comparing dental care in Mumbai can use this profile to shortlist a named dentist, confirm hospital affiliation and request an itemised plan before travel. Final recommendations, timelines and costs depend on clinical findings and the treating campus."
+        }
+      ],
+      "classification": {
+        "primary_class": "harmless_wording_variation",
+        "secondary_classes": [
+          "translation_or_transliteration_issue"
+        ],
+        "recommended_action": "correct",
+        "risk": "low",
+        "summary": "R2 inserts a redundant city into imageAlt and/or bio relative to Git. Git removes the duplication while preserving meaning. Prefer Git overlay values for differing fields only.",
+        "exact_fields_that_would_change_if_approved": [
+          "imageAlt",
+          "bio"
+        ],
+        "proposed_correction": "Replace R2 values with current Git Arabic overlay values for the differing fields listed.",
+        "clarification_needed": false,
+        "is_city_insertion_pattern": true
+      }
+    },
+    {
+      "slug": "dr-dakshayani-d",
+      "english_identity": {
+        "name": "Dr. Dakshayani D",
+        "specialty": "Infertility & IVF",
+        "city": "Chennai",
+        "hospitalSlug": "mgm-healthcare-chennai",
+        "hospitalName": "MGM Healthcare, Chennai",
+        "hospitalCity": "Chennai",
+        "experience": "25+ Years Experience"
+      },
+      "differing_fields": [
+        "imageAlt",
+        "bio"
+      ],
+      "field_diffs": [
+        {
+          "field": "imageAlt",
+          "classification": "harmless_wording_variation",
+          "git_value": "د. داكسهاياني د، استشاري العقم وأطفال الأنابيب في إم جي إم للرعاية الصحية، تشيناي — دليل GAF Healthcare لـالعقم وأطفال الأنابيب في الهند حسب البلد والمدينة والتخصص والإجراء",
+          "r2_value": "د. داكسهاياني د، استشاري العقم وأطفال الأنابيب في إم جي إم للرعاية الصحية، تشيناي، تشيناي — دليل GAF Healthcare لـالعقم وأطفال الأنابيب في الهند حسب البلد والمدينة والتخصص والإجراء"
+        },
+        {
+          "field": "bio",
+          "classification": "harmless_wording_variation",
+          "git_value": "يربط ملف د. داكسهاياني د بين إم جي إم للرعاية الصحية، تشيناي وتخصص العقم وأطفال الأنابيب في الهند. وهو استشاري العقم وأطفال الأنابيب بخبرة مهنية منشورة تتجاوز 25 سنة، مع خبرة مرتبطة بـالحقن المجهري (ICSI) والتلقيح داخل الرحم (IUI) وأطفال الأنابيب ببويضات متبرّعة. يمكن استخدام الملف لمقارنة الاختصاص والإجراءات والموقع قبل طلب رأي طبي. يُنظَّم الملف في دليل GAF Healthcare تحت الهند / تشيناي / العقم وأطفال الأنابيب / الحقن المجهري (ICSI)، مع الحفاظ على مفاتيح البلد والمدينة والتخصص والإجراء للبحث والمقارنة. تبدأ المطابقة بمراجعة تحاليل الهرمونات والسائل المنوي وتقارير الموجات فوق الصوتية ومحاولات العلاج السابقة، ثم رأي طبي عن بُعد قبل تثبيت المختبر أو خطة السفر. ملاءمة الحقن المجهري (ICSI) أو التلقيح داخل الرحم (IUI) قرار سريري بعد مراجعة طبيب مرخّص؛ والإدراج معلوماتي وليس ترتيبًا للأطباء أو ضمانًا للنتيجة.",
+          "r2_value": "يربط ملف د. داكسهاياني د بين إم جي إم للرعاية الصحية، تشيناي ومدينة تشيناي وتخصص العقم وأطفال الأنابيب في الهند. وهو استشاري العقم وأطفال الأنابيب بخبرة مهنية منشورة تتجاوز 25 سنة، مع خبرة مرتبطة بـالحقن المجهري (ICSI) والتلقيح داخل الرحم (IUI) وأطفال الأنابيب ببويضات متبرّعة. يمكن استخدام الملف لمقارنة الاختصاص والإجراءات والموقع قبل طلب رأي طبي. يُنظَّم الملف في دليل GAF Healthcare تحت الهند / تشيناي / العقم وأطفال الأنابيب / الحقن المجهري (ICSI)، مع الحفاظ على مفاتيح البلد والمدينة والتخصص والإجراء للبحث والمقارنة. تبدأ المطابقة بمراجعة تحاليل الهرمونات والسائل المنوي وتقارير الموجات فوق الصوتية ومحاولات العلاج السابقة، ثم رأي طبي عن بُعد قبل تثبيت المختبر أو خطة السفر. ملاءمة الحقن المجهري (ICSI) أو التلقيح داخل الرحم (IUI) قرار سريري بعد مراجعة طبيب مرخّص؛ والإدراج معلوماتي وليس ترتيبًا للأطباء أو ضمانًا للنتيجة.",
+          "english_reference": "Dr. Dakshayani D is Senior Consultant & Head of Varam IVF, Infertility & IVF at MGM Healthcare, Chennai in Chennai, India, with 25+ years experience in reproductive medicine. Qualifications include MBBS, Diploma in Gynecology and Obstetrics, Diploma in Reproductive Medicine. Clinical work commonly includes ICSI Treatment, IUI Treatment, Donor Egg IVF, Egg Freezing, Fibroid Removal (Myomectomy) and Ovarian Cyst Removal, selected according to ovarian reserve, semen analysis, tubal status and previous treatment response.\n\nCouples travelling to Chennai for fertility care can review this profile to identify a named IVF specialist, linked hospital or fertility centre, and the procedures most often discussed in initial planning. A personalised protocol and written estimate follow medical review; GAF coordinates records, appointments and stay logistics without replacing clinical judgement."
+        }
+      ],
+      "classification": {
+        "primary_class": "harmless_wording_variation",
+        "secondary_classes": [
+          "translation_or_transliteration_issue"
+        ],
+        "recommended_action": "correct",
+        "risk": "low",
+        "summary": "R2 inserts a redundant city into imageAlt and/or bio relative to Git. Git removes the duplication while preserving meaning. Prefer Git overlay values for differing fields only.",
+        "exact_fields_that_would_change_if_approved": [
+          "imageAlt",
+          "bio"
+        ],
+        "proposed_correction": "Replace R2 values with current Git Arabic overlay values for the differing fields listed.",
+        "clarification_needed": false,
+        "is_city_insertion_pattern": true
+      }
+    },
+    {
+      "slug": "dr-hima-deepthi-v",
+      "english_identity": {
+        "name": "Dr. Hima Deepthi V",
+        "specialty": "Infertility & IVF",
+        "city": "Hyderabad",
+        "hospitalSlug": "nova-ivf-fertility-center-banjara-hills-hyderabad",
+        "hospitalName": "Nova IVF Fertility Center Banjara Hills Hyderabad",
+        "hospitalCity": "Hyderabad",
+        "experience": "17+ Years Experience"
+      },
+      "differing_fields": [
+        "imageAlt",
+        "bio"
+      ],
+      "field_diffs": [
+        {
+          "field": "imageAlt",
+          "classification": "harmless_wording_variation",
+          "git_value": "د. هيما ديبثي ف، استشاري العقم وأطفال الأنابيب في مركز نوفا لأطفال الأنابيب، بانجارا هيلز، حيدر آباد — دليل GAF Healthcare لـالعقم وأطفال الأنابيب في الهند حسب البلد والمدينة والتخصص والإجراء",
+          "r2_value": "د. هيما ديبثي ف، استشاري العقم وأطفال الأنابيب في مركز نوفا لأطفال الأنابيب، بانجارا هيلز، حيدر آباد، حيدر آباد — دليل GAF Healthcare لـالعقم وأطفال الأنابيب في الهند حسب البلد والمدينة والتخصص والإجراء"
+        },
+        {
+          "field": "bio",
+          "classification": "harmless_wording_variation",
+          "git_value": "يقدم الدليل العربي ملف د. هيما ديبثي ف بصفته استشاري العقم وأطفال الأنابيب في مركز نوفا لأطفال الأنابيب، بانجارا هيلز، حيدر آباد، الهند، بخبرة مهنية منشورة تتجاوز 17 سنة. ترتبط صفحته بخيارات مثل الحقن المجهري (ICSI) والتلقيح داخل الرحم (IUI) وأطفال الأنابيب ببويضات متبرّعة ضمن رعاية منظمة. صُممت المعلومات لخدمة الأزواج الباحثين عن علاج العقم وأطفال الأنابيب من دون ادعاء أفضلية. يُنظَّم الملف في دليل GAF Healthcare تحت الهند / حيدر آباد / العقم وأطفال الأنابيب / الحقن المجهري (ICSI)، مع الحفاظ على مفاتيح البلد والمدينة والتخصص والإجراء للبحث والمقارنة. تبدأ المطابقة بمراجعة تحاليل الهرمونات والسائل المنوي وتقارير الموجات فوق الصوتية ومحاولات العلاج السابقة، ثم رأي طبي عن بُعد قبل تثبيت المختبر أو خطة السفر. ملاءمة الحقن المجهري (ICSI) أو التلقيح داخل الرحم (IUI) قرار سريري بعد مراجعة طبيب مرخّص؛ والإدراج معلوماتي وليس ترتيبًا للأطباء أو ضمانًا للنتيجة.",
+          "r2_value": "يقدم الدليل العربي ملف د. هيما ديبثي ف بصفته استشاري العقم وأطفال الأنابيب في مركز نوفا لأطفال الأنابيب، بانجارا هيلز، حيدر آباد بمدينة حيدر آباد، الهند، بخبرة مهنية منشورة تتجاوز 17 سنة. ترتبط صفحته بخيارات مثل الحقن المجهري (ICSI) والتلقيح داخل الرحم (IUI) وأطفال الأنابيب ببويضات متبرّعة ضمن رعاية منظمة. صُممت المعلومات لخدمة الأزواج الباحثين عن علاج العقم وأطفال الأنابيب من دون ادعاء أفضلية. يُنظَّم الملف في دليل GAF Healthcare تحت الهند / حيدر آباد / العقم وأطفال الأنابيب / الحقن المجهري (ICSI)، مع الحفاظ على مفاتيح البلد والمدينة والتخصص والإجراء للبحث والمقارنة. تبدأ المطابقة بمراجعة تحاليل الهرمونات والسائل المنوي وتقارير الموجات فوق الصوتية ومحاولات العلاج السابقة، ثم رأي طبي عن بُعد قبل تثبيت المختبر أو خطة السفر. ملاءمة الحقن المجهري (ICSI) أو التلقيح داخل الرحم (IUI) قرار سريري بعد مراجعة طبيب مرخّص؛ والإدراج معلوماتي وليس ترتيبًا للأطباء أو ضمانًا للنتيجة.",
+          "english_reference": "Dr. Hima Deepthi V is Clinical Director & IVF Specialist, Infertility & IVF at Nova IVF Fertility Center Banjara Hills Hyderabad in Hyderabad, India, with 17+ years experience in reproductive medicine. Qualifications include MBBS, MS (OBG), FMAS. Clinical work commonly includes ICSI Treatment, IUI Treatment, Donor Egg IVF, Donor Sperm IVF, Frozen Embryo Transfer (FET) and Egg Freezing, selected according to ovarian reserve, semen analysis, tubal status and previous treatment response.\n\nCouples travelling to Hyderabad for fertility care can review this profile to identify a named IVF specialist, linked hospital or fertility centre, and the procedures most often discussed in initial planning. A personalised protocol and written estimate follow medical review; GAF coordinates records, appointments and stay logistics without replacing clinical judgement."
+        }
+      ],
+      "classification": {
+        "primary_class": "harmless_wording_variation",
+        "secondary_classes": [
+          "translation_or_transliteration_issue"
+        ],
+        "recommended_action": "correct",
+        "risk": "low",
+        "summary": "R2 inserts a redundant city into imageAlt and/or bio relative to Git. Git removes the duplication while preserving meaning. Prefer Git overlay values for differing fields only.",
+        "exact_fields_that_would_change_if_approved": [
+          "imageAlt",
+          "bio"
+        ],
+        "proposed_correction": "Replace R2 values with current Git Arabic overlay values for the differing fields listed.",
+        "clarification_needed": false,
+        "is_city_insertion_pattern": true
+      }
+    },
+    {
+      "slug": "dr-jasmin-rath",
+      "english_identity": {
+        "name": "Dr. Jasmin Rath",
+        "specialty": "Infertility & IVF",
+        "city": "Hyderabad",
+        "hospitalSlug": "apollo-hospital-jubilee-hills-hyderabad",
+        "hospitalName": "Apollo Hospital, Jubilee Hills, Hyderabad",
+        "hospitalCity": "Hyderabad",
+        "experience": "14+ Years Experience"
+      },
+      "differing_fields": [
+        "imageAlt",
+        "bio"
+      ],
+      "field_diffs": [
+        {
+          "field": "imageAlt",
+          "classification": "harmless_wording_variation",
+          "git_value": "د. جاسمين راته، استشاري العقم وأطفال الأنابيب في مستشفى أبولو، جوبيلي هيلز، حيدر آباد — دليل GAF Healthcare لـالعقم وأطفال الأنابيب في الهند حسب البلد والمدينة والتخصص والإجراء",
+          "r2_value": "د. جاسمين راته، استشاري العقم وأطفال الأنابيب في مستشفى أبولو، جوبيلي هيلز، حيدر آباد، حيدر آباد — دليل GAF Healthcare لـالعقم وأطفال الأنابيب في الهند حسب البلد والمدينة والتخصص والإجراء"
+        },
+        {
+          "field": "bio",
+          "classification": "harmless_wording_variation",
+          "git_value": "د. جاسمين راته، استشاري العقم وأطفال الأنابيب في مستشفى أبولو، جوبيلي هيلز، حيدر آباد، الهند، بخبرة مهنية منشورة تتجاوز 14 سنة. يعرض الملف مجالات مرتبطة مثل الحقن المجهري (ICSI) والتلقيح داخل الرحم (IUI) وأطفال الأنابيب ببويضات متبرّعة لمساعدة المرضى الدوليين في فرز الخيارات وتجهيز ملف طبي كامل. لا تُستنتج الملاءمة من اسم الإجراء وحده. يُنظَّم الملف في دليل GAF Healthcare تحت الهند / حيدر آباد / العقم وأطفال الأنابيب / الحقن المجهري (ICSI)، مع الحفاظ على مفاتيح البلد والمدينة والتخصص والإجراء للبحث والمقارنة. تبدأ المطابقة بمراجعة تحاليل الهرمونات والسائل المنوي وتقارير الموجات فوق الصوتية ومحاولات العلاج السابقة، ثم رأي طبي عن بُعد قبل تثبيت المختبر أو خطة السفر. ملاءمة الحقن المجهري (ICSI) أو التلقيح داخل الرحم (IUI) قرار سريري بعد مراجعة طبيب مرخّص؛ والإدراج معلوماتي وليس ترتيبًا للأطباء أو ضمانًا للنتيجة.",
+          "r2_value": "د. جاسمين راته، استشاري العقم وأطفال الأنابيب في مستشفى أبولو، جوبيلي هيلز، حيدر آباد، حيدر آباد، الهند، بخبرة مهنية منشورة تتجاوز 14 سنة. يعرض الملف مجالات مرتبطة مثل الحقن المجهري (ICSI) والتلقيح داخل الرحم (IUI) وأطفال الأنابيب ببويضات متبرّعة لمساعدة المرضى الدوليين في فرز الخيارات وتجهيز ملف طبي كامل. لا تُستنتج الملاءمة من اسم الإجراء وحده. يُنظَّم الملف في دليل GAF Healthcare تحت الهند / حيدر آباد / العقم وأطفال الأنابيب / الحقن المجهري (ICSI)، مع الحفاظ على مفاتيح البلد والمدينة والتخصص والإجراء للبحث والمقارنة. تبدأ المطابقة بمراجعة تحاليل الهرمونات والسائل المنوي وتقارير الموجات فوق الصوتية ومحاولات العلاج السابقة، ثم رأي طبي عن بُعد قبل تثبيت المختبر أو خطة السفر. ملاءمة الحقن المجهري (ICSI) أو التلقيح داخل الرحم (IUI) قرار سريري بعد مراجعة طبيب مرخّص؛ والإدراج معلوماتي وليس ترتيبًا للأطباء أو ضمانًا للنتيجة.",
+          "english_reference": "Dr. Jasmin Rath is Consultant, Infertility & IVF at Apollo Hospital, Jubilee Hills, Hyderabad in Hyderabad, India, with 14+ years experience in reproductive medicine. Qualifications include MBBS, MD. Clinical work commonly includes ICSI Treatment, IUI Treatment, Donor Egg IVF, Donor Sperm IVF, Egg Freezing and Embryo Freezing, selected according to ovarian reserve, semen analysis, tubal status and previous treatment response.\n\nCouples travelling to Hyderabad for fertility care can review this profile to identify a named IVF specialist, linked hospital or fertility centre, and the procedures most often discussed in initial planning. A personalised protocol and written estimate follow medical review; GAF coordinates records, appointments and stay logistics without replacing clinical judgement."
+        }
+      ],
+      "classification": {
+        "primary_class": "harmless_wording_variation",
+        "secondary_classes": [
+          "translation_or_transliteration_issue"
+        ],
+        "recommended_action": "correct",
+        "risk": "low",
+        "summary": "R2 inserts a redundant city into imageAlt and/or bio relative to Git. Git removes the duplication while preserving meaning. Prefer Git overlay values for differing fields only.",
+        "exact_fields_that_would_change_if_approved": [
+          "imageAlt",
+          "bio"
+        ],
+        "proposed_correction": "Replace R2 values with current Git Arabic overlay values for the differing fields listed.",
+        "clarification_needed": false,
+        "is_city_insertion_pattern": true
+      }
+    },
+    {
+      "slug": "dr-mahesh-koregol",
+      "english_identity": {
+        "name": "Dr. Mahesh Koregol",
+        "specialty": "Infertility & IVF",
+        "city": "Delhi NCR",
+        "hospitalSlug": "nova-ivf-fertility-center",
+        "hospitalName": "Nova IVF Fertility Center",
+        "hospitalCity": "Delhi NCR",
+        "experience": "19+ Years Experience"
+      },
+      "differing_fields": [
+        "bio"
+      ],
+      "field_diffs": [
+        {
+          "field": "bio",
+          "classification": "factual_conflict",
+          "git_value": "الدكتور ماهيش كوريجول أخصائي عقم بارز وخبير في أطفال الأنابيب، يشغل منصب مدير مجموعة الاستراتيجية الوطنية، ومدير سريري أول، وأخصائي عقم في مستشفى Nova IVF Fertility في بنغالورو، الهند. وبخبرة تزيد عن 18 عامًا في مجال العقم وطب الإنجاب، رسّخ الدكتور كوريجول اسمه كمرجع موثوق في مساعدة الأزواج على تحقيق حلم الأبوة والأمومة. أتم الدكتور كوريجول درجة البكالوريوس في الطب والجراحة (MBBS) من كلية جواهر لال نهرو الطبية في بلغاوم، التابعة لجامعة كارناتاكا، ثم حصل على درجة الماجستير في أمراض النساء والتوليد من كلية كاستوربا الطبية (جامعة مانيبال)، مانغالور. وقد صقل خبرته بشكل أكبر من خلال زمالة في طب الإنجاب من جامعة راجيف غاندي للعلوم الصحية (RGUHS)، مما زوّده بمعرفة متقدمة في أحدث علاجات الخصوبة.",
+          "r2_value": "الدكتور ماهيش كوريجول أخصائي عقم بارز وخبير في أطفال الأنابيب، يشغل منصب مدير مجموعة الاستراتيجية الوطنية، ومدير سريري أول، وأخصائي عقم في مستشفى Nova IVF Fertility في بنغالورو، الهند. وبخبرة تزيد عن 18 عامًا في مجال العقم وطب الإنجاب، رسّخ الدكتور كوريجول اسمه كمرجع موثوق في مساعدة الأزواج على تحقيق حلم الأبوة والأمومة. أتم الدكتور كوريجول درجة البكالوريوس في الطب والجراحة (MBBS) من كلية جواهر لال نهرو الطبية في بلغاوم، التابعة لجامعة كارناتاكا، ثم حصل على درجة الماجستير في أمراض النساء والتوليد من كلية كاستوربا الطبية (جامعة مانيبال)، مانغالور. وقد صقل خبرته بشكل أكبر من خلال زمالة في طب الإنجاب من جامعة راجيف غاندي للعلوم الصحية (RGUHS)، مما زوّده بمعرفة متقدمة في أحدث علاجات الخصوبة. تبدأ المطابقة بمراجعة التنظير والتصوير السريري والتقارير السابقة ثم رأي طبي عن بُعد. يُنظَّم الملف في دليل GAF Healthcare تحت الهند / بونه مع الحفاظ على مفاتيح البلد والمدينة والتخصص والإجراء.",
+          "english_reference": "Dr. Mahesh Koregol is National Strategy Group Director, Senior Clinical Director, Infertility Specialist, Infertility & IVF at Nova IVF Fertility Center in Delhi NCR, India, with 19+ years experience in reproductive medicine. Qualifications include MBBS, MS, Fellowship in Reproductive Medicine. Clinical work commonly includes ICSI Treatment, IUI Treatment, Donor Egg IVF, Donor Sperm IVF, Frozen Embryo Transfer (FET) and Blastocyst Transfer, selected according to ovarian reserve, semen analysis, tubal status and previous treatment response.\n\nCouples travelling to Delhi NCR for fertility care can review this profile to identify a named IVF specialist, linked hospital or fertility centre, and the procedures most often discussed in initial planning. A personalised protocol and written estimate follow medical review; GAF coordinates records, appointments and stay logistics without replacing clinical judgement."
+        }
+      ],
+      "classification": {
+        "primary_class": "factual_conflict",
+        "secondary_classes": [
+          "harmless_wording_variation"
+        ],
+        "recommended_action": "correct_partial_then_defer_remainder",
+        "risk": "high",
+        "summary": "R2-only append wrongly places the profile under الهند / بونه. Git bio removes that append (safe). Separately, BOTH Git and R2 Arabic bio/title still say Bengaluru and 18 years while English catalogue says Nova IVF Delhi NCR and 19+ years; experience field already says 19+ in both overlays. Do not invent a full Arabic bio rewrite without editorial confirmation.",
+        "exact_fields_that_would_change_if_approved": {
+          "safe_now": [
+            "bio"
+          ],
+          "deferred_pending_evidence": [
+            "bio (city/years wording inside shared stem)",
+            "title (بنغالورو)",
+            "imageAlt (بنغالورو vs دلهي إن سي آر mix)"
+          ]
+        },
+        "proposed_correction": {
+          "bio": "Use Git bio (identical to R2 stem without the Pune directory suffix).",
+          "deferred": "Rewrite Bengaluru→Delhi NCR and 18→19 in Arabic narrative only after owner/editor confirmation against English catalogue."
+        },
+        "clarification_needed": true,
+        "evidence": {
+          "english_city": "Delhi NCR",
+          "english_hospital": "Nova IVF Fertility Center",
+          "english_hospital_city": "Delhi NCR",
+          "english_experience": "19+ Years Experience",
+          "git_experience_field": "19+ سنة خبرة",
+          "r2_experience_field": "19+ سنة خبرة",
+          "git_title": "د. ماهيش كوريجول — أخصائي عقم وأطفال أنابيب، بنغالورو",
+          "git_bio_city_mentions": "بنغالورو + 18 عامًا",
+          "r2_bio_extra_suffix": "…تحت الهند / بونه…"
+        }
+      }
+    },
+    {
+      "slug": "dr-mohit-jain-1",
+      "english_identity": {
+        "name": "Dr. Mohit Jain",
+        "specialty": "Dentistry",
+        "city": "Mumbai",
+        "hospitalSlug": "wockhardt-hospital",
+        "hospitalName": "Wockhardt Hospital, Mumbai",
+        "hospitalCity": "Mumbai",
+        "experience": "11+ Years Experience"
+      },
+      "differing_fields": [
+        "imageAlt",
+        "bio"
+      ],
+      "field_diffs": [
+        {
+          "field": "imageAlt",
+          "classification": "harmless_wording_variation",
+          "git_value": "د. موهيت جاين، استشاري جراحة الفم والوجه والفكين في مستشفى ووكهارت، مومباي — دليل GAF Healthcare لـطب الأسنان في الهند حسب البلد والمدينة والتخصص والإجراء",
+          "r2_value": "د. موهيت جاين، استشاري جراحة الفم والوجه والفكين في مستشفى ووكهارت، مومباي، مومباي — دليل GAF Healthcare لـطب الأسنان في الهند حسب البلد والمدينة والتخصص والإجراء"
+        },
+        {
+          "field": "bio",
+          "classification": "harmless_wording_variation",
+          "git_value": "يربط ملف د. موهيت جاين بين مستشفى ووكهارت، مومباي وتخصص طب الأسنان في الهند. وهو استشاري جراحة الفم والوجه والفكين بخبرة مهنية منشورة تتجاوز 11 سنة، مع خبرة مرتبطة بـزراعة الأسنان لكامل الفم وزراعة الأسنان وإعادة تأهيل الفم الكامل. يمكن استخدام الملف لمقارنة الاختصاص والإجراءات والموقع قبل طلب رأي طبي. يُنظَّم الملف في دليل GAF Healthcare تحت الهند / مومباي / طب الأسنان / زراعة الأسنان لكامل الفم، مع الحفاظ على مفاتيح البلد والمدينة والتخصص والإجراء للبحث والمقارنة. تبدأ المطابقة بمراجعة صور الأسنان أو التصوير المقطعي للأسنان وحالة اللثة والسجلات السابقة، ثم رأي طبي عن بُعد قبل تثبيت العيادة أو خطة السفر. ملاءمة زراعة الأسنان لكامل الفم أو زراعة الأسنان قرار سريري بعد مراجعة طبيب مرخّص؛ والإدراج معلوماتي وليس ترتيبًا للأطباء أو ضمانًا للنتيجة.",
+          "r2_value": "يربط ملف د. موهيت جاين بين مستشفى ووكهارت، مومباي ومدينة مومباي وتخصص طب الأسنان في الهند. وهو استشاري جراحة الفم والوجه والفكين بخبرة مهنية منشورة تتجاوز 11 سنة، مع خبرة مرتبطة بـزراعة الأسنان لكامل الفم وزراعة الأسنان وإعادة تأهيل الفم الكامل. يمكن استخدام الملف لمقارنة الاختصاص والإجراءات والموقع قبل طلب رأي طبي. يُنظَّم الملف في دليل GAF Healthcare تحت الهند / مومباي / طب الأسنان / زراعة الأسنان لكامل الفم، مع الحفاظ على مفاتيح البلد والمدينة والتخصص والإجراء للبحث والمقارنة. تبدأ المطابقة بمراجعة صور الأسنان أو التصوير المقطعي للأسنان وحالة اللثة والسجلات السابقة، ثم رأي طبي عن بُعد قبل تثبيت العيادة أو خطة السفر. ملاءمة زراعة الأسنان لكامل الفم أو زراعة الأسنان قرار سريري بعد مراجعة طبيب مرخّص؛ والإدراج معلوماتي وليس ترتيبًا للأطباء أو ضمانًا للنتيجة.",
+          "english_reference": "Dr. Mohit Jain is Consultant Oral & Maxillofacial Surgeon, Dentistry at Wockhardt Hospital, Mumbai in Mumbai, India, with 11+ years experience in dentistry. Credentials include MDS, FCS. The practice focus covers Full Mouth Dental Implants, Dental Implants, Full Mouth Rehabilitation, Wisdom Tooth Removal, Jaw Surgery and Gum Surgery, with treatment plans built after examination, imaging and a clear discussion of restorative or surgical options.\n\nInternational patients comparing dental care in Mumbai can use this profile to shortlist a named dentist, confirm hospital affiliation and request an itemised plan before travel. Final recommendations, timelines and costs depend on clinical findings and the treating campus."
+        }
+      ],
+      "classification": {
+        "primary_class": "harmless_wording_variation",
+        "secondary_classes": [
+          "translation_or_transliteration_issue"
+        ],
+        "recommended_action": "correct",
+        "risk": "low",
+        "summary": "R2 inserts a redundant city into imageAlt and/or bio relative to Git. Git removes the duplication while preserving meaning. Prefer Git overlay values for differing fields only.",
+        "exact_fields_that_would_change_if_approved": [
+          "imageAlt",
+          "bio"
+        ],
+        "proposed_correction": "Replace R2 values with current Git Arabic overlay values for the differing fields listed.",
+        "clarification_needed": false,
+        "is_city_insertion_pattern": true
+      }
+    },
+    {
+      "slug": "dr-padmapriya-vivek",
+      "english_identity": {
+        "name": "Dr. Padmapriya Vivek",
+        "specialty": "Infertility & IVF",
+        "city": "Chennai",
+        "hospitalSlug": "gleneagles-healthcity-chennai",
+        "hospitalName": "Gleneagles HealthCity Chennai",
+        "hospitalCity": "Chennai",
+        "experience": "18+ Years Experience"
+      },
+      "differing_fields": [
+        "imageAlt",
+        "bio"
+      ],
+      "field_diffs": [
+        {
+          "field": "imageAlt",
+          "classification": "harmless_wording_variation",
+          "git_value": "د. بادمابرييا فيفيك، استشاري العقم وأطفال الأنابيب في غلين إيغلز هيلث سيتي تشيناي — دليل GAF Healthcare لـالعقم وأطفال الأنابيب في الهند حسب البلد والمدينة والتخصص والإجراء",
+          "r2_value": "د. بادمابرييا فيفيك، استشاري العقم وأطفال الأنابيب في غلين إيغلز هيلث سيتي تشيناي، تشيناي — دليل GAF Healthcare لـالعقم وأطفال الأنابيب في الهند حسب البلد والمدينة والتخصص والإجراء"
+        },
+        {
+          "field": "bio",
+          "classification": "harmless_wording_variation",
+          "git_value": "د. بادمابرييا فيفيك، استشاري العقم وأطفال الأنابيب في غلين إيغلز هيلث سيتي تشيناي، الهند، بخبرة مهنية منشورة تتجاوز 18 سنة. يعرض الملف مجالات مرتبطة مثل الحقن المجهري (ICSI) والحقن المجهري بالاختيار المورفولوجي (IMSI) والتلقيح داخل الرحم (IUI) لمساعدة المرضى الدوليين في فرز الخيارات وتجهيز ملف طبي كامل. لا تُستنتج الملاءمة من اسم الإجراء وحده. يُنظَّم الملف في دليل GAF Healthcare تحت الهند / تشيناي / العقم وأطفال الأنابيب / الحقن المجهري (ICSI)، مع الحفاظ على مفاتيح البلد والمدينة والتخصص والإجراء للبحث والمقارنة. تبدأ المطابقة بمراجعة تحاليل الهرمونات والسائل المنوي وتقارير الموجات فوق الصوتية ومحاولات العلاج السابقة، ثم رأي طبي عن بُعد قبل تثبيت المختبر أو خطة السفر. ملاءمة الحقن المجهري (ICSI) أو الحقن المجهري بالاختيار المورفولوجي (IMSI) قرار سريري بعد مراجعة طبيب مرخّص؛ والإدراج معلوماتي وليس ترتيبًا للأطباء أو ضمانًا للنتيجة.",
+          "r2_value": "د. بادمابرييا فيفيك، استشاري العقم وأطفال الأنابيب في غلين إيغلز هيلث سيتي تشيناي، تشيناي، الهند، بخبرة مهنية منشورة تتجاوز 18 سنة. يعرض الملف مجالات مرتبطة مثل الحقن المجهري (ICSI) والحقن المجهري بالاختيار المورفولوجي (IMSI) والتلقيح داخل الرحم (IUI) لمساعدة المرضى الدوليين في فرز الخيارات وتجهيز ملف طبي كامل. لا تُستنتج الملاءمة من اسم الإجراء وحده. يُنظَّم الملف في دليل GAF Healthcare تحت الهند / تشيناي / العقم وأطفال الأنابيب / الحقن المجهري (ICSI)، مع الحفاظ على مفاتيح البلد والمدينة والتخصص والإجراء للبحث والمقارنة. تبدأ المطابقة بمراجعة تحاليل الهرمونات والسائل المنوي وتقارير الموجات فوق الصوتية ومحاولات العلاج السابقة، ثم رأي طبي عن بُعد قبل تثبيت المختبر أو خطة السفر. ملاءمة الحقن المجهري (ICSI) أو الحقن المجهري بالاختيار المورفولوجي (IMSI) قرار سريري بعد مراجعة طبيب مرخّص؛ والإدراج معلوماتي وليس ترتيبًا للأطباء أو ضمانًا للنتيجة.",
+          "english_reference": "Dr. Padmapriya Vivek is Director and Chief Gynaecologist, Infertility & IVF at Gleneagles HealthCity Chennai in Chennai, India, with 18+ years experience in reproductive medicine. Qualifications include MBBS, MD (OBG), Diploma in Reproductive Medicine (DRM). Clinical work commonly includes ICSI Treatment, IMSI Treatment, IUI Treatment, Donor Egg IVF, Donor Sperm IVF and Embryo Freezing, selected according to ovarian reserve, semen analysis, tubal status and previous treatment response.\n\nCouples travelling to Chennai for fertility care can review this profile to identify a named IVF specialist, linked hospital or fertility centre, and the procedures most often discussed in initial planning. A personalised protocol and written estimate follow medical review; GAF coordinates records, appointments and stay logistics without replacing clinical judgement."
+        }
+      ],
+      "classification": {
+        "primary_class": "harmless_wording_variation",
+        "secondary_classes": [
+          "translation_or_transliteration_issue"
+        ],
+        "recommended_action": "correct",
+        "risk": "low",
+        "summary": "R2 inserts a redundant city into imageAlt and/or bio relative to Git. Git removes the duplication while preserving meaning. Prefer Git overlay values for differing fields only.",
+        "exact_fields_that_would_change_if_approved": [
+          "imageAlt",
+          "bio"
+        ],
+        "proposed_correction": "Replace R2 values with current Git Arabic overlay values for the differing fields listed.",
+        "clarification_needed": false,
+        "is_city_insertion_pattern": true
+      }
+    },
+    {
+      "slug": "dr-raghavendra-b-r",
+      "english_identity": {
+        "name": "Dr. Raghavendra B R",
+        "specialty": "Dentistry",
+        "city": "Bengaluru",
+        "hospitalSlug": "gleneagles-hospitals-bengaluru",
+        "hospitalName": "Gleneagles Hospitals, Bengaluru",
+        "hospitalCity": "Bengaluru",
+        "experience": "6+ Years Experience"
+      },
+      "differing_fields": [
+        "imageAlt",
+        "bio"
+      ],
+      "field_diffs": [
+        {
+          "field": "imageAlt",
+          "classification": "harmless_wording_variation",
+          "git_value": "د. راغهافيندرا ب ر، استشاري طب الأسنان في مستشفيات غلين إيغلز، بنغالور — دليل GAF Healthcare لـطب الأسنان في الهند حسب البلد والمدينة والتخصص والإجراء",
+          "r2_value": "د. راغهافيندرا ب ر، استشاري طب الأسنان في مستشفيات غلين إيغلز، بنغالور، بنغالور — دليل GAF Healthcare لـطب الأسنان في الهند حسب البلد والمدينة والتخصص والإجراء"
+        },
+        {
+          "field": "bio",
+          "classification": "harmless_wording_variation",
+          "git_value": "د. راغهافيندرا ب ر هو استشاري طب الأسنان في مستشفيات غلين إيغلز، بنغالور، الهند، بخبرة مهنية منشورة تتجاوز 6 سنة. تشمل الإجراءات المرتبطة بخبرته زراعة الأسنان وتيجان وجسور الأسنان وإعادة تأهيل الفم الكامل. يساعد ملفه مرضى الأسنان والزراعة والتقويم على فهم الخبرة المنشورة وتجهيز السجلات اللازمة للرأي الطبي. يُنظَّم الملف في دليل GAF Healthcare تحت الهند / بنغالور / طب الأسنان / زراعة الأسنان، مع الحفاظ على مفاتيح البلد والمدينة والتخصص والإجراء للبحث والمقارنة. تبدأ المطابقة بمراجعة صور الأسنان أو التصوير المقطعي للأسنان وحالة اللثة والسجلات السابقة، ثم رأي طبي عن بُعد قبل تثبيت العيادة أو خطة السفر. ملاءمة زراعة الأسنان أو تيجان وجسور الأسنان قرار سريري بعد مراجعة طبيب مرخّص؛ والإدراج معلوماتي وليس ترتيبًا للأطباء أو ضمانًا للنتيجة.",
+          "r2_value": "د. راغهافيندرا ب ر هو استشاري طب الأسنان في مستشفيات غلين إيغلز، بنغالور، بنغالور، الهند، بخبرة مهنية منشورة تتجاوز 6 سنة. تشمل الإجراءات المرتبطة بخبرته زراعة الأسنان وتيجان وجسور الأسنان وإعادة تأهيل الفم الكامل. يساعد ملفه مرضى الأسنان والزراعة والتقويم على فهم الخبرة المنشورة وتجهيز السجلات اللازمة للرأي الطبي. يُنظَّم الملف في دليل GAF Healthcare تحت الهند / بنغالور / طب الأسنان / زراعة الأسنان، مع الحفاظ على مفاتيح البلد والمدينة والتخصص والإجراء للبحث والمقارنة. تبدأ المطابقة بمراجعة صور الأسنان أو التصوير المقطعي للأسنان وحالة اللثة والسجلات السابقة، ثم رأي طبي عن بُعد قبل تثبيت العيادة أو خطة السفر. ملاءمة زراعة الأسنان أو تيجان وجسور الأسنان قرار سريري بعد مراجعة طبيب مرخّص؛ والإدراج معلوماتي وليس ترتيبًا للأطباء أو ضمانًا للنتيجة.",
+          "english_reference": "Dr. Raghavendra B R is Consultant Dentist and Dental Surgeon, Dentistry at Gleneagles Hospitals, Bengaluru in Bengaluru, India, with 6+ years experience in dentistry. Credentials include BDS, MCP in Endodontics. The practice focus covers Dental Implants, Dental Crowns and Bridges, Full Mouth Rehabilitation, Wisdom Tooth Removal, Root Canal Treatment and Smile Makeover, with treatment plans built after examination, imaging and a clear discussion of restorative or surgical options.\n\nInternational patients comparing dental care in Bengaluru can use this profile to shortlist a named dentist, confirm hospital affiliation and request an itemised plan before travel. Final recommendations, timelines and costs depend on clinical findings and the treating campus."
+        }
+      ],
+      "classification": {
+        "primary_class": "harmless_wording_variation",
+        "secondary_classes": [
+          "translation_or_transliteration_issue"
+        ],
+        "recommended_action": "correct",
+        "risk": "low",
+        "summary": "R2 inserts a redundant city into imageAlt and/or bio relative to Git. Git removes the duplication while preserving meaning. Prefer Git overlay values for differing fields only.",
+        "exact_fields_that_would_change_if_approved": [
+          "imageAlt",
+          "bio"
+        ],
+        "proposed_correction": "Replace R2 values with current Git Arabic overlay values for the differing fields listed.",
+        "clarification_needed": false,
+        "is_city_insertion_pattern": true
+      }
+    },
+    {
+      "slug": "dr-rajani-c",
+      "english_identity": {
+        "name": "Dr. Rajani C",
+        "specialty": "Infertility & IVF",
+        "city": "Chennai",
+        "hospitalSlug": "mgm-healthcare-chennai",
+        "hospitalName": "MGM Healthcare, Chennai",
+        "hospitalCity": "Chennai",
+        "experience": "10+ Years Experience"
+      },
+      "differing_fields": [
+        "imageAlt",
+        "bio"
+      ],
+      "field_diffs": [
+        {
+          "field": "imageAlt",
+          "classification": "harmless_wording_variation",
+          "git_value": "د. راجاني ك، استشاري العقم وأطفال الأنابيب في إم جي إم للرعاية الصحية، تشيناي — دليل GAF Healthcare لـالعقم وأطفال الأنابيب في الهند حسب البلد والمدينة والتخصص والإجراء",
+          "r2_value": "د. راجاني ك، استشاري العقم وأطفال الأنابيب في إم جي إم للرعاية الصحية، تشيناي، تشيناي — دليل GAF Healthcare لـالعقم وأطفال الأنابيب في الهند حسب البلد والمدينة والتخصص والإجراء"
+        },
+        {
+          "field": "bio",
+          "classification": "harmless_wording_variation",
+          "git_value": "د. راجاني ك هو استشاري العقم وأطفال الأنابيب في إم جي إم للرعاية الصحية، تشيناي، الهند، بخبرة مهنية منشورة تتجاوز 10 سنة. تشمل الإجراءات المرتبطة بخبرته الحقن المجهري (ICSI) والتلقيح داخل الرحم (IUI) وتجميد البويضات. يساعد ملفه الأزواج الباحثين عن علاج العقم وأطفال الأنابيب على فهم الخبرة المنشورة وتجهيز السجلات اللازمة للرأي الطبي. يُنظَّم الملف في دليل GAF Healthcare تحت الهند / تشيناي / العقم وأطفال الأنابيب / الحقن المجهري (ICSI)، مع الحفاظ على مفاتيح البلد والمدينة والتخصص والإجراء للبحث والمقارنة. تبدأ المطابقة بمراجعة تحاليل الهرمونات والسائل المنوي وتقارير الموجات فوق الصوتية ومحاولات العلاج السابقة، ثم رأي طبي عن بُعد قبل تثبيت المختبر أو خطة السفر. ملاءمة الحقن المجهري (ICSI) أو التلقيح داخل الرحم (IUI) قرار سريري بعد مراجعة طبيب مرخّص؛ والإدراج معلوماتي وليس ترتيبًا للأطباء أو ضمانًا للنتيجة.",
+          "r2_value": "د. راجاني ك هو استشاري العقم وأطفال الأنابيب في إم جي إم للرعاية الصحية، تشيناي، تشيناي، الهند، بخبرة مهنية منشورة تتجاوز 10 سنة. تشمل الإجراءات المرتبطة بخبرته الحقن المجهري (ICSI) والتلقيح داخل الرحم (IUI) وتجميد البويضات. يساعد ملفه الأزواج الباحثين عن علاج العقم وأطفال الأنابيب على فهم الخبرة المنشورة وتجهيز السجلات اللازمة للرأي الطبي. يُنظَّم الملف في دليل GAF Healthcare تحت الهند / تشيناي / العقم وأطفال الأنابيب / الحقن المجهري (ICSI)، مع الحفاظ على مفاتيح البلد والمدينة والتخصص والإجراء للبحث والمقارنة. تبدأ المطابقة بمراجعة تحاليل الهرمونات والسائل المنوي وتقارير الموجات فوق الصوتية ومحاولات العلاج السابقة، ثم رأي طبي عن بُعد قبل تثبيت المختبر أو خطة السفر. ملاءمة الحقن المجهري (ICSI) أو التلقيح داخل الرحم (IUI) قرار سريري بعد مراجعة طبيب مرخّص؛ والإدراج معلوماتي وليس ترتيبًا للأطباء أو ضمانًا للنتيجة.",
+          "english_reference": "Dr. Rajani C is Specialist in Reproductive Medicine & Gynaecology, Infertility & IVF at MGM Healthcare, Chennai in Chennai, India, with 10+ years experience in reproductive medicine. Qualifications include MBBS, MS, DNB, FMAS, DMAS, FRM. Clinical work commonly includes ICSI Treatment, IUI Treatment, Egg Freezing, Embryo Freezing, Fertility Preservation and Endometriosis Surgery, selected according to ovarian reserve, semen analysis, tubal status and previous treatment response.\n\nCouples travelling to Chennai for fertility care can review this profile to identify a named IVF specialist, linked hospital or fertility centre, and the procedures most often discussed in initial planning. A personalised protocol and written estimate follow medical review; GAF coordinates records, appointments and stay logistics without replacing clinical judgement."
+        }
+      ],
+      "classification": {
+        "primary_class": "harmless_wording_variation",
+        "secondary_classes": [
+          "translation_or_transliteration_issue"
+        ],
+        "recommended_action": "correct",
+        "risk": "low",
+        "summary": "R2 inserts a redundant city into imageAlt and/or bio relative to Git. Git removes the duplication while preserving meaning. Prefer Git overlay values for differing fields only.",
+        "exact_fields_that_would_change_if_approved": [
+          "imageAlt",
+          "bio"
+        ],
+        "proposed_correction": "Replace R2 values with current Git Arabic overlay values for the differing fields listed.",
+        "clarification_needed": false,
+        "is_city_insertion_pattern": true
+      }
+    },
+    {
+      "slug": "dr-sameera-reddy-vakati",
+      "english_identity": {
+        "name": "Dr. Sameera Reddy Vakati",
+        "specialty": "Dentistry",
+        "city": "Bengaluru",
+        "hospitalSlug": "medicover-hospital-bangalore",
+        "hospitalName": "Medicover Hospital, Bengaluru",
+        "hospitalCity": "Bengaluru",
+        "experience": "13+ Years Experience"
+      },
+      "differing_fields": [
+        "imageAlt",
+        "bio"
+      ],
+      "field_diffs": [
+        {
+          "field": "imageAlt",
+          "classification": "harmless_wording_variation",
+          "git_value": "د. سامييرا ريددي فاكاتي، استشاري طب الأسنان في مستشفى ميديكوفر، بنغالور — دليل GAF Healthcare لـطب الأسنان في الهند حسب البلد والمدينة والتخصص والإجراء",
+          "r2_value": "د. سامييرا ريددي فاكاتي، استشاري طب الأسنان في مستشفى ميديكوفر، بنغالور، بنغالور — دليل GAF Healthcare لـطب الأسنان في الهند حسب البلد والمدينة والتخصص والإجراء"
+        },
+        {
+          "field": "bio",
+          "classification": "harmless_wording_variation",
+          "git_value": "د. سامييرا ريددي فاكاتي، استشاري طب الأسنان في مستشفى ميديكوفر، بنغالور، الهند، بخبرة مهنية منشورة تتجاوز 13 سنة. يعرض الملف مجالات مرتبطة مثل التقويم الشفاف وتقويم الأسنان والأقواس وجراحة الفك لمساعدة المرضى الدوليين في فرز الخيارات وتجهيز ملف طبي كامل. لا تُستنتج الملاءمة من اسم الإجراء وحده. يُنظَّم الملف في دليل GAF Healthcare تحت الهند / بنغالور / طب الأسنان / التقويم الشفاف، مع الحفاظ على مفاتيح البلد والمدينة والتخصص والإجراء للبحث والمقارنة. تبدأ المطابقة بمراجعة صور الأسنان أو التصوير المقطعي للأسنان وحالة اللثة والسجلات السابقة، ثم رأي طبي عن بُعد قبل تثبيت العيادة أو خطة السفر. ملاءمة التقويم الشفاف أو تقويم الأسنان والأقواس قرار سريري بعد مراجعة طبيب مرخّص؛ والإدراج معلوماتي وليس ترتيبًا للأطباء أو ضمانًا للنتيجة.",
+          "r2_value": "د. سامييرا ريددي فاكاتي، استشاري طب الأسنان في مستشفى ميديكوفر، بنغالور، بنغالور، الهند، بخبرة مهنية منشورة تتجاوز 13 سنة. يعرض الملف مجالات مرتبطة مثل التقويم الشفاف وتقويم الأسنان والأقواس وجراحة الفك لمساعدة المرضى الدوليين في فرز الخيارات وتجهيز ملف طبي كامل. لا تُستنتج الملاءمة من اسم الإجراء وحده. يُنظَّم الملف في دليل GAF Healthcare تحت الهند / بنغالور / طب الأسنان / التقويم الشفاف، مع الحفاظ على مفاتيح البلد والمدينة والتخصص والإجراء للبحث والمقارنة. تبدأ المطابقة بمراجعة صور الأسنان أو التصوير المقطعي للأسنان وحالة اللثة والسجلات السابقة، ثم رأي طبي عن بُعد قبل تثبيت العيادة أو خطة السفر. ملاءمة التقويم الشفاف أو تقويم الأسنان والأقواس قرار سريري بعد مراجعة طبيب مرخّص؛ والإدراج معلوماتي وليس ترتيبًا للأطباء أو ضمانًا للنتيجة.",
+          "english_reference": "Dr. Sameera Reddy Vakati is Consultant Dentist, Dentistry at Medicover Hospital, Bengaluru in Bengaluru, India, with 13+ years experience in dentistry. Credentials include BDS, MDS. The practice focus covers Clear Aligners, Braces and Orthodontic Treatment and Jaw Surgery, with treatment plans built after examination, imaging and a clear discussion of restorative or surgical options.\n\nInternational patients comparing dental care in Bengaluru can use this profile to shortlist a named dentist, confirm hospital affiliation and request an itemised plan before travel. Final recommendations, timelines and costs depend on clinical findings and the treating campus."
+        }
+      ],
+      "classification": {
+        "primary_class": "harmless_wording_variation",
+        "secondary_classes": [
+          "translation_or_transliteration_issue"
+        ],
+        "recommended_action": "correct",
+        "risk": "low",
+        "summary": "R2 inserts a redundant city into imageAlt and/or bio relative to Git. Git removes the duplication while preserving meaning. Prefer Git overlay values for differing fields only.",
+        "exact_fields_that_would_change_if_approved": [
+          "imageAlt",
+          "bio"
+        ],
+        "proposed_correction": "Replace R2 values with current Git Arabic overlay values for the differing fields listed.",
+        "clarification_needed": false,
+        "is_city_insertion_pattern": true
+      }
+    },
+    {
+      "slug": "dr-shailesh-kokal",
+      "english_identity": {
+        "name": "Dr. Shailesh Kokal",
+        "specialty": "Dentistry",
+        "city": "Mumbai",
+        "hospitalSlug": "wockhardt-hospital",
+        "hospitalName": "Wockhardt Hospital, Mumbai",
+        "hospitalCity": "Mumbai",
+        "experience": "12+ Years Experience"
+      },
+      "differing_fields": [
+        "imageAlt",
+        "bio"
+      ],
+      "field_diffs": [
+        {
+          "field": "imageAlt",
+          "classification": "harmless_wording_variation",
+          "git_value": "د. سهايليسه كوكال، استشاري جراحة الفم والوجه والفكين في مستشفى ووكهارت، مومباي — دليل GAF Healthcare لـطب الأسنان في الهند حسب البلد والمدينة والتخصص والإجراء",
+          "r2_value": "د. سهايليسه كوكال، استشاري جراحة الفم والوجه والفكين في مستشفى ووكهارت، مومباي، مومباي — دليل GAF Healthcare لـطب الأسنان في الهند حسب البلد والمدينة والتخصص والإجراء"
+        },
+        {
+          "field": "bio",
+          "classification": "harmless_wording_variation",
+          "git_value": "د. سهايليسه كوكال، استشاري جراحة الفم والوجه والفكين في مستشفى ووكهارت، مومباي، الهند، بخبرة مهنية منشورة تتجاوز 12 سنة. يعرض الملف مجالات مرتبطة مثل زراعة الأسنان لكامل الفم وزراعة الأسنان وخلع ضرس العقل لمساعدة المرضى الدوليين في فرز الخيارات وتجهيز ملف طبي كامل. لا تُستنتج الملاءمة من اسم الإجراء وحده. يُنظَّم الملف في دليل GAF Healthcare تحت الهند / مومباي / طب الأسنان / زراعة الأسنان لكامل الفم، مع الحفاظ على مفاتيح البلد والمدينة والتخصص والإجراء للبحث والمقارنة. تبدأ المطابقة بمراجعة صور الأسنان أو التصوير المقطعي للأسنان وحالة اللثة والسجلات السابقة، ثم رأي طبي عن بُعد قبل تثبيت العيادة أو خطة السفر. ملاءمة زراعة الأسنان لكامل الفم أو زراعة الأسنان قرار سريري بعد مراجعة طبيب مرخّص؛ والإدراج معلوماتي وليس ترتيبًا للأطباء أو ضمانًا للنتيجة.",
+          "r2_value": "د. سهايليسه كوكال، استشاري جراحة الفم والوجه والفكين في مستشفى ووكهارت، مومباي، مومباي، الهند، بخبرة مهنية منشورة تتجاوز 12 سنة. يعرض الملف مجالات مرتبطة مثل زراعة الأسنان لكامل الفم وزراعة الأسنان وخلع ضرس العقل لمساعدة المرضى الدوليين في فرز الخيارات وتجهيز ملف طبي كامل. لا تُستنتج الملاءمة من اسم الإجراء وحده. يُنظَّم الملف في دليل GAF Healthcare تحت الهند / مومباي / طب الأسنان / زراعة الأسنان لكامل الفم، مع الحفاظ على مفاتيح البلد والمدينة والتخصص والإجراء للبحث والمقارنة. تبدأ المطابقة بمراجعة صور الأسنان أو التصوير المقطعي للأسنان وحالة اللثة والسجلات السابقة، ثم رأي طبي عن بُعد قبل تثبيت العيادة أو خطة السفر. ملاءمة زراعة الأسنان لكامل الفم أو زراعة الأسنان قرار سريري بعد مراجعة طبيب مرخّص؛ والإدراج معلوماتي وليس ترتيبًا للأطباء أو ضمانًا للنتيجة.",
+          "english_reference": "Dr. Shailesh Kokal is Consultant Oral and Maxillofacial Surgeon, Dentistry at Wockhardt Hospital, Mumbai in Mumbai, India, with 12+ years experience in dentistry. Credentials include BDS, MDS. The practice focus covers Full Mouth Dental Implants, Dental Implants, Wisdom Tooth Removal, Jaw Surgery and Gum Surgery, with treatment plans built after examination, imaging and a clear discussion of restorative or surgical options.\n\nInternational patients comparing dental care in Mumbai can use this profile to shortlist a named dentist, confirm hospital affiliation and request an itemised plan before travel. Final recommendations, timelines and costs depend on clinical findings and the treating campus."
+        }
+      ],
+      "classification": {
+        "primary_class": "harmless_wording_variation",
+        "secondary_classes": [
+          "translation_or_transliteration_issue"
+        ],
+        "recommended_action": "correct",
+        "risk": "low",
+        "summary": "R2 inserts a redundant city into imageAlt and/or bio relative to Git. Git removes the duplication while preserving meaning. Prefer Git overlay values for differing fields only.",
+        "exact_fields_that_would_change_if_approved": [
+          "imageAlt",
+          "bio"
+        ],
+        "proposed_correction": "Replace R2 values with current Git Arabic overlay values for the differing fields listed.",
+        "clarification_needed": false,
+        "is_city_insertion_pattern": true
+      }
+    },
+    {
+      "slug": "dr-sunitha-ilinani",
+      "english_identity": {
+        "name": "Dr. Sunitha Ilinani",
+        "specialty": "Infertility & IVF",
+        "city": "Hyderabad",
+        "hospitalSlug": "apollo-hospital-jubilee-hills-hyderabad",
+        "hospitalName": "Apollo Hospital, Jubilee Hills, Hyderabad",
+        "hospitalCity": "Hyderabad",
+        "experience": "23+ Years Experience"
+      },
+      "differing_fields": [
+        "imageAlt"
+      ],
+      "field_diffs": [
+        {
+          "field": "imageAlt",
+          "classification": "harmless_wording_variation",
+          "git_value": "د. سونيتها يليناني، استشاري العقم وأطفال الأنابيب في مستشفى أبولو، جوبيلي هيلز، حيدر آباد — دليل GAF Healthcare لـالعقم وأطفال الأنابيب في الهند حسب البلد والمدينة والتخصص والإجراء",
+          "r2_value": "د. سونيتها يليناني، استشاري العقم وأطفال الأنابيب في مستشفى أبولو، جوبيلي هيلز، حيدر آباد، حيدر آباد — دليل GAF Healthcare لـالعقم وأطفال الأنابيب في الهند حسب البلد والمدينة والتخصص والإجراء"
+        }
+      ],
+      "classification": {
+        "primary_class": "harmless_wording_variation",
+        "secondary_classes": [
+          "translation_or_transliteration_issue"
+        ],
+        "recommended_action": "correct",
+        "risk": "low",
+        "summary": "R2 inserts a redundant city into imageAlt and/or bio relative to Git. Git removes the duplication while preserving meaning. Prefer Git overlay values for differing fields only.",
+        "exact_fields_that_would_change_if_approved": [
+          "imageAlt"
+        ],
+        "proposed_correction": "Replace R2 values with current Git Arabic overlay values for the differing fields listed.",
+        "clarification_needed": false,
+        "is_city_insertion_pattern": true
+      }
+    }
+  ],
+  "implementation_gate": "Wait for owner review/approval before changing any of the 16 Arabic overlays."
+}
