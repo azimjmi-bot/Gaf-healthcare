@@ -1,9 +1,29 @@
 # R7 — Arabic shared-record audit (16 deferred doctors)
 
-**Status: audit only.** No catalogue overlays, English data, production R2, deploy, DNS, Cloudflare, or secrets were changed in this pass. Implementation requires owner approval.
+**Status: implementation approved — Git locked; catalogue unchanged; R2 not written.**
 
-- Branch: `cursor/r7-arabic-shared-audit-a1a9`
-- Base: `main` containing R4 (`fb3e844`)
+## PR lineage
+
+| Role | PR | Status | Where |
+| --- | --- | --- | --- |
+| Original 16-record audit findings | **#91** | Merged into `main` | Merge commit `ae17a86b7d3556c7d537733c3b2a19ee8e028c95`. Audit commit was `9a2e61f` on `cursor/r7-arabic-shared-audit-a1a9`. |
+| Implementation status and regression tests | **#92** | Open; targets `main` | `cursor/r7-arabic-shared-impl-a1a9`. Current base is `main` @ `ae17a86b7d3556c7d537733c3b2a19ee8e028c95`. Head before this documentation correction: `d52bf8ce7ac3a7fab8137dd0eee184bbd83216f6`. |
+
+- **PR #91** introduced the original audit findings and is merged into `main`.
+- **PR #92** remains open, targets `main`, and carries the implementation status plus regression tests.
+- Historically, #92 was stacked on #91 @ `9a2e61f`. That is no longer the base.
+
+## Implementation status (post-approval)
+
+**Owner approved limited corrections.** Git Arabic values for 27 fields / 15 records are locked by `docs/recovery/r7-arabic-shared-impl-before-after.*` and `src/lib/r7-arabic-shared-impl.test.ts` on **PR #92** / `cursor/r7-arabic-shared-impl-a1a9`.
+
+- Catalogue file **not mutated** (already matched approved after-values); sha256 remains `b650eedc89c5222033bfaa8f844cc4a46a929871afc87b3b8b594fc639ee52c4`.
+- `dr-adhishwar-sharma`: **deferred, overlay untouched**.
+- `dr-mahesh-koregol`: **partial** — Git `bio` locked (no R2 Pune suffix); Bengaluru vs Delhi NCR and 18 vs 19 narrative **still deferred**.
+- Production R2 **not** written; merge / deploy **not** authorized.
+
+- Current document location: open **PR #92** (`cursor/r7-arabic-shared-impl-a1a9`), which targets `main`.
+- Original findings source: merged **PR #91** (audit commit `9a2e61f`, now on `main` via `ae17a86b7d3556c7d537733c3b2a19ee8e028c95`).
 - Machine-readable twin: `docs/recovery/r7-arabic-shared-record-audit.json`
 
 ## Sources (evidence)
@@ -125,4 +145,4 @@ Only `bio`: R2 adds the Pune placement suffix. Removing that suffix (= Git bio) 
 - No production R2 write or deploy
 - No DNS / Cloudflare / secret changes
 
-Wait for owner review before implementing content corrections.
+Any further corrections outside the approved 27 fields remain subject to owner review and approval.
