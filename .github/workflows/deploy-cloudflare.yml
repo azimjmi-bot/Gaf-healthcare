@@ -5,7 +5,10 @@
 # - main branch only
 # - typed confirmation input must equal deploy-production
 # - GitHub Environment "production" (require reviewers in repo settings)
-# - content/.version.json is stamped ONLY after health checks pass
+# - content/.version.json is stamped ONLY when content_stamp_mode is
+#   stamp-after-health AND health checks pass
+# - content_stamp_mode defaults to worker-only, which deploys the Worker and
+#   leaves content/.version.json unchanged
 #
 # Least-privilege Cloudflare API token (Environment secret CLOUDFLARE_API_TOKEN):
 # - Account → Workers Scripts: Edit
@@ -38,6 +41,14 @@ on:
         description: "Type deploy-production to confirm a production Cloudflare Workers deploy from main"
         required: true
         type: string
+      content_stamp_mode:
+        description: "worker-only deploys the Worker and leaves content/.version.json unchanged. stamp-after-health keeps the previous behavior and rewrites both English and Arabic stamps after health checks pass."
+        required: true
+        type: choice
+        options:
+          - worker-only
+          - stamp-after-health
+        default: worker-only
   # Never enable push-based production deploy without a separate explicit approval.
   # push:
   #   branches: [main]
@@ -65,7 +76,18 @@ jobs:
             echo "::error::Refusing deploy. Type deploy-production exactly in confirm_production_deploy."
             exit 1
           fi
+          mode="${{ inputs.content_stamp_mode }}"
+          if [ "$mode" != "worker-only" ] && [ "$mode" != "stamp-after-health" ]; then
+            echo "::error::Refusing deploy. content_stamp_mode must be worker-only or stamp-after-health."
+            exit 1
+          fi
           echo "OK: main branch + deploy-production confirmation"
+          echo "Content stamp mode: $mode"
+          if [ "$mode" = "worker-only" ]; then
+            echo "Content stamping will be skipped. content/.version.json will not be modified."
+          else
+            echo "Content stamping will run only after health checks pass."
+          fi
 
       - name: Checkout
         uses: actions/checkout@v4
@@ -145,8 +167,9 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           set -euo pipefail
-          # Worker code only. content/.version.json is stamped after health checks
-          # so a failed check never advances the production content generation stamp.
+          # Worker code only. content/.version.json is left unchanged here.
+          # A later step stamps it only when content_stamp_mode is stamp-after-health
+          # and health checks have passed.
           npm run cf:deploy:prod
 
       - name: Post-deploy health checks
@@ -187,13 +210,30 @@ jobs:
             --message "automated rollback after failed post-deploy health checks"
           echo "Rollback requested. content/.version.json was not modified by this workflow."
 
-      - name: Stamp production content version (after healthy deploy only)
+      - name: Report content-stamp decision
         if: success()
+        run: |
+          set -euo pipefail
+          mode="${{ inputs.content_stamp_mode }}"
+          if [ "$mode" = "stamp-after-health" ]; then
+            echo "Content stamping will execute after this report."
+          elif [ "$mode" = "worker-only" ]; then
+            echo "Content stamping skipped. content/.version.json was not modified."
+          else
+            echo "::error::Unexpected content_stamp_mode '$mode'. Refusing to continue."
+            exit 1
+          fi
+
+      - name: Stamp production content version (after healthy deploy only)
+        if: success() && inputs.content_stamp_mode == 'stamp-after-health'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           set -euo pipefail
-          # Only runs when build + deploy + health checks succeeded. A failed
-          # health check leaves the previous content generation stamp untouched.
+          # Only runs when build + deploy + health checks succeeded and the
+          # operator explicitly chose stamp-after-health. Worker-only mode and a
+          # failed health check both leave the previous content generation stamp untouched.
+          echo "Content stamping executed."
           npm run cf:stamp:prod-version
+          echo "Content stamp command finished."
