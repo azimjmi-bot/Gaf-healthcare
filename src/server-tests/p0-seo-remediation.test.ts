@@ -123,10 +123,15 @@ test("hospital pagination keeps page 1 indexable and later pages noindex with a 
   assert.equal(readCatalogPage({}), 1);
   assert.equal(readCatalogPage({ page: "1" }), 1);
   assert.equal(readCatalogPage({ page: "2" }), 2);
-  assert.equal(readCatalogPage({ page: "0" }), 1);
-  assert.equal(readCatalogPage({ page: "-3" }), 1);
-  assert.equal(readCatalogPage({ page: "foo" }), 1);
-  assert.equal(readCatalogPage({ page: "2abc" }), 2);
+  assert.equal(readCatalogPage({ page: "10" }), 10);
+  assert.equal(readCatalogPage({ page: ["2"] }), 2);
+  for (const page of ["0", "-3", "foo", "", "2abc", "1abc", "2.5", "02", "+2", " 2", "2 "]) {
+    assert.equal(readCatalogPage({ page }), 1, page);
+  }
+  assert.equal(readCatalogPage({ page: ["2abc"] }), 1);
+  assert.equal(hospitalListingIsIndexable(readCatalogPage({ page: "2abc" })), true);
+  assert.equal(hospitalListingIsIndexable(readCatalogPage({ page: "1abc" })), true);
+  assert.equal(hospitalListingIsIndexable(readCatalogPage({ page: "2" })), false);
 
   const paging = paginateHospitals(hospitals, 2);
   assert.equal(paging.page, 2);

@@ -27,7 +27,7 @@ This note records the four authorised P0 fixes. It does not replace the read-onl
 
 **URLs:** `/hospitals?page=2` and later hospital directory pages, including Arabic.
 
-**Intended policy:** same as doctor listings and hospital specialty hubs. Page 1 is indexable and self-canonical. Later pages show a different slice, canonicalise to page 1, and use `noindex, follow`. Invalid `page` values still resolve to page 1.
+**Intended policy:** same as doctor listings and hospital specialty hubs. Page 1 is indexable and self-canonical. Later pages show a different slice, canonicalise to page 1, and use `noindex, follow`. Only a whole page number (`1`, `2`, `10`) is a pagination address. Malformed values, including `2abc`, `1abc`, `0`, negatives, empty strings and non-numeric values, resolve to page 1 so they do not become duplicate page-2 URLs.
 
 **Root cause:** the generic hospital directory ignored `page` in metadata, so page 2 stayed indexable while canonicalising to `/hospitals`.
 
