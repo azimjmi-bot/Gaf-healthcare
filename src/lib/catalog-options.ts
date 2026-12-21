@@ -16,6 +16,12 @@ export type CatalogQuery = {
   procedure?: string;
 };
 
+export function readCatalogPage(raw: Record<string, string | string[] | undefined>) {
+  const value = Array.isArray(raw.page) ? raw.page[0] : raw.page;
+  const n = Number.parseInt(value ?? "1", 10);
+  return Number.isFinite(n) && n > 0 ? n : 1;
+}
+
 export type CityChipStats = {
   total: number;
   counts: Record<string, number>;

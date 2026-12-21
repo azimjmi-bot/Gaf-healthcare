@@ -8,7 +8,7 @@ import { CtaBand, PageIntro } from "@/components/page-shell";
 import { PseoTrust } from "@/components/pseo-trust";
 import { JsonLd } from "@/components/json-ld";
 import { cityResultCounts, filterHospitals, type CatalogQuery } from "@/lib/catalog";
-import { paginateHospitals } from "@/lib/hospitals";
+import { hospitalListingIsIndexable, paginateHospitals } from "@/lib/hospitals";
 import { faqJsonLd } from "@/lib/seo";
 import { catalogPageMetadata } from "@/lib/i18n/page-meta";
 import { localizeFaqs, localizeMessages } from "@/lib/i18n/localize";
@@ -25,7 +25,7 @@ import {
 import { absoluteUrl } from "@/lib/seo";
 import { documentId } from "@/lib/jsonld";
 import { LOCALES } from "@/lib/i18n/languages";
-import { withLocaleMetadata } from "@/lib/i18n/metadata";
+import { withLocaleMetadata, withNoindexFollow } from "@/lib/i18n/metadata";
 import { localePageIsRenderable } from "@/lib/i18n/locale-publication";
 import { hospitalsPath } from "@/lib/catalog-links";
 import type { Metadata } from "next";
@@ -47,7 +47,7 @@ export async function hospitalsDirectoryMetadata(
     );
     if (!hub) {
       const fallback = await catalogPageMetadata("hospitals", query);
-      return { ...fallback, robots: { index: false, follow: true } };
+      return withNoindexFollow(fallback);
     }
     const indexable = hospitalSpecialtyPageIndexable(page, hub.paging.total);
     return withLocaleMetadata(
@@ -91,7 +91,10 @@ export async function hospitalsDirectoryMetadata(
       LOCALES,
     );
   }
-  return catalogPageMetadata("hospitals", query);
+  const wrapped = await catalogPageMetadata("hospitals", query);
+  // Page 1 is the indexable directory. Later pages show a different slice of
+  // the same list, so they canonicalise to page 1 and stay noindex,follow.
+  return hospitalListingIsIndexable(page) ? wrapped : withNoindexFollow(wrapped);
 }
 
 export async function HospitalsDirectory({

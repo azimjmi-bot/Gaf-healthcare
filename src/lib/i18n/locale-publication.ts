@@ -1,5 +1,4 @@
 import "server-only";
-import { listPublishedPosts } from "@/lib/blogs";
 import { filterDoctors, filterHospitals, filterTreatments } from "@/lib/catalog";
 import { parentCatalogQuery } from "@/lib/catalog-options";
 import {
@@ -9,6 +8,7 @@ import {
   hospitalsForLocale,
   treatmentsForLocale,
 } from "@/lib/locale-catalog";
+import { getPost, listPublishedPosts } from "@/lib/blogs";
 import { parsePrettyCatalogSegments } from "@/lib/pretty-catalog-path";
 import {
   getPublishedCuratedTreatment,
@@ -55,6 +55,20 @@ function treatmentsIndexState(locale: AppLocale): LocalePageState {
   // The English index is a real directory page and stays live regardless.
   if (locale === SOURCE_LOCALE) return "published";
   return publishedCuratedTreatments(locale).length > 0 ? "published" : "missing";
+}
+
+function blogLocaleState(locale: AppLocale, segments: string[]): LocalePageState {
+  const posts = listPublishedPosts(locale);
+  if (segments.length === 1) {
+    if (locale === SOURCE_LOCALE) return "published";
+    return posts.length > 0 ? "published" : "missing";
+  }
+  if (segments.length !== 2) return "missing";
+  const post = getPost(segments[1], locale);
+  if (!post) return "missing";
+  // allowIndex is the index decision for that locale's article. A noindex
+  // article still renders, but it is not an hreflang target.
+  return post.allowIndex ? "published" : "noindex";
 }
 
 function targetLocaleState(locale: AppLocale, segments: string[]): LocalePageState {
@@ -113,22 +127,23 @@ function targetLocaleState(locale: AppLocale, segments: string[]): LocalePageSta
     const parentMatches = parent ? filterTreatments(parent, rows).length : undefined;
     // City-procedure combinations are routable for filtering, but the shared
     // national price band is not city-specific evidence. Keep those pages
-    // noindex until an authored city quote or editorial exists; country, city,
+    // noindex until an authored city quote or editorial exists.
+    // City-specialty combinations likewise have no Arabic specialty editorial
+    // renderer: specialty hubs stay English long-form. They remain reachable
+    // for filtering, but they are not index addresses. Country, city, national
     // specialty and national procedure facets remain indexable.
     const hasUnreviewedCityPrice = Boolean(query.city && query.procedure);
+    const hasUnreviewedCitySpecialty = Boolean(query.city && query.specialty && !query.procedure);
     return facetState(
       matches,
       !hasUnreviewedCityPrice &&
+        !hasUnreviewedCitySpecialty &&
         facetIsPublished("costFacet", matches, parentMatches),
     );
   }
 
   if (segments[0] === "blogs") {
-    const posts = listPublishedPosts(locale);
-    if (segments.length === 1) return posts.length > 0 ? "published" : "missing";
-    return segments.length === 2 && posts.some((post) => post.slug === segments[1])
-      ? "published"
-      : "missing";
+    return blogLocaleState(locale, segments);
   }
 
   // Specialty editorials remain unpublished until their locale-specific CMS
@@ -144,6 +159,17 @@ export function localePageState(locale: AppLocale, path: string): LocalePageStat
     return segments.length === 2 && getPublishedCuratedTreatment(segments[1], locale)
       ? "published"
       : "missing";
+  }
+
+  // English articles can be published yet withheld from the index. That
+  // decision has to reach hreflang, or the Arabic twin keeps pointing at a
+  // noindex English URL.
+  if (segments[0] === "blogs") {
+    const state = blogLocaleState(locale, segments);
+    if (isTargetLocale(locale) && !localeIsPublished(locale)) {
+      return state === "published" ? "noindex" : state;
+    }
+    return state;
   }
 
   if (locale === SOURCE_LOCALE) return "published";

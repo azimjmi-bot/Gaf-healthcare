@@ -22,6 +22,37 @@ export function hreflangLanguages(englishPath: string, locales: readonly AppLoca
   return languages;
 }
 
+export function robotsAreNoindex(robots: Metadata["robots"]): boolean {
+  if (!robots) return false;
+  if (typeof robots === "string") return /\bnoindex\b/i.test(robots);
+  if (typeof robots === "object" && "index" in robots) return robots.index === false;
+  return false;
+}
+
+/** Drop language annotations while keeping the canonical URL. */
+export function withoutHreflang(meta: Metadata): Metadata {
+  const openGraph = meta.openGraph ? { ...meta.openGraph, alternateLocale: [] } : meta.openGraph;
+  return {
+    ...meta,
+    alternates: {
+      ...meta.alternates,
+      languages: {},
+    },
+    openGraph,
+  };
+}
+
+/**
+ * Later listing pages stay crawlable, but they are not index addresses.
+ * Canonical remains the page-1 URL already chosen by the metadata helper.
+ */
+export function withNoindexFollow(meta: Metadata): Metadata {
+  return withoutHreflang({
+    ...meta,
+    robots: { index: false, follow: true },
+  });
+}
+
 export function withLocaleMetadata(
   meta: Metadata,
   englishPath: string,
@@ -38,12 +69,22 @@ export function withLocaleMetadata(
   const canonicalizedAway = canonicalPath !== englishPath;
   const url = localizedAbsoluteUrl(canonicalPath, locale);
 
+  const og = meta.openGraph ? { ...meta.openGraph } : {};
+  const twitter = meta.twitter ? { ...meta.twitter } : {};
+  // Single place that turns "this page is not published in this locale" into a
+  // robots tag, so no route can forget it. Callers keep any stricter robots
+  // value they set themselves.
+  const robots = selfPublished ? meta.robots : { index: false, follow: true };
+
   // A noindex page is not part of any language set. Advertising alternates
   // from one is a claim Google discards for lack of reciprocity, so these
   // pages go bare: canonical and robots only. A page that points its canonical
   // at another URL is making the same non-claim about itself — hreflang belongs
   // on the canonical of a language set, not on a duplicate that defers to one.
-  const inLanguageSet = selfPublished && !canonicalizedAway;
+  // Callers that already decided a page is noindex (quality gates, pagination,
+  // allowIndex) must get the same treatment even when publication still says
+  // the path exists.
+  const inLanguageSet = selfPublished && !canonicalizedAway && !robotsAreNoindex(robots);
   const published = new Set(inLanguageSet ? publishedLocalesForPath(englishPath) : []);
   const alternateLocales = availableLocales.filter(
     (candidate) => candidate !== locale && published.has(candidate),
@@ -51,13 +92,6 @@ export function withLocaleMetadata(
   const languages = inLanguageSet
     ? hreflangLanguages(englishPath, availableLocales.filter((c) => published.has(c)))
     : {};
-
-  const og = meta.openGraph ? { ...meta.openGraph } : {};
-  const twitter = meta.twitter ? { ...meta.twitter } : {};
-  // Single place that turns "this page is not published in this locale" into a
-  // robots tag, so no route can forget it. Callers keep any stricter robots
-  // value they set themselves.
-  const robots = selfPublished ? meta.robots : { index: false, follow: true };
   return {
     ...meta,
     robots,

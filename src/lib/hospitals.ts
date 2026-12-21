@@ -469,6 +469,11 @@ export function uniqueHospitalsSorted(list: Hospital[]) {
   );
 }
 
+/** Page 1 is the indexable hospital directory. Later pages stay crawlable. */
+export function hospitalListingIsIndexable(page: number) {
+  return page <= 1;
+}
+
 export function paginateHospitals(list: Hospital[], page: number, size = HOSPITAL_PAGE_SIZE) {
   const items = uniqueHospitalsSorted(list);
   const total = items.length;

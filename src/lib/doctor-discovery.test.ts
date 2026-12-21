@@ -14,6 +14,10 @@ import {
   radiationDoctorCount,
   radiationDoctorPageIndexable,
   radiationOncologyDoctorSitemapPaths,
+  doctorRelatedProcedures,
+  doctorRelatedTreatmentsHeading,
+  relatedCostTreatments,
+  relatedDoctorBlogs,
   similarDoctors,
   validateRadiationOncologyDoctorGraph,
 } from "./doctor-discovery";
@@ -207,6 +211,47 @@ test("generic specialty sitemap publishes qualified city and procedure routes", 
   assert.equal(
     paths.includes("/doctors/India/Delhi-NCR/Cardiology/Coronary-Angioplasty-Stenting"),
     cityCount >= 3,
+  );
+});
+
+test("related treatment headings and links stay specialty-relevant", () => {
+  const cardiologist = doctors.find((doctor) => doctor.slug === "dr-ashok-seth");
+  const orthopedist = doctors.find((doctor) => doctor.slug === "dr-aashish-arbat");
+  const radiation = doctors.find((doctor) => doctor.specialtySlug === "radiation-oncology");
+  const neurosurgeon = doctors.find((doctor) => doctor.slug === "dr-aditya-gupta");
+  assert.ok(cardiologist && orthopedist && radiation && neurosurgeon);
+
+  assert.equal(doctorRelatedTreatmentsHeading(cardiologist), "Related Cardiology treatments");
+  assert.equal(doctorRelatedTreatmentsHeading(orthopedist), "Related Orthopedics treatments");
+  assert.equal(doctorRelatedTreatmentsHeading(radiation), "Related radiation treatments");
+
+  assert.ok(doctorRelatedProcedures(cardiologist).includes("Coronary Angioplasty & Stenting"));
+  assert.equal(
+    doctorRelatedProcedures(cardiologist).some((name) => /IMRT|Brachytherapy|EBRT/i.test(name)),
+    false,
+  );
+  assert.ok(doctorRelatedProcedures(radiation).length > 0);
+  assert.ok(
+    doctorRelatedProcedures(neurosurgeon).some((name) =>
+      /Gamma Knife|CyberKnife|Stereotactic Radiosurgery/i.test(name),
+    ),
+    "neurosurgeons keep radiosurgery procedures they actually perform",
+  );
+
+  assert.ok(relatedCostTreatments(cardiologist).some((row) => row.slug === "coronary-angioplasty-stenting"));
+  assert.equal(
+    relatedCostTreatments(cardiologist).some((row) => /imrt|brachytherapy|ebrt|cyberknife/i.test(row.slug)),
+    false,
+  );
+  assert.ok(relatedCostTreatments(radiation).some((row) => /imrt|ebrt|brachytherapy/i.test(row.slug)));
+
+  assert.equal(
+    relatedDoctorBlogs(orthopedist).some((row) => /breast-cancer|radiation/i.test(row.slug)),
+    false,
+  );
+  assert.equal(
+    relatedDoctorBlogs(cardiologist).some((row) => /breast-cancer|radiation|knee-replacement/i.test(row.slug)),
+    false,
   );
 });
 

@@ -2,7 +2,7 @@ import type { CatalogQuery } from "@/lib/catalog-options";
 import type { Doctor } from "@/lib/doctors";
 import { getCostArticle } from "@/data/cost-articles";
 import { baseSpecialtyProfileFor } from "@/data/specialty-pages/base-profiles";
-import { listPublishedPosts } from "@/lib/blogs";
+import { blogSpecialtySlug, listPublishedPosts, type BlogPost } from "@/lib/blogs";
 import { costPath, doctorsPath } from "@/lib/catalog-links";
 import { doctorHasProcedure, filterDoctors } from "@/lib/catalog";
 import { getTreatment } from "@/lib/treatments";
@@ -170,6 +170,80 @@ export function similarDoctors(doctor: Doctor, pool: Doctor[], limit = 6) {
     .map((row) => row.candidate);
 }
 
+const GENERIC_BLOG_TOKENS = new Set([
+  "surgery",
+  "treatment",
+  "cancer",
+  "india",
+  "hospital",
+  "cost",
+  "costs",
+  "specialist",
+  "complete",
+  "patient",
+  "guide",
+  "therapy",
+]);
+
+export function doctorRelatedProcedures(doctor: Doctor) {
+  return doctor.procedures.filter((name) => {
+    const procedure = getProcedure(name);
+    if (!procedure) return true;
+    return procedure.specialtySlugs.includes(doctor.specialtySlug);
+  });
+}
+
+export function doctorRelatedTreatmentsHeading(doctor: Doctor) {
+  return doctor.specialtySlug === "radiation-oncology"
+    ? "Related radiation treatments"
+    : `Related ${doctor.specialty} treatments`;
+}
+
+const ONCOLOGY_SPECIALTIES = new Set([
+  "radiation-oncology",
+  "surgical-oncology",
+  "medical-oncology",
+  "hematology",
+  "pediatric-hematology",
+]);
+
+function blogMatchesDoctor(doctor: Doctor, post: BlogPost) {
+  const specialtySlug = blogSpecialtySlug(post);
+  const category = post.category.toLowerCase();
+  if (
+    category.includes("knee") &&
+    doctor.specialtySlug !== "orthopedics" &&
+    doctor.specialtySlug !== "pediatric-orthopaedic"
+  ) {
+    return false;
+  }
+  if (
+    /breast cancer|prostate cancer|colon cancer|\bdcis\b/.test(category) &&
+    !ONCOLOGY_SPECIALTIES.has(doctor.specialtySlug)
+  ) {
+    return false;
+  }
+  if (specialtySlug && specialtySlug !== doctor.specialtySlug) {
+    const performsNamedProcedure = doctorRelatedProcedures(doctor).some((name) => {
+      const hay = `${post.slug} ${post.title}`.toLowerCase();
+      return hay.includes(toSlug(name)) || hay.includes(shortProcedureLabel(name).toLowerCase());
+    });
+    if (!performsNamedProcedure) return false;
+  }
+  if (
+    doctor.specialtySlug !== "radiation-oncology" &&
+    /radiation|radiotherapy|brachytherapy|proton therapy|imrt|igrt|sbrt/i.test(
+      `${post.slug} ${post.title} ${post.category}`,
+    )
+  ) {
+    const performsNamedProcedure = doctorRelatedProcedures(doctor).some((name) =>
+      `${post.slug} ${post.title}`.toLowerCase().includes(shortProcedureLabel(name).toLowerCase()),
+    );
+    if (!performsNamedProcedure) return false;
+  }
+  return true;
+}
+
 export function relatedCostTreatments(doctor: Doctor) {
   return doctor.treatmentSlugs
     .map((slug) => getTreatment(slug))
@@ -186,13 +260,16 @@ export function relatedCostTreatments(doctor: Doctor) {
 export function relatedDoctorBlogs(doctor: Doctor) {
   const posts = listPublishedPosts("en").filter((post) => post.allowIndex);
   const tokens = new Set(
-    doctor.procedures.flatMap((name) => {
+    doctorRelatedProcedures(doctor).flatMap((name) => {
       const slug = toSlug(name);
       const short = shortProcedureLabel(name).toLowerCase();
-      return [slug, ...slug.split("-").filter((part) => part.length > 3), short];
+      return [slug, ...slug.split("-").filter((part) => part.length > 3), short].filter(
+        (token) => token && !GENERIC_BLOG_TOKENS.has(token),
+      );
     }),
   );
   return posts
+    .filter((post) => blogMatchesDoctor(doctor, post))
     .filter((post) => {
       const hay = `${post.slug} ${post.title}`.toLowerCase();
       return [...tokens].some((token) => token && hay.includes(token));

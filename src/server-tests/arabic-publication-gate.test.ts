@@ -57,7 +57,7 @@ function everyArabicCandidate() {
 const STAGE_FACETS: Record<PseoPageType, number> = {
   doctorFacet: 1428,
   hospitalFacet: 108,
-  costFacet: 601,
+  costFacet: 451,
   specialtyHub: 0,
 };
 

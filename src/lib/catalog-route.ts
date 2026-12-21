@@ -1,5 +1,6 @@
 import { permanentRedirect } from "next/navigation";
 import type { CatalogQuery } from "@/lib/catalog-options";
+import { readCatalogPage } from "@/lib/catalog-options";
 import {
   prettyCatalogPath,
   type CatalogBasePath,
@@ -7,11 +8,7 @@ import {
 import type { AppLocale } from "@/lib/i18n/languages";
 import { localePath } from "@/lib/i18n/path";
 
-export function readCatalogPage(raw: Record<string, string | string[] | undefined>) {
-  const value = Array.isArray(raw.page) ? raw.page[0] : raw.page;
-  const n = Number.parseInt(value ?? "1", 10);
-  return Number.isFinite(n) && n > 0 ? n : 1;
-}
+export { readCatalogPage };
 
 export function prettyCatalogHref(base: CatalogBasePath, query: CatalogQuery, page = 1, locale: AppLocale = "en") {
   const path = prettyCatalogPath(base, query);
