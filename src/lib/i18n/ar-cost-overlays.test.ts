@@ -100,6 +100,9 @@ test("Arabic costs publish the reviewed hierarchy without inventing city prices"
     ),
     "noindex",
   );
+  // City-specialty directories have no Arabic specialty editorial renderer.
+  assert.equal(localePageState("ar", "/costs/India/Mumbai/Cardiology"), "noindex");
+  assert.equal(localePathIsPublished("ar", "/costs/India/Cardiology"), true);
 });
 
 test("Arabic procedure metadata is localized, canonical and search-specific", () => {

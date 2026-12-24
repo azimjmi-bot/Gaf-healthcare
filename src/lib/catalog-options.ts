@@ -16,6 +16,15 @@ export type CatalogQuery = {
   procedure?: string;
 };
 
+export function readCatalogPage(raw: Record<string, string | string[] | undefined>) {
+  const value = Array.isArray(raw.page) ? raw.page[0] : raw.page;
+  // Only a whole page number is a pagination address. parseInt("2abc") is 2,
+  // which would make a malformed query a duplicate of ?page=2.
+  if (typeof value !== "string" || !/^[1-9]\d*$/.test(value)) return 1;
+  const n = Number.parseInt(value, 10);
+  return Number.isSafeInteger(n) ? n : 1;
+}
+
 export type CityChipStats = {
   total: number;
   counts: Record<string, number>;

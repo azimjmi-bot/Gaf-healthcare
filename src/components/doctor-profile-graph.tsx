@@ -8,6 +8,8 @@ import {
 import { costsFilterPath, doctorsPath } from "@/lib/catalog-links";
 import {
   doctorQuickFacts,
+  doctorRelatedProcedures,
+  doctorRelatedTreatmentsHeading,
   doctorRelevanceCopy,
   relatedCostTreatments,
   relatedDoctorBlogs,
@@ -27,6 +29,7 @@ export function DoctorProfileGraph({
   const costs = relatedCostTreatments(doctor);
   const blogs = relatedDoctorBlogs(doctor);
   const facts = doctorQuickFacts(doctor);
+  const relatedProcedures = doctorRelatedProcedures(doctor);
   const isRadiation = doctor.specialtySlug === "radiation-oncology";
   const specialtyHref = doctorsPath({
     destination: "India",
@@ -67,14 +70,14 @@ export function DoctorProfileGraph({
         </p>
       </section>
 
-      {doctor.procedures.length > 0 ? (
+      {relatedProcedures.length > 0 ? (
         <section>
-          <h2 className="font-heading text-3xl">Related radiation treatments</h2>
+          <h2 className="font-heading text-3xl">{doctorRelatedTreatmentsHeading(doctor)}</h2>
           <p className="mt-2 text-sm text-muted-foreground">
             Short context only. Technique explanations stay on existing GAF treatment pages.
           </p>
           <ul className="mt-4 space-y-2 text-sm">
-            {doctor.procedures.map((name) => (
+            {relatedProcedures.map((name) => (
               <li key={name}>
                 <Link
                   href={doctorsPath({

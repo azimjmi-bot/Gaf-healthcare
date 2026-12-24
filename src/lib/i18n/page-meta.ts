@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { prettyCatalogPath, type CatalogBasePath } from "@/lib/pretty-catalog-path";
 import type { CatalogQuery } from "@/lib/catalog-options";
 import { LOCALES } from "@/lib/i18n/languages";
-import { withLocaleMetadata } from "@/lib/i18n/metadata";
+import { withLocaleMetadata, withoutHreflang } from "@/lib/i18n/metadata";
 import { getRequestLocale } from "@/lib/i18n/request";
 import { getCostArticle } from "@/data/cost-articles";
 import { getTreatment } from "@/lib/data";
@@ -39,7 +39,8 @@ export async function costPageMetadata(slug: string): Promise<Metadata> {
       })
     : treatmentMetadata(treatment);
   // The flat sheet keeps serving, but the country path is the canonical address.
-  return withLocaleMetadata(english, costPath(treatment.name), locale, LOCALES);
+  // Hreflang belongs on that canonical URL, not on this alias.
+  return withoutHreflang(withLocaleMetadata(english, costPath(treatment.name), locale, LOCALES));
 }
 
 export async function blogPageMetadata(post: NonNullable<ReturnType<typeof getPost>>): Promise<Metadata> {

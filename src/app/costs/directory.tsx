@@ -15,7 +15,7 @@ import { hospitals } from "@/lib/data";
 import { faqJsonLd } from "@/lib/seo";
 import { catalogPageMetadata } from "@/lib/i18n/page-meta";
 import { LOCALES } from "@/lib/i18n/languages";
-import { withLocaleMetadata } from "@/lib/i18n/metadata";
+import { withLocaleMetadata, withNoindexFollow } from "@/lib/i18n/metadata";
 import { localizeFaqs, localizeMessages } from "@/lib/i18n/localize";
 import { directoryEmpty, directoryIntro, resultLabel } from "@/lib/i18n/directory-copy";
 import { taxonomyLabel } from "@/lib/i18n/taxonomy-labels";
@@ -98,7 +98,7 @@ export async function costsDirectoryMetadata(query: CatalogQuery): Promise<Metad
   }
   const facets = [query.city, query.specialty].filter(Boolean).length;
   if (facets > 1) {
-    return { ...wrapped, robots: { index: false, follow: true } };
+    return withNoindexFollow(wrapped);
   }
   return wrapped;
 }
