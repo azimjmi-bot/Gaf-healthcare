@@ -15,7 +15,7 @@ import { SITE_URL } from "@/lib/seo";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const GA_MEASUREMENT_ID = "G-F12D7QK2B2";
+const GA_MEASUREMENT_ID = "G-55GG4W4VKN";
 
 export const viewport: Viewport = {
   width: "device-width",

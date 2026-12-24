@@ -20,6 +20,9 @@ test("next config caches the brand SVG PageSpeed flagged", () => {
 test("analytics is deferred off the first document", () => {
   const layout = readFileSync(join(process.cwd(), "src/app/layout.tsx"), "utf8");
   assert.match(layout, /DeferredAnalytics/);
+  assert.match(layout, /GA_MEASUREMENT_ID = "G-55GG4W4VKN"/);
+  assert.doesNotMatch(layout, /G-F12D7QK2B2/);
+  assert.doesNotMatch(layout, /gtm\.js/);
   assert.doesNotMatch(layout, /next\/script/);
   assert.doesNotMatch(layout, /strategy="lazyOnload"/);
 });
@@ -27,6 +30,9 @@ test("analytics is deferred off the first document", () => {
 test("deferred gtag queues an Arguments object, which is the only shape gtag.js will run", () => {
   const source = readFileSync(join(process.cwd(), "src/components/deferred-analytics.tsx"), "utf8");
   assert.match(source, /dataLayer\?\.push\(arguments\)/);
+  assert.match(source, /googletagmanager\.com\/gtag\/js\?id=/);
+  assert.doesNotMatch(source, /googletagmanager\.com\/gtm\.js/);
+  assert.match(source, /gtag\("config", id\)/);
   assert.doesNotMatch(source, /function gtag\(\.\.\.args/);
   const dataLayer: unknown[] = [];
   function gtag(this: unknown) {
